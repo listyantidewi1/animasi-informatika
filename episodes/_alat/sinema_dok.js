@@ -118,7 +118,7 @@
       const u = eio(l / TR);
       ctx.save(); ctx.globalAlpha = 1 - u; ctx.drawImage(off, kind === "geser" ? -u * W * 0.35 : 0, 0); ctx.restore();
     }
-    vignette(ctx);
+    vignette(ctx, K.dok.vig == null ? 0.32 : K.dok.vig);   // K.dok.vig: kekuatan vignette per adegan (D14 tema terang)
     POST.forEach(fn => { ctx.save(); fn(ctx); ctx.restore(); });
     // label dramatisasi pada beat suara tokoh (dialog dibuat AI)
     if (b.suara) { const a = Math.min(fade(l, 0, 0.3), 1); ctx.save(); ctx.globalAlpha = a; pill(ctx, "Dramatisasi · suara dibuat AI", W - SAFE.x - 400, 118, { size: 40, fill: "rgba(10,18,52,0.85)", stroke: hexA(P.pink, 0.8) }); ctx.restore(); }

@@ -33,7 +33,7 @@
   }
   function narration(ctx, b, l, nb) {
     const { size, lines, h, y0 } = nb;
-    ctx.fillStyle = "rgba(6,10,30,0.88)"; H.rr(ctx, 50, y0, 900, h, 24); ctx.fill(); ctx.strokeStyle = "rgba(169,184,220,0.25)"; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = P.kotak || "rgba(6,10,30,0.88)"; H.rr(ctx, 50, y0, 900, h, 24); ctx.fill(); ctx.strokeStyle = "rgba(169,184,220,0.25)"; ctx.lineWidth = 2; ctx.stroke();
     ctx.fillStyle = P.amber; H.rr(ctx, 50, y0 + h - 9, 900 * clamp(l / b.audio), 9, 4); ctx.fill();
     lines.forEach((ln, i) => txt(ctx, ln, 500, y0 + 24 + size + i * size * 1.3, size, { align: "center", color: P.ink, weight: 700 }));
   }
