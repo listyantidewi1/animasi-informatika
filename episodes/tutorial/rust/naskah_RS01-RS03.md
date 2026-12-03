@@ -1,29 +1,29 @@
 # Naskah RS01–RS03
 
-Ini naskah per beat untuk tiga episode pertama, siap Ibu sunting langsung di tabel. Semua kode dan pesan error di kolom Layar sudah saya jalankan dengan Rust 1.100.1 dan PHP 8 di sini, jadi yang tampil di video sama dengan yang akan dilihat penonton. Belum ada kredit ElevenLabs yang dipakai.
+Ini naskah per beat untuk tiga episode pertama, siap Ibu sunting langsung di tabel. Semua kode dan pesan error di kolom Layar sudah saya jalankan dengan Rust 1.100.1 dan Python 3.13 di sini, jadi yang tampil di video sama dengan yang akan dilihat penonton. Belum ada kredit ElevenLabs yang dipakai.
 
 ## RS01 · Mengapa Programmer PHP Mulai Belajar Rust, dan Cara Memasangnya
 
-**Judul YouTube:** Belajar Rust untuk Pemula yang Sudah Bisa PHP: Mengapa Rust Dilirik dan Cara Memasangnya di Laptop. **Perkiraan:** 7 bab, 49 beat, ±8.900 karakter narasi, ±13 menit, ±2.000 kredit. **Prasyarat:** PHP dasar (variabel, fungsi, echo).
+**Judul YouTube:** Belajar Rust untuk Pemula: Mengapa Banyak Programmer Mulai Belajar Rust dan Cara Memasangnya. **Perkiraan:** 7 bab, 55 beat, 8.184 karakter narasi (±9,5 menit suara, ±12–13 menit dengan rekaman dan jeda), ±1.800 kredit Cahaya Turbo. **Prasyarat:** tidak ada; bisa diikuti oleh yang belum pernah memprogram.
 
 | Beat | Narasi | Layar |
 | --- | --- | --- |
-| b0\_1 | Lihat dua program ini. Keduanya punya salah ketik yang sama, yaitu nama fungsi tampilkan yang kurang satu huruf, di bagian yang tidak pernah dijalankan. | Layar terbelah. Kiri: Kode A (PHP), kanan: Kode B (Rust). Kata `tampilkn` di kedua sisi disorot oranye. |
-| b0\_2 | Program PHP di kiri tetap berjalan dengan tenang. Program Rust di kanan langsung ditolak, bahkan sebelum sempat dimulai. | Kiri: terminal `php kabar.php` mencetak "Kabar Kelas siap" (hijau). Kanan: `cargo run` mengeluarkan error E0425 (merah). |
+| b0\_1 | Lihat dua program ini. Yang kiri ditulis dengan Python, yang kanan dengan Rust. Keduanya punya salah ketik yang sama, yaitu nama fungsi tampilkan yang kurang satu huruf, di bagian yang tidak pernah dijalankan. | Layar terbelah. Kiri: Kode A (Python), kanan: Kode B (Rust). Kata `tampilkn` di kedua sisi disorot oranye. |
+| b0\_2 | Program Python di kiri tetap berjalan dengan tenang. Program Rust di kanan langsung ditolak, bahkan sebelum sempat dimulai. | Kiri: terminal `python3 kabar.py` mencetak "Kabar Kelas siap" (hijau). Kanan: `cargo run` mengeluarkan error E0425 (merah). |
 | b0\_3 | Jadi, mana yang sebenarnya lebih menolongmu? Simpan dulu jawabanmu, karena kita akan kembali ke dua program ini nanti. | Tanda tanya besar di antara kedua sisi, lalu keduanya mengecil ke pojok. |
-| b0\_4 | Laravel, framework PHP yang mungkin sudah sering kamu pakai, kini juga punya versi yang ditulis dengan Rust. Banyak programmer PHP mulai bertanya, apakah mereka juga perlu belajar Rust. | Kartu berita digambar ulang: "Laravel kini punya versi Rust" (tanpa logo). Nama Laravel ditulis dengan huruf biasa. |
+| b0\_4 | Rust kini dipakai di Windows, Android, dan Linux, dan framework web Laravel pun kini punya versi yang ditulis dengan Rust. Banyak orang mulai bertanya, apakah mereka perlu belajar Rust, dan dari mana memulainya. | Kartu berita digambar ulang: "Rust dipakai di Windows, Android, Linux, dan Laravel" (tanpa logo). Nama Laravel ditulis dengan huruf biasa. |
 | b0\_5 | Setelah menonton video ini, kamu bisa memasang Rust di laptopmu, membuat proyek pertama dengan Cargo, lalu menjalankan dan membangun programmu sendiri. | Kartu janji: tiga centang muncul satu per satu. |
-| b0\_6 | Ini episode pertama dari dua belas episode. Di sepanjang seri, kita membangun satu aplikasi bernama Kabar Kelas, tempat menulis kabar singkat untuk grup kelas. Bekalnya cukup PHP dasar. | Peta seri RS01–RS12 sebagai jalur; Kabar Kelas tumbuh dari kotak terminal kecil menjadi server. Label "Prasyarat: PHP dasar". |
+| b0\_6 | Ini episode pertama dari dua belas episode. Di sepanjang seri, kita membangun satu aplikasi bernama Kabar Kelas, tempat menulis kabar singkat untuk grup kelas. Kamu tidak perlu pengalaman memprogram sebelumnya. Kalau kamu pernah memakai bahasa lain, akan ada kotak kecil berisi padanannya. | Peta seri RS01–RS12 sebagai jalur; Kabar Kelas tumbuh dari kotak terminal kecil menjadi server. Label "Tanpa prasyarat". |
 | bab1 |  | Kartu bab: "Bab 1 · Kenapa Rust berbeda dari PHP?" |
-| b1\_1 | Supaya paham kenapa kedua program tadi diperlakukan berbeda, kita perlu melihat cara PHP dan Rust menjalankan kode. | Dua jalur kosong berlabel PHP (ungu) dan Rust (oranye). |
-| b1\_2 | PHP adalah bahasa yang diinterpretasi. Setiap kali programnya dijalankan, PHP membaca kodemu baris demi baris, lalu langsung mengerjakannya. | Animasi juru masak membaca resep satu baris, memasak, lalu membaca baris berikutnya. Label "diinterpretasi". |
+| b1\_1 | Pertama, apa itu program? Program adalah daftar perintah untuk komputer, dan bahasa pemrograman adalah cara kita menulis perintah itu dengan kata-kata yang bisa dibaca manusia. Supaya paham kenapa kedua program tadi diperlakukan berbeda, kita perlu melihat cara Python dan Rust menjalankan perintah itu. | Daftar perintah bergaya resep, lalu dua jalur kosong berlabel Python (ungu) dan Rust (oranye). |
+| b1\_2 | Python adalah bahasa yang diinterpretasi, begitu juga PHP dan JavaScript. Setiap kali programnya dijalankan, Python membaca kodemu baris demi baris, lalu langsung mengerjakannya. | Animasi juru masak membaca resep satu baris, memasak, lalu membaca baris berikutnya. Label "diinterpretasi". |
 | b1\_3 | Karena dibaca sambil dijalankan, baris yang tidak pernah dilewati juga tidak pernah benar-benar diperiksa. Itulah sebabnya salah ketik tadi bisa bersembunyi dengan aman. | Baris `tampilkn` di resep tidak pernah disentuh; juru masak melewatinya. |
 | b1\_4 | Rust bekerja dengan cara lain. Sebelum program dijalankan, ada compiler yang memeriksa seluruh kodemu dari atas sampai bawah. | Bengkel: lembar rancangan masuk ke mesin pemeriksa berlabel "compiler". |
 | b1\_5 | Kalau compiler menemukan kesalahan, program tidak dibuat sama sekali. Kalau semuanya benar, compiler mencetak sebuah file biner, yaitu program jadi yang bisa langsung dijalankan komputer. | Cabang dua: lampu merah menolak; lampu hijau mengeluarkan kotak logam berlabel "file biner". |
 | b1\_6 | Cara kerja inilah yang disebut dikompilasi. Pemeriksaannya ketat dan kadang terasa cerewet, tetapi banyak kesalahan tertangkap sebelum aplikasimu dipakai orang lain. | Label "dikompilasi". Daftar kecil: salah ketik, salah tipe, data dipakai setelah dipindah (dua terakhir diberi label "episode berikutnya"). |
 | b1\_7 | Inilah salah satu alasan Rust disukai. Dalam survei Stack Overflow tahun 2026, Rust menjadi bahasa yang paling dikagumi, dengan sekitar enam puluh tujuh persen penggunanya ingin terus memakainya. | Batang tunggal 67% berwarna oranye dengan sumber kecil "Stack Overflow Developer Survey 2026". |
 | b1\_8 | Alasan lainnya adalah kecepatan dan pemakaian memori yang hemat, karena Rust tidak memerlukan mesin tambahan untuk membersihkan memori saat program berjalan. Cara Rust melakukannya akan kita bongkar di episode tiga dan empat. | Dua ikon: speedometer dan chip memori. Tautan kecil "RS03, RS04". |
-| b1\_9 | Tetapi Rust bukan pengganti semua hal. PHP tetap lebih cepat untuk membuat website biasa. Rust bersinar saat kecepatan, keamanan memori, dan ketelitian benar-benar penting. | Neraca seimbang: PHP "cepat dibuat", Rust "cepat dijalankan, ketat diperiksa". |
+| b1\_9 | Tetapi Rust bukan pengganti semua hal. Python dan PHP tetap lebih cepat untuk ditulis, misalnya untuk skrip kecil atau website sederhana. Rust bersinar saat kecepatan, keamanan memori, dan ketelitian benar-benar penting. | Neraca seimbang: Python dan PHP "cepat dibuat", Rust "cepat dijalankan, ketat diperiksa". |
 | bab2 |  | Freeze ±2,5 detik, lalu kartu bab: "Bab 2 · Memasang Rust" |
 | b2\_1 | Sekarang kita pasang Rust. Alat resminya bernama rustup, yang memasang compiler Rust sekaligus Cargo, yaitu alat untuk membuat dan menjalankan proyek. | Diagram: rustup memasang dua kotak, rustc dan cargo. |
 | b2\_2 | Kalau kamu memakai Windows, buka situs rustup titik rs, lalu unduh file rustup-init titik exe. | Panduan bergambar Windows: browser generik dengan alamat rustup.rs, tombol unduh rustup-init.exe disorot. Label "Salin dari: rustup.rs". |
@@ -35,14 +35,14 @@ Ini naskah per beat untuk tiga episode pertama, siap Ibu sunting langsung di tab
 | b2\_8 | Lakukan hal yang sama untuk Cargo dengan mengetik cargo spasi strip strip version. | `cargo --version` → nomor versi Cargo. Tahan. |
 | b2\_9 | Terakhir, buka VS Code, masuk ke menu Extensions, lalu cari dan pasang ekstensi rust-analyzer. Ekstensi ini memberi warna pada kode, saran ketikan, dan tanda error langsung di editor. | Rekaman VS Code: panel Extensions, ketik rust-analyzer, tombol Install disorot. |
 | bab3 |  | Freeze, lalu kartu bab: "Bab 3 · Proyek pertama dengan Cargo" |
-| b3\_1 | Di PHP dengan Laravel, proyek baru biasanya dibuat dengan composer. Di Rust, tugas itu dikerjakan oleh Cargo. | Kiri: `composer create-project laravel/laravel ...` (ungu, diam). Kanan: `cargo new` (oranye). |
+| b3\_1 | Di Rust, setiap program disimpan dalam sebuah proyek, yaitu satu folder berisi kode dan pengaturannya. Proyek dibuat dan dijalankan oleh Cargo. | Kiri: `pip, npm, composer` (kotak kecil "Dari bahasa lain"). Kanan: `cargo new` (oranye). |
 | b3\_2 | Buka terminal di folder tempat kamu biasa menyimpan proyek, lalu ketik cargo spasi new spasi kabar strip kelas. | Terminal: `cargo new kabar-kelas`, keluaran "Creating binary (application) `kabar-kelas` package". Tahan. |
 | b3\_3 | Cargo baru saja membuat folder kabar-kelas lengkap dengan isinya. Buka folder itu di VS Code. | VS Code: File → Open Folder → kabar-kelas. Explorer menampilkan Cargo.toml, src/main.rs, .gitignore. |
-| b3\_4 | Berkas pertama yang perlu kamu kenal adalah Cargo titik toml. Isinya mirip composer titik json, yaitu nama proyek, versi, dan daftar paket yang dipakai. | Kode D (Cargo.toml) di kiri, potongan composer.json di kanan; `name`, `version`, `[dependencies]` dipasangkan dengan garis. |
+| b3\_4 | Berkas pertama yang perlu kamu kenal adalah Cargo titik toml. Isinya adalah identitas proyek, yaitu nama proyek, versi, dan daftar paket tambahan yang dipakai. | Kode D (Cargo.toml) di kiri, kotak "Dari bahasa lain" (package.json, composer.json) di kanan; `name`, `version`, `[dependencies]` dipasangkan dengan garis. |
 | b3\_5 | Baris edition menunjukkan aturan bahasa Rust yang dipakai. Proyek baru sekarang memakai edisi 2024. Bagian dependencies masih kosong karena kita belum memakai paket apa pun. | Sorot `edition = "2024"`, lalu `[dependencies]`. |
 | b3\_6 | Sekarang buka folder src, lalu file main titik rs. Di sinilah kode programmu ditulis. | Explorer: src/main.rs dibuka. Kode "Hello, world!" bawaan. |
-| b3\_7 | Fungsi main adalah pintu masuk program. Saat program dijalankan, Rust selalu memulai dari fungsi ini. Bedanya dengan PHP, kode Rust tidak bisa ditulis begitu saja di luar fungsi. | Sorot `fn main()`. Sisipan kecil: PHP menjalankan file dari baris pertama. |
-| b3\_8 | Perhatikan tanda seru pada println. Tanda itu berarti println adalah makro, semacam fungsi khusus yang ditulis ulang oleh compiler sebelum diperiksa. Untuk sekarang, anggap saja println sama dengan echo di PHP, ditambah baris baru di akhir. | Sorot `println!`. Kartu kecil: `echo "...\n";` ≈ `println!("...");` |
+| b3\_7 | Fungsi main adalah pintu masuk program. Saat program dijalankan, Rust selalu memulai dari fungsi ini. Kode Rust tidak bisa ditulis begitu saja di luar fungsi. Apa itu fungsi akan kita bahas di episode dua. | Sorot `fn main()`. Kotak "Dari bahasa lain": Python dan PHP menjalankan file dari baris pertama. |
+| b3\_8 | Perhatikan tanda seru pada println. Tanda itu berarti println adalah makro, semacam fungsi khusus yang ditulis ulang oleh compiler sebelum diperiksa. Untuk sekarang, cukup ingat bahwa println menuliskan teks ke layar, lalu pindah ke baris baru. | Sorot `println!`. Kotak "Dari bahasa lain" (print di Python, echo di PHP, console.log di JavaScript): `echo "...\n";` ≈ `println!("...");` |
 | b3\_9 | Jalankan programnya dengan mengetik cargo spasi run di terminal. | Terminal panel bawah VS Code: `cargo run`. |
 | b3\_10 | Cargo mengompilasi program, lalu langsung menjalankannya. Kalimat Hello, world muncul di baris terakhir. | Keluaran Compiling, Finished, Running, Hello, world! Baris terakhir disorot. Tahan. |
 | b3\_11 | Sekarang kita ubah menjadi papan judul Kabar Kelas. Hapus baris Hello world, lalu ketik empat baris println ini. Jeda videonya kalau kamu perlu waktu untuk mengetik. | Kode E diketik pelan (≤1,3 kali) dengan label "Salin dari: github.com/listyantidewi1/kabar-kelas-rust/blob/rs01/src/main.rs". |
@@ -53,13 +53,13 @@ Ini naskah per beat untuk tiga episode pertama, siap Ibu sunting langsung di tab
 | b4\_2 | Untuk versi yang siap dibagikan, ketik cargo spasi build spasi strip strip release. | `cargo build --release` → "Finished `release` profile \[optimized\]". |
 | b4\_3 | Hasilnya ada di folder target, lalu release. File bernama kabar-kelas itulah program jadi kita. Di Windows, namanya berakhiran titik exe. | Explorer: target/release/kabar-kelas disorot. Sisipan: kabar-kelas.exe (Windows). |
 | b4\_4 | Jalankan file itu langsung dari terminal, tanpa Cargo. Papan judul yang sama muncul, karena kodenya sudah menjadi program yang berdiri sendiri. | `./target/release/kabar-kelas` → papan judul. Tahan. |
-| b4\_5 | Ukurannya hanya ratusan kilobyte. Bandingkan dengan aplikasi PHP, yang selalu membutuhkan PHP terpasang di komputer yang menjalankannya. | `ls -lh` menampilkan ±435 KB. Diagram: file biner berdiri sendiri; file PHP bersandar pada kotak "PHP terpasang". |
+| b4\_5 | Ukurannya hanya ratusan kilobyte. Bandingkan dengan program Python atau PHP, yang selalu membutuhkan Python atau PHP terpasang di komputer yang menjalankannya. | `ls -lh` menampilkan ±435 KB. Diagram: file biner berdiri sendiri; file Python bersandar pada kotak "Python terpasang". |
 | bab5 |  | Freeze, lalu kartu bab: "Bab 5 · Pikirkan dulu" |
 | b5\_1 | Sekarang giliranmu berpikir. Kamu menyalin file hasil cargo build release ke laptop temanmu. Laptop itu memakai sistem operasi yang sama, tetapi belum pernah dipasangi Rust. Apakah programnya bisa dijalankan? Pikirkan dulu. | Kartu soal 1 dan hitung mundur 5 detik tanpa narasi. |
 | b5\_2 | Jawabannya bisa. File biner sudah berisi semua yang dibutuhkan program. Yang perlu sama hanyalah sistem operasinya, karena file untuk Linux tidak bisa langsung dipakai di Windows. | Laptop teman menampilkan papan judul (hijau). Catatan kecil: Linux ≠ Windows. |
 | b5\_3 | Soal kedua. Salah ketik berada di dalam fungsi yang tidak pernah dipanggil oleh main. Apakah Rust tetap menolak programnya? Pikirkan dulu. | Kartu soal 2 (potongan Kode B tanpa error) dan hitung mundur. |
 | b5\_4 | Ya, Rust tetap menolaknya. Compiler memeriksa semua kode, termasuk bagian yang tidak pernah dijalankan. Inilah jawaban dari dua program di awal video. | Kembali ke layar terbelah b0\_1; sisi Rust diberi label "diperiksa sebelum jalan". |
-| b5\_5 | Jadi, mana yang lebih menolongmu? PHP membiarkan program berjalan, tetapi kesalahannya baru muncul ketika fungsi itu akhirnya dipanggil, mungkin saat aplikasimu sedang dipakai orang. Rust menangkap kesalahan itu di laptopmu, sebelum ada yang dirugikan. | Kiri: kesalahan meledak di layar pengguna (ilustrasi). Kanan: kesalahan berhenti di bengkel. |
+| b5\_5 | Jadi, mana yang lebih menolongmu? Python membiarkan program berjalan, tetapi kesalahannya baru muncul ketika fungsi itu akhirnya dipanggil, mungkin saat aplikasimu sedang dipakai orang. Rust menangkap kesalahan itu di laptopmu, sebelum ada yang dirugikan. | Kiri: kesalahan meledak di layar pengguna (ilustrasi). Kanan: kesalahan berhenti di bengkel. |
 | bab6 |  | Freeze, lalu kartu bab: "Bab 6 · Membaca pesan error" |
 | b6\_1 | Pesan error Rust terkenal panjang, tetapi isinya sangat membantu. Mari kita sengaja membuat kesalahan. Hapus tanda kutip penutup di println terakhir. | Rekaman: tanda kutip sebelum tutup kurung dihapus; rust-analyzer memberi garis merah. |
 | b6\_2 | Jalankan cargo run. Perhatikan baris pertama: error, lalu kode E0765, lalu penjelasan singkat bahwa ada teks dalam tanda kutip yang tidak ditutup. | Keluaran Kode F. Baris `error[E0765]: unterminated double quote string` disorot. |
@@ -73,15 +73,13 @@ Ini naskah per beat untuk tiga episode pertama, siap Ibu sunting langsung di tab
 
 **Kode untuk layar RS01** (semua sudah dijalankan; keluaran disalin dari terminal):
 
-Kode A, kabar.php:
+Kode A, kabar.py (Python 3.13, berjalan dan mencetak "Kabar Kelas siap"):
 
-```php
-<?php
-function kirim_pengumuman() {
-    tampilkn("Besok libur");
-}
+```python
+def kirim_pengumuman():
+    tampilkn("Besok libur")
 
-echo "Kabar Kelas siap\n";
+print("Kabar Kelas siap")
 ```
 
 Kode B, src/main.rs dan keluarannya:
@@ -148,33 +146,33 @@ For more information about this error, try `rustc --explain E0765`.
 
 Kode G, rangkuman:
 
-| PHP dan Laravel | Rust |
+| Bahasa yang diinterpretasi (Python, PHP, JavaScript) | Rust |
 | --- | --- |
-| `php file.php` membaca sambil menjalankan | compiler memeriksa semua dulu, lalu membuat file biner |
-| `composer create-project` | `cargo new` |
-| composer.json | Cargo.toml |
-| `echo "...\n";` | `println!("...");` |
-| butuh PHP terpasang | file biner berdiri sendiri |
+| dibaca sambil dijalankan | compiler memeriksa semua dulu, lalu membuat file biner |
+| salah ketik di bagian yang tidak dijalankan bisa lolos | semua kode diperiksa sebelum program dibuat |
+| butuh Python atau PHP terpasang | file biner berdiri sendiri |
+| `print("...")` | `println!("...");` |
+| pip, npm, composer | `cargo new`, `cargo run`, `cargo build --release` |
 
 ## RS02 · Variabel, Tipe Data, dan Mutabilitas di Rust Dibandingkan dengan PHP
 
-**Judul YouTube:** Belajar Rust untuk Programmer PHP: Variabel, Tipe Data, dan Mutabilitas yang Berbeda dari PHP. **Prasyarat:** RS01.
+**Judul YouTube:** Belajar Rust untuk Pemula: Variabel, Tipe Data, dan Fungsi yang Diperiksa Ketat oleh Compiler. **Prasyarat:** RS01. Perkiraan: 6 bab, 43 beat, 6.754 karakter narasi (±8 menit suara, ±11 menit dengan rekaman dan jeda), ±1.500 kredit.
 
 | Beat | Narasi | Layar |
 | --- | --- | --- |
-| b0\_1 | Di PHP, kamu bisa menyimpan angka lima di sebuah variabel, lalu mengubahnya menjadi enam. Tidak ada yang aneh dengan itu. | Kode H (PHP) di kiri, terminal mencetak 6 (hijau). |
+| b0\_1 | Bayangkan kamu menyimpan angka lima di sebuah variabel, yaitu tempat menyimpan data yang diberi nama. Lalu kamu mengubahnya menjadi enam. Di banyak bahasa pemrograman, itu hal yang biasa saja. | Kode H (Python) di kiri, berlabel "bahasa lain"; terminal mencetak 6 (hijau). |
 | b0\_2 | Di Rust, kode yang sama persis ditolak. Bahkan mengubah angka lima menjadi enam pun tidak boleh. | Kode I di kanan, error E0384 merah. |
 | b0\_3 | Kenapa sebuah bahasa pemrograman melarang hal yang sesederhana itu? Dan bagaimana caranya supaya angka itu boleh berubah? | Tanda tanya di antara kedua kode. |
 | b0\_4 | Setelah menonton video ini, kamu bisa membuat variabel dengan let dan mut, memilih tipe data yang tepat, dan menulis fungsi yang parameternya punya tipe. | Kartu janji tiga centang. |
 | b0\_5 | Ini episode kedua. Kalau kamu belum memasang Rust atau belum membuat proyek Kabar Kelas, tonton dulu episode pertama. Hari ini, Kabar Kelas akan menyimpan kabar pertamanya. | Peta seri, RS02 menyala; kartu prasyarat RS01 (terlipat). |
 | bab1 |  | Kartu bab: "Bab 1 · Variabel yang tersegel" |
-| b1\_1 | Di PHP, variabel ditandai dengan tanda dolar, dan isinya boleh diganti kapan saja. Variabel di PHP seperti kotak terbuka. Siapa pun bisa mengambil isinya dan menaruh isi baru. | Kotak logam terbuka berlabel `$suka`, angka 5 diganti 6. |
+| b1\_1 | Variabel adalah kotak berlabel untuk menyimpan data, misalnya jumlah suka sebuah kabar. Di banyak bahasa, isi kotak itu boleh diganti kapan saja, seperti kotak terbuka. Siapa pun bisa mengambil isinya dan menaruh isi baru. | Kotak logam terbuka berlabel `suka, angka 5 diganti 6. Kotak kecil "Dari bahasa lain": suka = 6 (Python), $suka = 6; (PHP)`. |
 | b1\_2 | Di Rust, variabel dibuat dengan kata let. Kotaknya langsung tersegel setelah diisi. Isinya bisa dibaca sebanyak apa pun, tetapi tidak bisa diganti. | Kotak berlabel `suka` diberi segel hijau patina. Panah "baca" boleh, panah "ganti" memantul. |
 | b1\_3 | Inilah yang disebut immutable, artinya tidak bisa diubah. Di Rust, semua variabel immutable sampai kamu mengatakan sebaliknya. | Label "immutable (bawaan)". |
 | b1\_4 | Kenapa begitu? Karena di program yang besar, banyak bug muncul dari nilai yang diam-diam berubah di tempat yang tidak kamu duga. Dengan segel ini, kamu langsung tahu nilai mana yang tetap dan mana yang bisa berubah. | Kode panjang bergulir; satu baris yang mengubah nilai diam-diam berkedip merah. |
 | b1\_5 | Kalau sebuah nilai memang perlu berubah, tambahkan kata mut setelah let. Mut adalah singkatan dari mutable, artinya boleh diubah. Segelnya dibuka, dan semua orang yang membaca kode tahu bahwa nilai ini akan berubah. | `let mut suka = 5;` Segel terbuka berwarna oranye. |
 | bab2 |  | Freeze, lalu kartu bab: "Bab 2 · Tipe data" |
-| b2\_1 | Perbedaan kedua ada pada tipe data. Di PHP, satu variabel boleh berisi angka, lalu berisi teks. Di Rust, setiap variabel punya satu tipe yang tidak bisa berganti. | Kiri: Kode J (PHP, `$suka = "banyak"`) jalan. Kanan: Kode K, error E0308 "expected integer, found `&str`". |
+| b2\_1 | Perbedaan kedua ada pada tipe data, yaitu jenis isi kotak. Di bahasa seperti Python, satu variabel boleh berisi angka, lalu berisi teks. Di Rust, setiap variabel punya satu tipe yang tidak bisa berganti. | Kiri: Kode J (P`ython, suka = "banyak") ber`jalan. Kanan: Kode K, error E0308 "expected integer, found `&str`". |
 | b2\_2 | Untuk angka bulat, Rust punya beberapa tipe. Yang paling sering dipakai adalah i32 untuk angka yang boleh negatif, dan u32 untuk angka yang tidak pernah negatif, seperti jumlah suka. | Dua laci: i32 (− dan +), u32 (hanya +). |
 | b2\_3 | Huruf i berarti integer, yaitu angka bulat yang boleh bertanda minus. Huruf u berarti unsigned, yaitu tanpa tanda minus. Angka tiga puluh dua menunjukkan ukurannya, yaitu tiga puluh dua bit. | Label huruf i, u, dan 32 dipisah dengan warna. |
 | b2\_4 | Untuk angka desimal ada f64, untuk benar atau salah ada bool, dan untuk satu karakter ada char. Teks punya dua bentuk, dan perbedaannya akan sangat penting di episode tiga dan empat. Untuk sekarang, teks yang ditulis langsung di kode cukup kita simpan apa adanya. | Kartu tipe: f64, bool, char, teks (dua kartu, satu diberi stiker "RS03–RS04"). |
@@ -183,8 +181,8 @@ Kode G, rangkuman:
 | bab3 |  | Freeze, lalu kartu bab: "Bab 3 · Kabar pertama" |
 | b3\_1 | Sekarang kita praktik. Buka proyek kabar-kelas dari episode pertama, lalu buka file main titik rs. | VS Code: proyek kabar-kelas, src/main.rs (Kode E dari RS01). |
 | b3\_2 | Di bawah papan judul, kita simpan satu kabar. Ketik variabel judul, penulis, dan suka seperti ini. | Diketik pelan: tiga baris let (bagian Kode L). Label "Salin dari: github.com/listyantidewi1/kabar-kelas-rust/blob/rs02/src/main.rs". |
-| b3\_3 | Untuk menampilkannya, tulis nama variabel di dalam kurung kurawal pada println. Rust akan mengganti kurung kurawal itu dengan isi variabelnya, mirip seperti variabel di dalam tanda kutip dua di PHP. | `println!("{penulis}: {judul}");` Sisipan PHP: `echo "$penulis: $judul\n";` |
-| b3\_4 | Sekarang, seseorang menyukai kabar itu. Di PHP kita biasa menulis suka plus plus. Coba ketik itu di Rust. | Diketik `suka++;` |
+| b3\_3 | Untuk menampilkannya, tulis nama variabel di dalam kurung kurawal pada println. Rust akan mengganti kurung kurawal itu dengan isi variabelnya. | `println!("{penulis}: {judul}");` `diketik. Kotak "Dari bahasa lain": print(f"{penulis}: {judul}") di Python.` |
+| b3\_4 | Sekarang, seseorang menyukai kabar itu, jadi jumlah suka harus bertambah satu. Di beberapa bahasa, seperti PHP, JavaScript, dan C, kita bisa menulis suka plus plus. Coba ketik itu di Rust. | Diketik `suka++;` |
 | b3\_5 | Rust menolaknya dan memberi tahu bahwa Rust tidak punya operator plus plus. Pesan errornya bahkan menyarankan penggantinya, yaitu plus sama dengan satu. | Error "Rust has no postfix increment operator", lalu baris `help: use += 1 instead` disorot. Tahan. |
 | b3\_6 | Ganti dengan suka plus sama dengan satu, lalu jalankan lagi. Kali ini muncul error yang kita lihat di awal video. | `suka += 1;` → error E0384 "cannot assign twice to immutable variable". |
 | b3\_7 | Baca bagian help di bawahnya. Rust menyarankan untuk menambahkan mut pada baris tempat suka dibuat. Compiler tidak hanya menolak, tetapi juga menunjukkan jalan keluarnya. | Sorot `help: consider making this binding mutable` dan `let mut suka = 5;` dengan tanda plus hijau. |
@@ -194,13 +192,13 @@ Kode G, rangkuman:
 | b3\_11 | Ketik baris ini. Trim membuang spasi di awal dan akhir, parse mengubah teks menjadi angka, dan unwrap membuka hasilnya. Unwrap akan kita bahas lebih dalam di episode enam, karena ia punya risiko kalau teksnya bukan angka. | `let komentar: u32 = komentar.trim().parse().unwrap();` diketik pelan; tiga bagian disorot bergantian sesuai kalimat. |
 | b3\_12 | Perhatikan bedanya dengan mut. Shadowing membuat kotak baru, sehingga tipenya boleh berbeda dari kotak lama. Sedangkan mut hanya mengganti isi kotak yang sama, sehingga tipenya harus tetap. | Diagram dua baris: shadowing = kotak baru (teks → angka); mut = kotak sama (angka → angka). |
 | bab4 |  | Freeze, lalu kartu bab: "Bab 4 · Fungsi bertipe" |
-| b4\_1 | Kabar Kelas perlu menghitung poin sebuah kabar. Setiap suka bernilai satu poin, dan setiap komentar bernilai dua poin. Kita buat fungsinya. | Rumus kecil: poin = suka + komentar × 2. |
-| b4\_2 | Di atas fungsi main, ketik fn hitung\_poin. Setiap parameter wajib punya tipe, dan tanda panah menunjukkan tipe nilai yang dikembalikan. | Fungsi Kode L diketik pelan; `suka: u32`, `komentar: u32`, `-> u32` disorot satu per satu. Sisipan PHP: `function hitung_poin(int $suka, int $komentar): int`. |
+| b4\_1 | Kabar Kelas perlu menghitung poin sebuah kabar. Setiap suka bernilai satu poin, dan setiap komentar bernilai dua poin. Untuk itu kita membuat fungsi, yaitu sekumpulan perintah yang diberi nama, menerima masukan, dan memberi hasil, sehingga bisa dipakai berulang kali. | Mesin kecil berlabel hitung\_poin: dua lubang masuk (suka, komentar), satu lubang keluar (poin). Rumus kecil: poin = suka + komentar × 2. |
+| b4\_2 | Di atas fungsi main, ketik fn hitung\_poin. Setiap masukan, yang disebut parameter, wajib punya tipe, dan tanda panah menunjukkan tipe hasil yang dikembalikan. | Fungsi Kode L diketik pelan; `suka: u32`, `komentar: u32`, `dan -> u32 disorot satu per satu, sambil lubang mesin diberi label tipe yang sama`. |
 | b4\_3 | Perhatikan baris di dalamnya. Tidak ada kata return, dan tidak ada titik koma di akhir. Di Rust, baris terakhir tanpa titik koma otomatis menjadi nilai yang dikembalikan. | Sorot `suka + komentar * 2` dan ketiadaan titik koma (lingkaran kosong). |
 | b4\_4 | Sekarang kita uji. Tambahkan titik koma di akhir baris itu, lalu jalankan. | Titik koma ditambahkan. `cargo run` → Kode M. |
 | b4\_5 | Rust menolak karena fungsi itu sekarang tidak mengembalikan apa-apa, padahal tipenya dijanjikan u32. Lihat baris help paling bawah. Rust menyarankan untuk menghapus titik koma itu. | Sorot "expected `u32`, found `()`", lalu "help: remove this semicolon to return this value". Tahan. |
 | b4\_6 | Hapus lagi titik komanya. Lalu, di dalam main, panggil fungsi itu dan simpan hasilnya di variabel poin. | `let poin = hitung_poin(suka, komentar);` diketik. |
-| b4\_7 | Terakhir, kita beri label. Di Rust, if juga bisa menghasilkan nilai, mirip operator tanda tanya di PHP. Kalau poin sepuluh atau lebih, labelnya populer. Kalau tidak, labelnya biasa. | `let label = if poin >= 10 { "populer" } else { "biasa" };` Sisipan PHP: `$label = $poin >= 10 ? "populer" : "biasa";` |
+| b4\_7 | Terakhir, kita beri label. Di Rust, if juga bisa menghasilkan nilai. Kalau poin sepuluh atau lebih, labelnya populer. Kalau tidak, labelnya biasa. | `let label = if poin >= 10 { "populer" } else { "biasa" };` `Kotak "Dari bahasa lain": "populer" if poin >= 10 else "biasa" (Python).` |
 | b4\_8 | Tambahkan satu println untuk menampilkan suka, komentar, poin, dan labelnya. Simpan, lalu jalankan. Kabar pertama di Kabar Kelas sekarang punya poin dua belas dan berlabel populer. | Keluaran Kode N. Baris terakhir disorot. Tahan. |
 | bab5 |  | Freeze, lalu kartu bab: "Bab 5 · Pikirkan dulu" |
 | b5\_1 | Soal pertama. Variabel x berisi lima. Di baris berikutnya, kita menulis let x sama dengan x tambah satu. Apakah kode ini lolos compile? Pikirkan dulu. | Kode O di kartu soal; hitung mundur 5 detik tanpa narasi. |
@@ -214,14 +212,13 @@ Kode G, rangkuman:
 
 **Kode untuk layar RS02:**
 
-Kode H (PHP) dan Kode J:
+Kode H dan Kode J (Python 3.13, berjalan dan mencetak "banyak"):
 
-```php
-<?php
-$suka = 5;
-$suka = 6;
-$suka = "banyak";
-echo $suka . "\n";
+```python
+suka = 5
+suka = 6
+suka = "banyak"
+print(suka)
 ```
 
 Kode I dan error E0384:
@@ -323,17 +320,17 @@ let suka: u32 = -1; // soal 2
 
 Kode Q, rangkuman:
 
-| PHP | Rust |
-| --- | --- |
-| `$suka = 5;` boleh diganti kapan saja | `let suka = 5;` tersegel; `let mut suka = 5;` boleh diganti |
-| satu variabel boleh angka lalu teks | satu variabel satu tipe; shadowing membuat variabel baru |
-| `$suka++;` | `suka += 1;` |
-| `function f(int $a): int { return ...; }` | `fn f(a: u32) -> u32 { ... }` tanpa titik koma di baris terakhir |
-| `$x ? "a" : "b"` | `if x { "a" } else { "b" }` |
+| Konsep | Rust | Di bahasa lain (kotak kecil) |
+| --- | --- | --- |
+| variabel | `let suka = 5;` tersegel; `let mut suka = 5;` boleh diganti | Python dan PHP boleh diganti kapan saja |
+| tipe | satu variabel satu tipe; shadowing membuat variabel baru | Python dan PHP boleh berganti tipe |
+| tambah satu | `suka += 1;` | `$suka++` di PHP, `suka += 1` di Python |
+| fungsi | `fn f(a: u32) -> u32 { ... }` tanpa titik koma di baris terakhir | `def f(a: int) -> int:` di Python |
+| if bernilai | `if x { "a" } else { "b" }` | `"a" if x else "b"` di Python |
 
 ## RS03 · Ownership di Rust: Siapa Sebenarnya Pemilik Data Ini?
 
-**Judul YouTube:** Belajar Rust untuk Programmer PHP: Ownership, atau Siapa Sebenarnya Pemilik Data Ini? **Prasyarat:** RS02.
+**Judul YouTube:** Belajar Rust untuk Pemula: Ownership, atau Siapa Sebenarnya Pemilik Data Ini? **Prasyarat:** RS02. Perkiraan: 6 bab, 43 beat, 6.670 karakter narasi (±8 menit suara, ±11 menit dengan rekaman dan jeda), ±1.500 kredit.
 
 | Beat | Narasi | Layar |
 | --- | --- | --- |
@@ -344,7 +341,7 @@ Kode Q, rangkuman:
 | b0\_5 | Ownership adalah ciri paling khas dari Rust, dan sering dianggap bagian tersulit. Karena itu, kita akan menggambarnya pelan-pelan. Pastikan kamu sudah menonton episode dua tentang variabel dan tipe data. | Peta seri, RS03 menyala; kartu prasyarat RS02. |
 | bab1 |  | Kartu bab: "Bab 1 · Siapa yang membereskan memori?" |
 | b1\_1 | Setiap program menyimpan data di memori. Setelah data tidak dipakai lagi, memorinya harus dikembalikan. Kalau tidak, memori akan terus penuh sampai program melambat atau berhenti. | Rak memori terisi kotak; kotak yang tak terpakai menumpuk sampai rak penuh (merah). |
-| b1\_2 | Di PHP, kamu tidak pernah memikirkan hal ini. PHP menghitung berapa banyak bagian program yang masih memakai sebuah nilai, lalu membuangnya sendiri saat hitungannya menjadi nol. | Kotak ungu dengan penghitung 2 → 1 → 0, lalu kotak dibuang oleh petugas berlabel "PHP". |
+| b1\_2 | Di kebanyakan bahasa, seperti Python, PHP, JavaScript, dan Java, kamu hampir tidak pernah memikirkan hal ini. Bahasa-bahasa itu punya petugas pembersih otomatis yang bekerja saat program berjalan, mencari data yang sudah tidak dipakai, lalu membuangnya. | Kotak ungu dengan penghitung pemakai 2, 1, lalu 0, kemudian dibuang oleh petugas berlabel "pembersih otomatis". Kotak kecil: Python, PHP, JavaScript, Java. |
 | b1\_3 | Cara itu nyaman, tetapi penghitungannya terjadi saat program berjalan. Rust memilih cara lain. Rust menentukan kapan setiap data dibuang sejak program dikompilasi, dengan satu sistem yang disebut ownership, atau kepemilikan. | Petugas hilang; diganti lembar aturan yang dicap compiler di bengkel. |
 | b1\_4 | Sebelum masuk ke aturannya, kita perlu tahu dua tempat penyimpanan. Stack adalah rak kecil yang sangat cepat, untuk data yang ukurannya pasti, seperti angka u32. | Rak "stack": kotak-kotak kecil sama ukuran berisi angka. |
 | b1\_5 | Heap adalah gudang besar, untuk data yang ukurannya bisa berubah, seperti teks yang bisa bertambah panjang. Untuk teks seperti ini, Rust memakai tipe String. | Gudang "heap": kotak panjang berisi "Besok ulangan Matematika". |
@@ -355,7 +352,7 @@ Kode Q, rangkuman:
 | b2\_3 | Aturan ketiga, saat pemiliknya keluar dari lingkupnya, nilainya langsung dibuang. Lingkup adalah bagian kode di antara kurung kurawal buka dan tutup. | Aturan 3; kurung kurawal digambar sebagai pagar. |
 | b2\_4 | Kita buktikan aturan ketiga. Di dalam kurung kurawal ini, kita membuat variabel sementara dan mencetaknya. Setelah kurung kurawal ditutup, kita mencoba mencetaknya lagi. | Kode S diketik di proyek uji. |
 | b2\_5 | Rust berkata variabel sementara tidak ditemukan. Bagian help menjelaskan bahwa variabel itu hanya ada di lingkup yang lain. Begitu kurung kurawal ditutup, Rust membuang isinya. Ini disebut drop. | Error E0425 + help; animasi pagar ditutup dan kotak di heap hancur (drop). |
-| b2\_6 | Karena Rust tahu persis di mana setiap lingkup berakhir, ia tidak perlu petugas penghitung seperti PHP. Waktu membuangnya sudah diputuskan saat kode dikompilasi. | Lembar aturan dicap; garis waktu kompilasi lawan saat berjalan. |
+| b2\_6 | Karena Rust tahu persis di mana setiap lingkup berakhir, ia tidak perlu petugas pembersih otomatis. Waktu membuangnya sudah diputuskan saat kode dikompilasi. | Lembar aturan dicap; garis waktu kompilasi lawan saat berjalan. |
 | bab3 |  | Freeze, lalu kartu bab: "Bab 3 · Data yang berpindah" |
 | b3\_1 | Sekarang kita kembali ke misteri di awal. Apa yang terjadi saat kita menulis let b sama dengan a, dan a berisi String? | Kode V (tanpa println). Label `a` dengan panah ke heap. |
 | b3\_2 | Rust tidak menyalin isi teksnya di gudang heap, karena menyalin data yang besar itu lambat. Rust juga tidak membiarkan a dan b sama-sama menjadi pemilik, karena itu melanggar aturan kedua. | Dua pilihan dicoret: "salin isi (lambat)" dan "dua pemilik (dilarang)". |
@@ -363,7 +360,7 @@ Kode Q, rangkuman:
 | b3\_4 | Kenapa a harus dicoret? Bayangkan kalau a dan b sama-sama pemilik. Saat lingkupnya berakhir, keduanya akan mencoba membuang isi yang sama dua kali, dan memori program bisa rusak. Ownership mencegah hal itu sejak awal. | Dua tangan mencoba membuang kotak yang sama; kotak retak (merah), lalu diputar mundur. |
 | b3\_5 | Hal yang sama terjadi saat sebuah String dikirim ke fungsi. Parameter fungsi itu menjadi pemilik barunya, dan saat fungsi selesai, isinya dibuang. | Kode R: label `judul` masuk ke dalam kotak fungsi `tampilkan`, lalu kotak heap hancur saat fungsi selesai. |
 | b3\_6 | Itulah jawaban misteri tadi. Pada pemanggilan pertama, judul sudah pindah ke fungsi tampilkan dan dibuang di sana. Pada pemanggilan kedua, judul sudah tidak punya apa-apa lagi. | Kembali ke error E0382; "value moved here" dan "value used here after move" disorot bergantian. |
-| b3\_7 | Di PHP, kode yang sama berjalan tanpa masalah, karena PHP mengurus salinan dan penghitungannya sendiri saat program berjalan. | Kode T (PHP) di samping, keluaran dua baris (hijau). |
+| b3\_7 | Di Python, kode yang sama berjalan tanpa masalah, karena petugas pembersihnya terus mencatat siapa saja yang masih memakai data itu selama program berjalan. | Kode T (Python) di samping, keluaran dua baris (hijau). |
 | b3\_8 | Lalu bagaimana dengan angka? Angka u32 ukurannya kecil dan pasti, dan seluruhnya tinggal di rak stack. Menyalinnya sangat murah, jadi Rust langsung menyalinnya. Tipe seperti ini disebut tipe Copy. | Kotak angka difotokopi: `a = 5`, `b = 5`, keduanya tetap hijau. |
 | bab4 |  | Freeze, lalu kartu bab: "Bab 4 · Praktik di Kabar Kelas" |
 | b4\_1 | Buka lagi proyek kabar-kelas. Ubah judul menjadi String dengan menulis String titik dua titik dua from. Dengan begitu, judul menjadi teks milik sendiri yang tersimpan di heap. | `let judul = String::from("Besok ulangan Matematika");` diketik; label "Salin dari: github.com/listyantidewi1/kabar-kelas-rust/blob/rs03/src/main.rs". |
@@ -372,7 +369,7 @@ Kode Q, rangkuman:
 | b4\_4 | Error yang sama muncul. Sekarang baca dua bagian di bawahnya. Bagian note mengatakan bahwa parameter tampilkan mengambil kepemilikan nilai, dan menyarankan untuk meminjam saja. Bagian help menyarankan clone. | Sorot "this parameter takes ownership of the value", lalu "consider cloning the value". Tahan. |
 | b4\_5 | Saran meminjam akan kita pelajari di episode berikutnya. Untuk sekarang, kita pakai clone. Clone membuat salinan lengkap isinya di heap, lalu salinan itulah yang dikirim ke fungsi. | `judul.clone()` ditambahkan di kedua pemanggilan; animasi fotokopi kotak heap. |
 | b4\_6 | Jalankan lagi. Kabar tampil dua kali. Tetapi ingat, setiap clone menyalin seluruh teks. Untuk teks pendek tidak masalah, tetapi untuk data besar cara ini boros. | Keluaran dua baris \[KABAR\]; ikon fotokopi dengan tanda "boros". |
-| b4\_7 | Ada cara lain, yaitu fungsi yang menerima kepemilikan, lalu mengembalikannya. Buat fungsi tandai\_penting yang menerima judul, lalu mengembalikan String baru dengan awalan PENTING. | Fungsi `tandai_penting` diketik pelan; `format!` disorot dengan sisipan PHP `"PENTING! $judul"`. |
+| b4\_7 | Ada cara lain, yaitu fungsi yang menerima kepemilikan, lalu mengembalikannya. Buat fungsi tandai\_penting yang menerima judul, lalu mengembalikan String baru dengan awalan PENTING. | Fungsi `tandai_penting` diketik pelan; `format!` disorot `sebagai cara menyusun teks baru dari beberapa bagian`. |
 | b4\_8 | Di main, kirim judul ke tandai\_penting, lalu tangkap hasilnya di variabel judul yang baru, dengan shadowing yang kita pelajari di episode dua. Setelah itu, tampilkan. | `let judul = tandai_penting(judul);` dan `tampilkan(judul);` Animasi label keluar dari fungsi dan kembali ke main. |
 | b4\_9 | Sekarang perhatikan fungsi hitung\_poin. Kita mengirim suka dan komentar ke sana, lalu masih mencetak keduanya di baris terakhir. Tidak ada error, karena keduanya angka bertipe Copy. | Sorot `hitung_poin(suka, komentar)` lalu println terakhir; ikon fotokopi kecil. |
 | b4\_10 | Jalankan programnya. Semua kabar tampil, termasuk versi PENTING-nya. | Keluaran Kode W. Tahan. |
@@ -453,17 +450,15 @@ help: the binding `sementara` is available in a different scope in the same func
   |             ^^^^^^^^^
 ```
 
-Kode T (PHP, berjalan tanpa masalah):
+Kode T (Python 3.13, berjalan tanpa masalah):
 
-```php
-<?php
-function tampilkan($judul) {
-    echo "[KABAR] $judul\n";
-}
+```python
+def tampilkan(judul):
+    print(f"[KABAR] {judul}")
 
-$judul = "Besok ulangan Matematika";
-tampilkan($judul);
-tampilkan($judul);
+judul = "Besok ulangan Matematika"
+tampilkan(judul)
+tampilkan(judul)
 ```
 
 Kode U dan V (soal):
@@ -532,10 +527,10 @@ Suka: 6 | Komentar: 3 | Poin: 12 (populer)
 
 Kode X, rangkuman:
 
-| PHP | Rust |
-| --- | --- |
-| memori dibereskan saat program berjalan dengan menghitung pemakai | waktu membuang ditentukan saat kompilasi lewat ownership |
-| satu nilai boleh dipakai banyak variabel | satu nilai, satu pemilik; String berpindah (move) |
-| variabel tetap bisa dipakai setelah dikirim ke fungsi | String yang dikirim ke fungsi pindah ke fungsi itu |
-| angka disalin | angka bertipe Copy, juga disalin |
-| tidak perlu clone | `clone()` menyalin isi heap, aman tetapi boros |
+| Konsep | Rust | Di kebanyakan bahasa lain |
+| --- | --- | --- |
+| membereskan memori | diputuskan saat kompilasi lewat ownership | petugas pembersih otomatis saat program berjalan |
+| pemilik data | satu nilai, satu pemilik; String berpindah (move) | satu data boleh dipakai banyak variabel |
+| mengirim teks ke fungsi | String pindah ke fungsi itu | variabel tetap bisa dipakai |
+| angka | bertipe Copy, disalin | disalin |
+| salinan penuh | `clone()`, aman tetapi boros | jarang perlu dipikirkan |
