@@ -42,7 +42,7 @@
     glow(ctx, SW / 2, IMG_TOP + 380, 520, P.violet, 0.35);
     txt(ctx, TL.cta_heading || "TONTON VIDEO LENGKAPNYA", SW / 2, IMG_TOP + 70, 36, { align: "center", weight: 900, color: P.amber });
     H.para(ctx, TL.full_title, SW / 2, IMG_TOP + 150, 58, 860, { align: "center", weight: 900, lh: 1.15, color: P.ink });
-    bip(ctx, SW / 2, IMG_TOP + 430, 190, { mood: "happy", t, wave: l });
+    if (D.ctaArt) D.ctaArt(ctx, SW / 2, IMG_TOP + 545, t, l); else bip(ctx, SW / 2, IMG_TOP + 430, 190, { mood: "happy", t, wave: l });
     panel(ctx, 110, IMG_TOP + 600, 860, 120, { stroke: hexA(P.amber, 0.8), lw: 5 });
     txt(ctx, TL.link, SW / 2, IMG_TOP + 680, 52, { align: "center", color: P.amber, weight: 900, fit: 820 });
     ctx.restore();

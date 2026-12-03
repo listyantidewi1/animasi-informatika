@@ -189,5 +189,6 @@
     if (u > 0.1) L.t(ctx, nilai, x + wMax * frac * eout(u) + 20, y + h * 0.72, 40, { mono: true, weight: 700, color: L.ink() });
   };
   // Short vertikal: latar hitam hangat dan aksen merah Laravel
-  if (g.location && /\/short\//.test(g.location.pathname) && D.P) { D.P.bg0 = C.hitam; D.P.bg1 = "#1A1916"; D.P.amber = C.merah; D.P.kotak = "rgba(23,23,20,0.92)"; }
+  if (g.location && /\/short\//.test(g.location.pathname) && D.P) { D.P.bg0 = C.hitam; D.P.bg1 = "#1A1916"; D.P.amber = C.merah; D.P.kotak = "rgba(23,23,20,0.92)"; D.P.panel = "#171714"; D.P.violet = C.merah;
+    D.ctaArt = function (ctx, x, y, t) { L.balok(ctx, x, y + Math.sin(t * 2) * 6, 80, 80, 80, "merah", { glow: 26 }); }; }
 })(typeof window !== "undefined" ? window : globalThis);
