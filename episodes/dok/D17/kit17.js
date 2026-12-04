@@ -244,11 +244,19 @@
   // panel editor bergaya VS Code terang: file = path tampil di tab; lines = isi berkas; o.ketik = {dari, sampai, mulai, cps}
   //   baris < dari sudah ada, [dari, sampai) diketik mulai detik `mulai` dengan cps karakter/detik (indentasi langsung muncul), >= sampai belum ada (kecuali o.semua)
   //   o.hl = {i: a} sorot baris; o.mark = [{i, s, a, col}] kotak di sekitar potongan teks pada baris i
-  L.ketikSelesai = (lines, k) => { let n = 0; for (let i = k.dari; i < k.sampai; i++) n += lines[i].trimStart().length + 1; return k.mulai + n / (k.cps || 16); };
+  L.ketikSelesai = (lines, k) => { let n = 0; const idx = k.baris || Array.from({ length: k.sampai - k.dari }, (_, j) => k.dari + j); idx.forEach(i => n += lines[i].trimStart().length + 1); return k.mulai + n / (k.cps || 16); };
+  // ambil potongan baris (rentang [dari, sampai)) sesuai urutan berkas; kembalikan {lines, idx: indeks asli -> indeks baru}
+  L.pilih = function (lines, rentang) { const keep = new Set(); rentang.forEach(([a, b]) => { for (let i = a; i < b; i++) keep.add(i); });
+    const out = [], idx = {}; lines.forEach((s, i) => { if (keep.has(i)) { idx[i] = out.length; out.push(s); } }); return { lines: out, idx }; };
   L.editor = function (ctx, x, y, w, h, file, lines, l, t, o = {}) {
     const a = o.a == null ? 1 : o.a; if (a <= 0.01) return; const sz = o.size || 30, lh = sz * 1.5, tabH = 58, gut = 78;
     const k = o.ketik; let vis = lines.map(s => s), curI = -1, curX = 0;
-    if (k) { const cps = k.cps || 16; let left = Math.max(0, (l - k.mulai) * cps);
+    if (k && k.baris) { const cps = k.cps || 16; let left = Math.max(0, (l - k.mulai) * cps); const set = new Set(k.baris);
+      vis = lines.slice(); k.baris.forEach(i => { if (curI >= 0) { vis[i] = null; return; } const s = lines[i], ind = s.length - s.trimStart().length, body = s.trimStart();
+        if (left >= body.length + 1) { left -= body.length + 1; return; } curI = i; const n = Math.floor(left); left = 0; vis[i] = s.slice(0, ind) + body.slice(0, n); });
+      if (o.rapat) { /* baris belum diketik disembunyikan tanpa celah */ }
+      if (curI < 0 && l < L.ketikSelesai(lines, k) + 1.2) curI = k.baris[k.baris.length - 1]; }
+    else if (k) { const cps = k.cps || 16; let left = Math.max(0, (l - k.mulai) * cps);
       vis = lines.map((s, i) => { if (i < k.dari) return s; if (i >= k.sampai) return o.semua ? s : null; if (curI >= 0) return null;
         const ind = s.length - s.trimStart().length, body = s.trimStart();
         if (left >= body.length + 1) { left -= body.length + 1; return s; }
@@ -265,7 +273,7 @@
     ctx.strokeStyle = "#21201C"; ctx.lineWidth = 2.5; ctx.strokeRect(x, y, w, h);
     // gulir: jaga baris kursor (atau o.lihat) tetap terlihat
     const maxRows = Math.floor((h - tabH - 24) / lh); let ada = 0; vis.forEach((s, i) => { if (s != null) ada = i + 1; });
-    let target = o.lihat != null ? o.lihat : (curI >= 0 ? curI : 0); let top = 0;
+    let target = o.lihat != null ? o.lihat : (curI >= 0 ? curI : k ? (k.baris ? k.baris[k.baris.length - 1] : k.sampai - 1) : 0); if (target == null || target < 0) target = 0; let top = 0;
     if (o.atas != null) top = o.atas; else if (ada > maxRows) top = clamp(target - Math.floor(maxRows * 0.6), 0, Math.max(0, ada - maxRows));
     if (o.gulir) top = o.gulir;  // angka pecahan untuk animasi gulir
     ctx.save(); ctx.beginPath(); ctx.rect(x, y + tabH, w, h - tabH); ctx.clip();
