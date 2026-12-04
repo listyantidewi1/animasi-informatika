@@ -27,7 +27,8 @@
     const fam = o.mono ? MONO : SANS; let sz = size; ctx.font = `${o.weight || 600} ${sz}px ${fam}`;
     while (o.fit && sz > 18 && ctx.measureText(s).width > o.fit) { sz -= 2; ctx.font = `${o.weight || 600} ${sz}px ${fam}`; }
     if (o.ls != null) ctx.letterSpacing = o.ls + "px";
-    ctx.fillStyle = o.color || C.inkG; ctx.textAlign = o.align || "left"; ctx.textBaseline = o.base || "alphabetic"; ctx.fillText(s, x, y);
+    const a = o.a == null ? 1 : o.a; ctx.textAlign = o.align || "left"; ctx.textBaseline = o.base || "alphabetic";
+    if (a > 0.01) { ctx.save(); ctx.globalAlpha *= Math.min(1, a); ctx.fillStyle = o.color || C.inkG; ctx.fillText(s, x, y); ctx.restore(); }
     const w = ctx.measureText(s).width; if (o.ls != null) ctx.letterSpacing = "0px"; return w;
   };
   L.wrap = function (ctx, s, size, maxW, o = {}) {
