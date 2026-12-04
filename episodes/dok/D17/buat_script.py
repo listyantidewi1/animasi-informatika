@@ -133,11 +133,17 @@ for i, b in enumerate(beats):
 # jeda "pikirkan dulu" 4 detik
 for k in ("b2_14", "b6_8"):
     b = next(b for b in beats if b["id"] == k); b["hold"] = max(b["hold"], 4.0)
+# tambahan jeda (detik) supaya ketikan/klip di layar selesai + sempat dibaca; zoom 0 = kamera diam untuk terminal/editor
+EXTRA = {"b2_9": 1.5, "b2_13": 2.0, "b3_8": 2.5, "b3_10": 2.0, "b3_11": 1.0, "b3_13": 1.0, "b3_14": 1.5, "b3_15": 2.5}
+DIAM = {"b3_6", "b3_8", "b3_10", "b3_11", "b3_13", "b3_14", "b3_15", "b3_18"}
+for b in beats:
+    if b["id"] in EXTRA: b["hold"] = round(b["hold"] + EXTRA[b["id"]], 2)
+    if b["id"] in DIAM: b["zoom"] = 0
 beats[-1].update(hold=20.0, noCam=True)
 d = {"episode": "D17", "title": "Laravel PHP vs Laravel Rust vs Laravel Go: Kita Pasang Ketiganya dan Menulis Aplikasi yang Sama",
      "kind": "dokumenter", "label": "Tutorial · I Teach Software Engineering",
      "engine": ["../../_alat/kiko-core.js", "../../_alat/tiktok-core.js", "../../_alat/sinema_dok.js", "../../_alat/short_dok.js",
-                "kit17.js"] + ["bab%d.js" % i for i in range(9)] + ["kartu.js", "sfx.js"],
+                "obs.js", "aset.js", "kit17.js", "data17.js"] + ["bab%d.js" % i for i in range(9)] + ["kartu.js", "sfx.js"],
      "parts": {"D17": {"segs": list(range(9))}}, "segments": SEG, "browser_args": ["--allow-file-access-from-files"], "audio_rate": 44100,
      "musik": {"versi": 2, "mood": {str(i): m for i, m in enumerate(["misteri", "hangat", "hangat", "hangat", "hangat", "hangat", "tegang", "tegang", "hangat"])}},
      "beats": beats}

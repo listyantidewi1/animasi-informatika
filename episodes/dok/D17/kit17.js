@@ -20,7 +20,10 @@
   const ramp = L.ramp;
 
   // ---------- teks ----------
+  // cegah ligatur JetBrains Mono (=> != -> ::) supaya kode di layar sama persis dengan yang diketik penonton
+  const NL = L.NL = s => String(s).replace(/([=!<>\-:|&+*\/.?])(?=[=!<>\-:|&+*\/.?])/g, "$1\u200B");
   L.t = function (ctx, s, x, y, size, o = {}) {
+    if (o.mono) s = NL(s);
     const fam = o.mono ? MONO : SANS; let sz = size; ctx.font = `${o.weight || 600} ${sz}px ${fam}`;
     while (o.fit && sz > 18 && ctx.measureText(s).width > o.fit) { sz -= 2; ctx.font = `${o.weight || 600} ${sz}px ${fam}`; }
     if (o.ls != null) ctx.letterSpacing = o.ls + "px";
@@ -115,12 +118,12 @@
   const KW = /\b(use|pub|fn|async|let|return|func|package|import|struct|impl|mut|crate|function|await)\b/g;
   L.kodeBaris = function (ctx, s, x, y, sz, o = {}) {
     ctx.font = `500 ${sz}px ${MONO}`; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
-    if (/^\s*\/\//.test(s)) { ctx.fillStyle = "#9A978E"; ctx.fillText(s, x, y); return; }
+    if (/^\s*\/\//.test(s)) { ctx.fillStyle = "#9A978E"; ctx.fillText(NL(s), x, y); return; }
     // pewarnaan sederhana: string hijau tua, kata kunci merah, sisanya tinta
     const parts = []; let last = 0; const re = /("[^"]*"|'[^']*')|\b(use|pub|fn|async|let|return|func|package|import|struct|impl|mut|crate|function|await|Route)\b|(#\[[^\]]*\]+)/g; let m;
     while ((m = re.exec(s))) { if (m.index > last) parts.push([s.slice(last, m.index), C.inkT]); parts.push([m[0], m[1] ? "#3E7B3A" : m[3] ? "#8A5A00" : C.merah2]); last = m.index + m[0].length; }
     if (last < s.length) parts.push([s.slice(last), C.inkT]);
-    let cx = x; parts.forEach(([p, col]) => { ctx.fillStyle = col; ctx.fillText(p, cx, y); cx += ctx.measureText(p).width; });
+    let cx = x; parts.forEach(([p, col]) => { ctx.fillStyle = col; ctx.fillText(NL(p), cx, y); cx += ctx.measureText(p).width; });
   };
   L.panelKode = function (ctx, x, y, w, lines, o = {}) {
     const sz = o.size || 34, lh = sz * 1.55, h = o.h || lines.length * lh + 70 + (o.judul ? 56 : 0), a = o.a == null ? 1 : o.a; if (a <= 0.01) return { x, y, w, h };
@@ -224,13 +227,17 @@
       else rows.push({ s: it.out, col: it.warna || it.col || warnaOut(it.out) }); });
     const ada = rows.length && rows[rows.length - 1].cmd && !rows[rows.length - 1].ketik; const last = items[items.length - 1];
     if (o.promptAkhir !== false && (!rows.length || (!rows[rows.length - 1].cmd && last && l >= last.at + 0.25 && last.out != null))) rows.push({ p: prompt(last || {}), s: "", ketik: true, cmd: true });
-    const maxRows = Math.floor((h - barH - 30) / lh); const mulai = Math.max(0, rows.length - maxRows);
+    ctx.font = `500 ${sz}px ${MONO}`; const cw = ctx.measureText("M").width, maxC = Math.max(10, Math.floor((w - padX * 2) / cw));
+    const disp = []; rows.forEach(r => { if (r.cmd) { const full = r.p + r.s, n = Math.max(1, Math.ceil(full.length / maxC));
+        for (let k = 0; k < n; k++) disp.push({ cmd: true, full, a0: k * maxC, a1: Math.min(full.length, (k + 1) * maxC), pl: r.p.length, kur: r.ketik && k === n - 1 }); }
+      else { const n = Math.max(1, Math.ceil(r.s.length / maxC)); for (let k = 0; k < n; k++) disp.push({ s: r.s.slice(k * maxC, (k + 1) * maxC), src: r.s, col: r.col, lanjut: k > 0 }); } });
+    const maxRows = Math.floor((h - barH - 30) / lh); const mulai = Math.max(0, disp.length - maxRows);
     ctx.save(); ctx.beginPath(); ctx.rect(x, y + barH, w, h - barH); ctx.clip();
-    rows.slice(mulai).forEach((r, i) => { const by = y + barH + 22 + (i + 1) * lh - lh * 0.28; let cx = x + padX;
-      if (r.cmd) { cx += L.t(ctx, r.p, cx, by, sz, { mono: true, weight: 500, color: T.prompt });
-        const tw = L.t(ctx, r.s, cx, by, sz, { mono: true, weight: 600, color: T.cmd });
-        if (r.ketik && (Math.sin(t * 7) > -0.3)) { ctx.fillStyle = "#E6E6E6"; ctx.fillRect(cx + tw + 3, by - sz * 0.8, sz * 0.55, sz * 0.95); } }
-      else { const hl = o.sorot && o.sorot(r.s); if (hl) { ctx.fillStyle = D.hexA(hl.col || C.merah, 0.22 * (hl.a == null ? 1 : hl.a)); ctx.fillRect(x + 6, by - sz * 0.95, w - 12, lh); ctx.fillStyle = hl.col || C.merah; ctx.fillRect(x + 6, by - sz * 0.95, 6, lh); }
+    disp.slice(mulai).forEach((r, i) => { const by = y + barH + 22 + (i + 1) * lh - lh * 0.28; let cx = x + padX;
+      if (r.cmd) { const pEnd = Math.min(r.a1, Math.max(r.a0, r.pl)); if (pEnd > r.a0) cx += L.t(ctx, r.full.slice(r.a0, pEnd), cx, by, sz, { mono: true, weight: 500, color: T.prompt });
+        const tw = L.t(ctx, r.full.slice(Math.max(r.a0, r.pl), r.a1), cx, by, sz, { mono: true, weight: 600, color: T.cmd });
+        if (r.kur && (Math.sin(t * 7) > -0.3)) { ctx.fillStyle = "#E6E6E6"; ctx.fillRect(cx + tw + 3, by - sz * 0.8, sz * 0.55, sz * 0.95); } }
+      else { const hl = o.sorot && o.sorot(r.src); if (hl) { ctx.fillStyle = D.hexA(hl.col || C.merah, 0.22 * (hl.a == null ? 1 : hl.a)); ctx.fillRect(x + 6, by - sz * 0.95, w - 12, lh); ctx.fillStyle = hl.col || C.merah; ctx.fillRect(x + 6, by - sz * 0.95, 6, lh); }
         L.t(ctx, r.s, cx, by, sz, { mono: true, weight: 500, color: r.col }); } });
     ctx.restore(); ctx.restore();
   };
@@ -247,6 +254,7 @@
         if (left >= body.length + 1) { left -= body.length + 1; return s; }
         curI = i; const n = Math.floor(left); left = 0; return s.slice(0, ind) + body.slice(0, n); });
       if (curI < 0 && k.sampai > k.dari && l < L.ketikSelesai(lines, k) + 1.2) curI = k.sampai - 1; }
+    let curC = null; if (o.kursor && curI < 0 && o.kursor.a !== false) { curI = o.kursor.i; curC = o.kursor.c; }
     ctx.save(); ctx.globalAlpha *= a;
     ctx.fillStyle = "rgba(33,32,28,0.9)"; ctx.fillRect(x + 12, y + 12, w, h);
     ctx.fillStyle = "#FFFFFF"; ctx.fillRect(x, y, w, h); ctx.fillStyle = "#F3F2EE"; ctx.fillRect(x, y, w, tabH);
@@ -264,12 +272,12 @@
     for (let i = Math.floor(top); i < Math.min(lines.length, Math.floor(top) + maxRows + 1); i++) { const s = vis[i]; if (s == null) continue;
       const by = y + tabH + 14 + (i - top + 1) * lh - lh * 0.28;
       const hl = o.hl && o.hl[i]; if (hl) { ctx.save(); ctx.globalAlpha *= hl; ctx.fillStyle = D.hexA(o.hlCol || C.kuning, 0.22); ctx.fillRect(x + gut - 6, by - sz * 1.02, w - gut, lh); ctx.fillStyle = o.hlCol || C.kuning; ctx.fillRect(x + gut - 6, by - sz * 1.02, 6, lh); ctx.restore(); }
-      L.t(ctx, String(i + 1), x + gut - 22, by, sz * 0.8, { mono: true, weight: 500, color: "#B5B2AA", align: "right" });
+      L.t(ctx, String(i + 1 + (o.nomor || 0)), x + gut - 22, by, sz * 0.8, { mono: true, weight: 500, color: "#B5B2AA", align: "right" });
       L.kodeBaris(ctx, s, x + gut + 8, by, sz);
       (o.mark || []).forEach(m => { if (m.i !== i || !(m.a > 0.01)) return; ctx.font = `500 ${sz}px ${MONO}`; const j = lines[i].indexOf(m.s); if (j < 0) return;
         const mx = x + gut + 8 + ctx.measureText(lines[i].slice(0, j)).width, mw = ctx.measureText(m.s).width;
         ctx.save(); ctx.globalAlpha *= m.a; ctx.strokeStyle = m.col || C.merah; ctx.lineWidth = 4; ctx.strokeRect(mx - 6, by - sz * 0.95, mw + 12, sz * 1.3); ctx.restore(); });
-      if (i === curI && Math.sin(t * 7) > -0.3) { ctx.font = `500 ${sz}px ${MONO}`; ctx.fillStyle = o.aksen || C.merah; ctx.fillRect(x + gut + 8 + ctx.measureText(s).width + 2, by - sz * 0.85, 4, sz * 1.1); } }
+      if (i === curI && Math.sin(t * 7) > -0.3) { ctx.font = `500 ${sz}px ${MONO}`; ctx.fillStyle = o.aksen || C.merah; ctx.fillRect(x + gut + 8 + ctx.measureText(curC != null ? s.slice(0, curC) : s).width + 2, by - sz * 0.85, 4, sz * 1.1); } }
     ctx.restore(); ctx.restore();
     return { maxRows, top, lh, by: i => y + tabH + 14 + (i - top + 1) * lh - lh * 0.28 };
   };
@@ -287,11 +295,53 @@
     L.t(ctx, judul, x + 34, y + 52, sz, { weight: 800, color: o.col || (gelap ? C.kuning : "#8A5A00") });
     ls.forEach((s, i) => L.t(ctx, s, x + 34, y + 96 + i * sz * 1.35, sz, { weight: 500, mono: o.mono, color: L.ink() })); ctx.restore(); return h; };
   // penghitung waktu mm:ss; detik = nilai tampil (sudah dipercepat oleh pemanggil)
-  L.jam = function (ctx, x, y, detik, o = {}) { const m = Math.floor(detik / 60), s = Math.floor(detik % 60), str = `${m}:${String(s).padStart(2, "0")}`;
+  L.jam = function (ctx, x, y, detik, o = {}) { const dd = o.henti ? Math.round(detik) : Math.floor(detik), m = Math.floor(dd / 60), s = dd % 60, str = `${m}:${String(s).padStart(2, "0")}`;
     const gelap = L.mode === "gelap", sz = o.size || 56; ctx.font = `700 ${sz}px ${MONO}`; const w = Math.max(ctx.measureText("00:00").width, ctx.measureText(str).width) + 70;
     ctx.fillStyle = gelap ? "rgba(23,23,20,0.95)" : "#fff"; ctx.fillRect(x - w, y, w, sz * 1.6); ctx.strokeStyle = o.col || C.merah; ctx.lineWidth = 3; ctx.strokeRect(x - w, y, w, sz * 1.6);
     L.t(ctx, str, x - w / 2, y + sz * 1.15, sz, { mono: true, weight: 700, color: o.henti ? (o.col || C.merah) : L.ink(), align: "center" });
     if (o.ket) L.t(ctx, o.ket, x - w / 2, y + sz * 1.6 + 34, 26, { mono: true, weight: 600, color: L.ink2(), align: "center" }); };
+  // ganti potongan `lama` di baris i dengan `baru` yang diketik huruf demi huruf (u = 0..1); kembalikan {lines, kursor}
+  L.ganti = function (lines, i, lama, baru, u) { const out = lines.slice(), s = lines[i], j = s.indexOf(lama); if (j < 0 || u <= 0) return { lines: out, kursor: null };
+    const n = Math.floor(clamp(u) * baru.length); out[i] = s.slice(0, j) + baru.slice(0, n) + s.slice(j + lama.length); return { lines: out, kursor: u < 1 ? { i, c: j + n } : null }; };
+  // pohon folder: items = [[teks, kedalaman, kunci?]]; o.sorot(kunci, teks) -> {col, a} ; o.redup 0..1 ; o.judul (folder akar)
+  L.pohon = function (ctx, x, y, w, items, o = {}) {
+    const sz = o.size || 28, lh = sz * 1.38, a = o.a == null ? 1 : o.a; if (a <= 0.01) return; const gelap = L.mode === "gelap";
+    ctx.save(); ctx.globalAlpha *= a;
+    ctx.fillStyle = gelap ? C.hitam2 : "#FFFFFF"; ctx.fillRect(x, y, w, (items.length + 1) * lh + 40); ctx.fillStyle = o.col || C.merah; ctx.fillRect(x, y, w, 6);
+    L.t(ctx, o.judul || "", x + 24, y + 22 + lh * 0.8, sz, { mono: true, weight: 800, color: o.col || C.merah });
+    items.forEach(([s, d, key], i) => { const by = y + 22 + (i + 2) * lh - lh * 0.2, hx = x + 24 + d * sz * 1.2;
+      const hl = o.sorot && o.sorot(key || s, s); const r = o.redup || 0;
+      if (hl && hl.a > 0.01) { ctx.save(); ctx.globalAlpha *= hl.a; ctx.fillStyle = D.hexA(hl.col || C.kuning, 0.25); ctx.fillRect(x + 8, by - sz * 1.0, w - 16, lh); ctx.fillStyle = hl.col || C.kuning; ctx.fillRect(x + 8, by - sz * 1.0, 6, lh); ctx.restore(); }
+      ctx.save(); ctx.globalAlpha *= 1 - 0.65 * r * (hl && hl.a > 0.5 ? 0 : 1);
+      const dir = /\/$/.test(s); if (d > 0) { ctx.strokeStyle = gelap ? "rgba(238,238,236,0.3)" : "rgba(33,32,28,0.3)"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(hx - sz * 0.8, by - sz * 1.1); ctx.lineTo(hx - sz * 0.8, by - sz * 0.35); ctx.lineTo(hx - sz * 0.25, by - sz * 0.35); ctx.stroke(); }
+      L.t(ctx, s, hx, by, sz, { mono: true, weight: dir ? 700 : 500, color: dir ? L.ink() : L.ink2() }); ctx.restore(); });
+    ctx.restore(); return { h: (items.length + 1) * lh + 40, by: i => y + 22 + (i + 2) * lh - lh * 0.2 };
+  };
+  // jendela browser sederhana (tanpa merek): o.isi(ctx, x, y, w, h) menggambar isi halaman
+  L.browser = function (ctx, x, y, w, h, url, o = {}) {
+    const a = o.a == null ? 1 : o.a; if (a <= 0.01) return; ctx.save(); ctx.globalAlpha *= a;
+    ctx.fillStyle = "rgba(0,0,0,0.55)"; ctx.fillRect(x + 12, y + 12, w, h); ctx.fillStyle = "#ECEBE7"; ctx.fillRect(x, y, w, 64); ctx.fillStyle = "#FFFFFF"; ctx.fillRect(x, y + 64, w, h - 64);
+    [0, 1, 2].forEach(i => { ctx.fillStyle = ["#E0605A", "#E7B43C", "#6CC070"][i]; ctx.beginPath(); ctx.arc(x + 30 + i * 26, y + 32, 8, 0, TAU); ctx.fill(); });
+    ctx.fillStyle = "#FFFFFF"; ctx.fillRect(x + 120, y + 14, w - 140, 38); ctx.strokeStyle = "#C9C6BE"; ctx.lineWidth = 1.5; ctx.strokeRect(x + 120, y + 14, w - 140, 38);
+    L.t(ctx, url, x + 138, y + 41, 22, { mono: true, weight: 500, color: C.inkT, fit: w - 170 });
+    ctx.strokeStyle = "#21201C"; ctx.lineWidth = 2.5; ctx.strokeRect(x, y, w, h);
+    if (o.isi) { ctx.save(); ctx.beginPath(); ctx.rect(x, y + 64, w, h - 64); ctx.clip(); o.isi(ctx, x, y + 64, w, h - 64); ctx.restore(); }
+    ctx.restore();
+  };
+  // rekaman layar asli (OBS, bingkai di aset/): k = php|rust|go, detik = posisi dalam potongan; o.label, o.ket
+  L.obs = function (ctx, k, x, y, w, detik, o = {}) {
+    const O = K.d17obs, a = o.a == null ? 1 : o.a; if (!O || a <= 0.01) return; const seq = O[k], i = seq[clamp(Math.floor(Math.max(0, detik) * O.fps), 0, seq.length - 1)];
+    const im = L.img(`obs_${k}_${String(i).padStart(3, "0")}`), h = w * O.h / O.w;
+    ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = "rgba(0,0,0,0.6)"; ctx.fillRect(x + 14, y + 14, w, h + 46);
+    ctx.fillStyle = "#1F1F1F"; ctx.fillRect(x, y, w, 46); ctx.fillStyle = "#0C0C0C"; ctx.fillRect(x, y + 46, w, h);
+    if (im) ctx.drawImage(im, x, y + 46, w, h);
+    L.t(ctx, o.judul || "Command Prompt", x + 22, y + 32, 22, { weight: 600, color: "#E6E6E6" });
+    ctx.strokeStyle = o.col || C.kuning; ctx.lineWidth = 3; ctx.strokeRect(x, y, w, h + 46);
+    const lab = o.label || "REKAMAN LAYAR ASLI"; ctx.font = `700 22px ${MONO}`; const lw = ctx.measureText(lab).width + 28;
+    ctx.fillStyle = o.col || C.kuning; ctx.fillRect(x + w - lw, y - 38, lw, 38); L.t(ctx, lab, x + w - lw + 14, y - 11, 22, { mono: true, weight: 700, color: C.hitam });
+    if (o.ket) L.t(ctx, o.ket, x, y + h + 46 + 44, 30, { weight: 700, color: o.col || C.kuning, fit: w });
+    ctx.restore(); return { x, y, w, h: h + 46 };
+  };
   // tiga kolom PHP / RUST / GO: kembalikan x tiap kolom
   L.KOL = [{ n: "PHP", w: "pasir", c: C.balokP3, x: 110 }, { n: "RUST", w: "merah", c: C.merah, x: 683 }, { n: "GO", w: "zaitun", c: C.zaitun, x: 1256 }];
   L.KOLW = 554;

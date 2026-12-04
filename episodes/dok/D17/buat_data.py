@@ -15,6 +15,9 @@ F = {
  "go_model": ("bab-4", "catatan-go/models/note.go"), "go_mig": ("bab-4", "catatan-go/database/migrations/2026_12_04_152208_create_notes_table.go"),
  "go_migs": ("bab-4", "catatan-go/database/migrations/migrations.go"), "go_boot": ("bab-3", "catatan-go/bootstrap/app.go"),
  "go_env": ("bab-3", "catatan-go/.env.example"), "go_mod": ("bab-3", "catatan-go/go.mod"),
+ "php_web": ("bab-3", "catatan-php/routes/web.php"), "rust_web": ("bab-3", "catatan-rust/src/routes/web.rs"), "go_web": ("bab-3", "catatan-go/routes/web.go"),
+ "php_env": ("bab-3", "catatan-php/.env.example"), "rust_env0": ("bab-2", "catatan-rust/.env.example"), "go_env0": ("bab-2", "catatan-go/.env.example"),
+ "rust_cargo0": ("bab-2", "catatan-rust/Cargo.toml"), "go_boot0": ("bab-2", "catatan-go/bootstrap/app.go"),
 }
 
 out = {k: {"cabang": c, "path": p, "lines": isi(c, p)} for k, (c, p) in F.items()}
