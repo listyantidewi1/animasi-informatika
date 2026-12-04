@@ -80,7 +80,7 @@ for i, b in enumerate(beats):
 for k, h in {"b0_2": 1.2, "b0_4": 1.6, "b3_1": 3.5, "b3_8": 1.2, "b4_5": 1.2, "b5_6": 1.4, "b5_8": 3.5, "b6_7": 1.2, "b7_4": 1.6, "b7_5": 2.4, "b8_4": 3.5, "b8_5": 1.6}.items():
     b = next(b for b in beats if b["id"] == k); b["hold"] = max(b["hold"], h)
 beats[-1].update(hold=20.0, noCam=True)
-d = {"episode": "D16", "title": "CEO Obsidian Membagikan Template Vault Pribadinya Secara Gratis, Lalu Apakah Second Brain Kita Boleh Diurus oleh AI?",
+d = {"episode": "D16", "title": "CEO Obsidian Membagikan Template Vault Gratis, Lalu Bolehkah Second Brain Kita Diurus oleh AI?",
      "kind": "dokumenter", "label": "Dokumenter · I Teach Software Engineering",
      "engine": ["../../_alat/kiko-core.js", "../../_alat/tiktok-core.js", "../../_alat/sinema_dok.js", "../../_alat/short_dok.js",
                 "kit16.js"] + ["bab%d.js" % i for i in range(9)] + ["kartu.js", "sfx.js"],
