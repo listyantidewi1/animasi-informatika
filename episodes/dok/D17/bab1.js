@@ -32,8 +32,8 @@
     L.judul(ctx, "Masih beta: berubah sangat cepat", l, 0.1, { y: 210, size: 60 });
     const u = ramp(l, 0.4, 1.2); ctx.strokeStyle = C.ink2G; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(260, 560); ctx.lineTo(260 + 1400 * u, 560); ctx.stroke();
     [["1 Des", "Rust 0.1.0", 380, "merah"], ["2 Des", "Go 0.1.0", 700, "zaitun"], ["4 Des", "0.2.0", 1400, "merah"]].forEach(([d, v, x, w], i) => { const a = ramp(l, (i < 2 ? 0.6 + i * 0.5 : tNaik + 0.8), 0.5); if (a <= 0) return;
-      ctx.save(); ctx.globalAlpha *= a; L.balok(ctx, x, 560, 46, 46, 40 + 60 * eout(a), w, { glow: 18 }); L.t(ctx, d, x, 640, 38, { mono: true, weight: 700, color: C.inkG, align: "center" }); L.t(ctx, v, x, 430, 38, { mono: true, weight: 700, color: C.ink2G, align: "center" }); ctx.restore(); });
-    L.lencana(ctx, "BETA", 1560, 330, C.merah, l, tNaik, { rot: -0.08, size: 60 });
+      ctx.save(); ctx.globalAlpha *= a; L.balok(ctx, x, 560, 46, 46, 40 + 60 * eout(a), w, { glow: 18 }); L.t(ctx, d, x, 640, 38, { mono: true, weight: 700, color: C.inkG, align: "center" }); L.t(ctx, v, x, 400, 38, { mono: true, weight: 700, color: C.ink2G, align: "center" }); ctx.restore(); });
+    L.lencana(ctx, "BETA", 1620, 290, C.merah, l, tNaik, { rot: -0.08, size: 60 });
     if (l > tJadi) L.perintah(ctx, 460, 730, 1000, "laravel --version", ramp(l, tJadi + 0.4, 1.0), t, { size: 42, h: 90 });
   };
   // mesin isometrik: balok besar dengan lampu; nyala 0..1

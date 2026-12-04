@@ -72,7 +72,7 @@
     const tKey = D.at(b, "APP KEY"), tDb = D.at(b, "database bawaannya");
     L.KOL.forEach((k, i) => { const ls = envMini(i), hl = { 2: ramp(l, tKey, 0.4) * (1 - ramp(l, tDb, 0.4)), 3: ramp(l, tKey + 0.6, 0.4) * (1 - ramp(l, tDb, 0.4)) };
       for (let j = 5; j < ls.length; j++) hl[j] = ramp(l, tDb, 0.4);
-      L.editor(ctx, k.x + 4, 220, L.KOLW - 20, 380, `catatan-${k.n.toLowerCase()}/.env`, ls, l, t, { size: 18, hl, aksen: k.c, a: ramp(l, 0.2 + i * 0.2, 0.4) }); });
+      L.editor(ctx, k.x + 4, 220, L.KOLW - 20, 380, `catatan-${k.n.toLowerCase()}/.env`, ls, l, t, { size: 22, hl, aksen: k.c, a: ramp(l, 0.2 + i * 0.2, 0.4) }); });
     ["SQLite", "PostgreSQL", "PostgreSQL"].forEach((s, i) => L.lencana(ctx, s, L.KOL[i].x + L.KOLW / 2, 690, L.KOL[i].c, l, tDb + 0.4 + i * 0.2, { size: 38 }));
   };
   S.b3_7 = function (ctx, b, l, t) {
@@ -81,7 +81,7 @@
     L.judul(ctx, "Database bawaan", l, 0.1, { y: 190, size: 60 });
     L.KOL.forEach((k, i) => { const cx = k.x + L.KOLW / 2, a = ramp(l, 0.3 + i * 0.3, 0.5); if (a <= 0) return;
       L.balok(ctx, cx, 520, 120, 120, 90, k.w, { a });
-      L.t(ctx, k.n, cx, 330, 44, { weight: 800, color: C.inkG, align: "center", a });
+      L.t(ctx, k.n, cx, 280, 44, { weight: 800, color: C.inkG, align: "center", a });
       const asli = i === 0 ? "SQLite" : "PostgreSQL"; L.t(ctx, asli, cx, 700, 44, { mono: true, weight: 700, color: i === 0 ? C.balokP : C.inkG, align: "center", a });
       if (i > 0) { const u = ramp(l, tKita, 0.4); if (u > 0) { ctx.save(); ctx.strokeStyle = C.merah; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(cx - 150, 686); ctx.lineTo(cx - 150 + 300 * u, 686); ctx.stroke(); ctx.restore();
         L.t(ctx, "SQLite", cx, 780, 44, { mono: true, weight: 800, color: C.kuning, align: "center", a: ramp(l, tKita + 0.4, 0.4) }); } } });
@@ -202,7 +202,7 @@
       ctx.fillStyle = L.T.bg; ctx.fillRect(x, 300, w, 300); ctx.strokeStyle = i ? L.T.err : C.balokP; ctx.lineWidth = 3; ctx.strokeRect(x, 300, w, 300);
       L.t(ctx, n, x + 30, 360, 36, { weight: 800, color: col }); L.t(ctx, s1, x + 30, 460, 32, { mono: true, weight: 700, color: i ? L.T.err : C.inkG, fit: w - 60 }); L.t(ctx, s2, x + 30, 520, 26, { mono: true, weight: 500, color: C.ink2G, fit: w - 60 });
       ctx.restore(); });
-    L.lencana(ctx, "diam-diam = paling mahal dicari", L.KOL[0].x + L.KOLW / 2, 700, C.balokP, l, tMahal - 0.3, { size: 30 });
+    L.lencana(ctx, "diam-diam = paling mahal dicari", L.KOL[0].x + L.KOLW / 2 + 70, 700, C.balokP, l, tMahal - 0.3, { size: 30 });
     L.lencana(ctx, "sengaja cerewet", (L.KOL[1].x + L.KOL[2].x + L.KOLW) / 2, 700, C.merah, l, tCer - 0.3, { size: 40, rot: -0.03 });
   };
   // nyalakan aplikasi: perintah dev, lalu sketsa halaman selamat datang di browser

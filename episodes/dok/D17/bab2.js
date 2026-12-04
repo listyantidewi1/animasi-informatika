@@ -107,7 +107,7 @@
   S.b2_12 = function (ctx, b, l, t) {
     newScene(ctx, b, l + 30, t, "catatan-rust", "--rust", 175.7, RUSTL, { label: "RUST", col: C.merah, tEnd: 30, akhir: ["Finished `dev` profile [unoptimized + debuginfo]", "Application ready in [catatan-rust]."] });
     const tCache = D.at(b, "cache build bersama"); const d = K.d17data.rust_cfg;
-    if (l > tCache - 0.5) L.editor(ctx, 860, 600, 940, 230, ".cargo/config.toml", d.lines, l, t, { size: 22, hl: { 3: ramp(l, tCache, 0.5) }, a: ramp(l, tCache - 0.5, 0.4) });
+    if (l > tCache - 0.5) L.editor(ctx, 860, 300, 940, 230, ".cargo/config.toml", d.lines, l, t, { size: 22, hl: { 3: ramp(l, tCache, 0.5) }, a: ramp(l, tCache - 0.5, 0.4) });
   };
   S.b2_13 = (ctx, b, l, t) => { obsGo(ctx, b, l, t); };
   const obsGo0 = (ctx, b, l, t) => newScene(ctx, b, l, t, "catatan-go", "--go", 194.2, ["Starter app downloaded", "npm dependencies installed", "go: downloading go.laravel.com v0.2.0", "go build ./...", "Application ready in [catatan-go]."], { label: "GO", col: C.zaitun, tEnd: b.dur - 0.8 });
