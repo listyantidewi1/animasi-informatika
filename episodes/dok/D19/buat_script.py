@@ -113,7 +113,7 @@ beats[-1].update(hold=20.0, noCam=True)
 d = {"episode": "D19", "title": "Bisakah Claude Code Dipakai Gratis? Kami Menguji Tujuh Model AI di Laptop RAM 16 GB",
      "kind": "dokumenter", "label": "Uji Coba · I Teach Software Engineering",
      "engine": ["../../_alat/kiko-core.js", "../../_alat/tiktok-core.js", "../../_alat/sinema_dok.js", "../../_alat/short_dok.js",
-                "rekam.js", "aset.js", "kit19.js", "kit19b.js"] + ["bab%d.js" % i for i in range(9)] + ["kartu.js", "sfx.js"],
+                "rekam.js", "aset.js", "kit19.js", "kit19b.js"] + ["bab%d.js" % i for i in range(9)] + ["kartu.js", "sfx.js", "tokoh19.js", "lucu19.js"],
      "parts": {"D19": {"segs": list(range(9))}}, "segments": SEG, "browser_args": ["--allow-file-access-from-files"], "audio_rate": 44100,
      "musik": {"versi": 2, "mood": {str(i): m for i, m in enumerate(["misteri", "hangat", "hangat", "tegang", "tegang", "hangat", "misteri", "hangat", "hangat"])}},
      "beats": beats}
