@@ -5,14 +5,14 @@
   const S = {};
   S.b1_1 = function (ctx, b, l, t) {
     L.latar(ctx, "gelap", t);
-    L.judul(ctx, "Claude Code = agen coding di terminal", l, 0.2, { y: 200, size: 60, kecil: "APA ITU" });
+    L.judul(ctx, "Claude Code = agen coding di terminal", l, 0.2, { y: 250, size: 60, kecil: "APA ITU" });
     const st = [[D.at(b, "membaca berkas"), "baca berkas", 520], [D.at(b, "menulis kode"), "tulis kode", 960], [D.at(b, "menjalankan perintah"), "jalankan perintah", 1400]];
     st.forEach(([t0, s, x], i) => { const a = ramp(l, t0 - 0.2, 0.4); L.kotak(ctx, x - 190, 430, 380, 150, s, null, C.merah, a, { size: 40 });
       if (i < 2) L.panah(ctx, x + 200, 505, x + 250, 505, C.inkG, ramp(l, st[i + 1][0] - 0.3, 0.3)); });
     const tS = D.at(b, "sampai tugasnya"), ua = ramp(l, tS - 0.2, 0.6);
     if (ua > 0) { ctx.save(); ctx.globalAlpha *= ua; ctx.strokeStyle = C.inkG; ctx.lineWidth = 4; ctx.setLineDash([12, 10]); ctx.beginPath(); ctx.moveTo(1400, 590); ctx.lineTo(1400, 690); ctx.lineTo(520, 690); ctx.lineTo(520, 600); ctx.stroke(); ctx.setLineDash([]);
       L.t(ctx, "ulangi sampai selesai", 960, 740, 34, { weight: 700, color: C.kuning, align: "center" }); ctx.restore(); }
-    L.perintah(ctx, 130, 250, 500, "claude", 1, t, { size: 40, h: 84, a: ramp(l, 0.1, 0.4) });
+    L.perintah(ctx, 130, 290, 500, "claude", 1, t, { size: 40, h: 84, a: ramp(l, 0.1, 0.4) });
   };
   S.b1_2 = function (ctx, b, l, t) {
     L.latar(ctx, "gelap", t);
@@ -38,9 +38,7 @@
   S.b1_7 = function (ctx, b, l, t) {
     L.latar(ctx, "gelap", t); const tK = D.at(b, "kandang lawan"), tN = D.at(b, "Perbandingan yang paling adil"), tD = D.at(b, "dua kali");
     L.papan(ctx, l, t, { redup: id => (id === "n30" || id === "nf") ? 0 : 0.8 * ramp(l, tN, 0.5), hl: id => (id === "n30" || id === "nf") ? ramp(l, tD, 0.4) : 0 });
-    const a = L.kartuPos("n30"), c = L.kartuPos("nf"), u = ramp(l, tD + 0.3, 0.6);
-    L.panah(ctx, a.x + a.w + 6, a.y + 18 + a.h / 2, c.x - 6, c.y + 18 + c.h / 2, C.kuning, u, { putus: true });
-    L.t(ctx, "model yang sama", (a.x + a.w + c.x) / 2, c.y + 300, 32, { weight: 800, color: C.kuning, align: "center", a: u });
+    L.lencana(ctx, "model sama: laptop vs cloud", 960, 860, C.kuning, l, tD + 0.3, { size: 34 });
     L.lencana(ctx, "dirancang untuk Claude", 1530, 160, C.claude, l, tK - 1.2, { size: 30 });
   };
   S.b1_8 = function (ctx, b, l, t) {

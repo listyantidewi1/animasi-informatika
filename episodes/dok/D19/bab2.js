@@ -43,7 +43,7 @@
   S.b2_6 = function (ctx, b, l, t) {
     L.latar(ctx, "gelap", t); const t0 = D.at(b, "ANTHROPIC BASE URL"), tV = D.at(b, "tanpa v satu"), t1 = D.at(b, "ANTHROPIC AUTH TOKEN");
     const it = L.jadwal([{ cmd: '$env:ANTHROPIC_BASE_URL = "https://openrouter.ai/api"', at: t0, cps: 22 }, { cmd: '$env:ANTHROPIC_AUTH_TOKEN = $env:OPENROUTER_API_KEY', at: t1, cps: 22 },
-      { cmd: '$env:ANTHROPIC_API_KEY = ""', cps: 18 }, { cmd: "claude --model z-ai/glm-5.3-flash", cps: 16 }]);
+      { cmd: '$env:ANTHROPIC_API_KEY = ""', at: t1 + 1.9, cps: 30 }, { cmd: "claude --model z-ai/glm-5.3-flash", at: t1 + 3.0, cps: 30 }]);
     L.term(ctx, 130, 170, 1660, 520, it, l, t, { size: 32, cwd: CWD, promptAkhir: false, judul: "Windows PowerShell — OpenRouter" });
     L.lencana(ctx, "tanpa /v1", 1500, 770, C.kuning, l, tV, { size: 40, rot: -0.03 });
     L.salin(BR, "uji-gratis/skrip/jalankan_peserta.ps1", ramp(l, 0.3, 0.4));
