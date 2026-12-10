@@ -30,14 +30,17 @@
   };
   S.b0_3 = function (ctx, b, l, t) {
     L.latar(ctx, "gelap", t);
-    const t1 = D.at(b, "Tugas pertama"), t2 = D.at(b, "Tugas kedua");
-    [[t1, "TUGAS 1", "Laravel", "fitur kategori + test Pest", C.merah, 140], [t2, "TUGAS 2", "Remotion", "video intro 10 detik → MP4", C.cloud, 990]].forEach(([t0, k, j, s, col, x]) => {
-      const p = L.pop(l, t0); if (p.a <= 0) return; ctx.save(); ctx.globalAlpha *= p.a; ctx.translate(0, (1 - p.sp) * 30);
-      ctx.fillStyle = C.hitam2; ctx.fillRect(x, 260, 790, 470); ctx.fillStyle = col; ctx.fillRect(x, 260, 790, 12);
-      L.t(ctx, k, x + 50, 350, 36, { mono: true, weight: 800, color: col, ls: 3 }); L.t(ctx, j, x + 50, 470, 96, { weight: 800, color: C.inkG });
-      L.t(ctx, s, x + 50, 560, 40, { weight: 600, color: C.ink2G, fit: 700 });
-      if (k === "TUGAS 1") L.t(ctx, "✓ 24 passed", x + 50, 670, 40, { mono: true, weight: 700, color: C.ok, a: 0.35 });
-      else { for (let i = 0; i < 6; i++) { ctx.fillStyle = D.hexA(col, 0.25 + 0.1 * i); ctx.fillRect(x + 50 + i * 110, 630, 96, 54); } }
+    const T = [[D.at(b, "Tugas pertama"), "TUGAS 1", "Laravel", "fitur kategori + test Pest", C.merah],
+      [D.at(b, "intro singkat"), "TUGAS 2", "Intro", "Remotion · 10 detik", C.cloud],
+      [D.at(b, "kartun lucu"), "TUGAS 3", "Kartun lucu", "Remotion · 15 detik", C.kuning],
+      [D.at(b, "animasi yang menjelaskan"), "TUGAS 4", "Animasi penjelas", "Remotion · 15 detik", C.ok]];
+    T.forEach(([t0, k, j, sub, col], i) => { const p = L.pop(l, t0); if (p.a <= 0) return; const x = 130 + i * 420;
+      ctx.save(); ctx.globalAlpha *= p.a; ctx.translate(0, (1 - p.sp) * 30);
+      ctx.fillStyle = C.hitam2; ctx.fillRect(x, 300, 390, 420); ctx.fillStyle = col; ctx.fillRect(x, 300, 390, 12);
+      L.t(ctx, k, x + 34, 380, 32, { mono: true, weight: 800, color: col, ls: 3 }); L.t(ctx, j, x + 34, 480, 56, { weight: 800, color: C.inkG, fit: 330 });
+      L.t(ctx, sub, x + 34, 545, 28, { weight: 600, color: C.ink2G, fit: 330 });
+      if (i === 0) L.t(ctx, "✓ php artisan test", x + 34, 660, 28, { mono: true, weight: 700, color: C.ok, a: 0.45 });
+      else for (let j2 = 0; j2 < 5; j2++) { ctx.fillStyle = D.hexA(col, 0.25 + 0.12 * j2); ctx.fillRect(x + 34 + j2 * 64, 625, 54, 40); }
       ctx.restore(); });
   };
   S.b0_4 = function (ctx, b, l, t) {

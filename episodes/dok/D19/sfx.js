@@ -13,7 +13,7 @@
     A("b0_1", "Kami penasaran", "pop", 0.4); A("b0_4", "padahal hasilnya", "riser", 0.3); A("b3_8", "Model ini tidak", "clack", 0.4);
     A("b4_3", "Coba tebak", "riser", 0.3); A("b4_4", "Jawabannya", "pop", 0.4); A("b4_7", "Akibatnya", "clack", 0.4); A("b4_10", "Bayangkan", "clack", 0.35);
     A("b5_2", "GLM hanya", "pop", 0.35); A("b6_6", "Apa yang salah", "riser", 0.3); A("b6_7", "", "pop", 0.35);
-    A("b6_9", "", "riser", 0.3); A("b6_10", "Hitam polos", "clack", 0.45); A("b6_13", "Jangan percaya", "shimmer", 0.35); A("b8_1", "Bisa, tetapi", "pop", 0.4);
+    A("b6_9", "", "riser", 0.3); A("b6_10", "Hitam polos", "clack", 0.45); A("b6_13", "Jangan percaya", "shimmer", 0.35); A("b10_1", "Bisa, tetapi", "pop", 0.4);
     return out;
   };
 })(typeof window !== "undefined" ? window : globalThis);

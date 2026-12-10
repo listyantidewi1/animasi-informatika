@@ -4,11 +4,11 @@
 import json, re
 SEG = ["Kait", "Peserta dan aturan main", "Menyambungkan Claude Code ke model lain", "Model lokal di laptop biasa",
        "Tugas pertama: fitur kategori di Laravel", "Berapa biaya sebenarnya?", "Tugas kedua: video animasi dengan Remotion",
-       "Panduan memilih model sesuai kebutuhan", "Jadi, apakah Claude Code bisa gratis?"]
+       "Tugas ketiga: kartun lucu", "Tugas keempat: animasi yang menjelaskan", "Panduan memilih model sesuai kebutuhan", "Jadi, apakah Claude Code bisa gratis?"]
 B = [
  ("b0_1", "Banyak video menyebut bahwa Claude Code bisa dipakai secara gratis, asalkan kamu menjalankan model AI sendiri di laptop. Kami penasaran, apakah itu benar?"),
- ("b0_2", "Jadi, kami mencobanya di laptop biasa ini, dengan RAM enam belas gigabyte dan kartu grafis empat gigabyte. Lalu, kami memberi tujuh model AI dua tugas yang sama persis."),
- ("b0_3", "Tugas pertama adalah menambah fitur di aplikasi Laravel, lengkap dengan test-nya. Tugas kedua adalah membuat video animasi pendek dengan Remotion."),
+ ("b0_2", "Jadi, kami mencobanya di laptop biasa ini, dengan RAM enam belas gigabyte dan kartu grafis empat gigabyte. Lalu, kami memberi tujuh model AI empat tugas yang sama persis."),
+ ("b0_3", "Tugas pertama adalah menambah fitur di aplikasi Laravel, lengkap dengan test-nya. Tiga tugas berikutnya adalah membuat video animasi dengan Remotion, mulai dari intro singkat, kartun lucu, sampai animasi yang menjelaskan sebuah konsep."),
  ("b0_4", "Salah satu peserta dengan yakin melaporkan bahwa tugasnya berhasil, padahal hasilnya kosong. Siapa dia, dan model mana yang benar-benar layak kamu pakai?"),
  ("b0_5", "Setelah menonton, kamu akan tahu cara menyambungkan Claude Code ke model lokal dan ke model cloud yang murah, berapa biaya yang sebenarnya, dan model mana yang cocok untuk laptopmu."),
  ("b1_1", "Kita mulai dari Claude Code. Claude Code adalah agen coding buatan Anthropic yang berjalan di terminal. Ia bisa membaca berkas, menulis kode, dan menjalankan perintah sendiri sampai tugasnya selesai."),
@@ -67,20 +67,37 @@ B = [
  ("b6_11", "Ketiga model lokal tidak menghasilkan video sama sekali. Qwen dengan empat miliar parameter menulis JSX di berkas TypeScript biasa, sehingga proyeknya tidak bisa diproses. Qwen dengan sembilan miliar parameter hanya sempat memanggil tool tiga kali dalam empat puluh lima menit. Nemotron di laptop kembali kehabisan memori."),
  ("b6_12", "Lalu, apa yang membedakan Opus? Dari tujuh peserta, hanya Opus yang memeriksa hasilnya sendiri. Setelah render, ia memeriksa berkas videonya dengan ffprobe, mengambil delapan frame, lalu melihatnya satu per satu sebelum melapor selesai."),
  ("b6_13", "Inilah pelajaran terpenting dari uji ini. Jangan percaya laporan selesai dari agen AI sebelum kamu melihat hasilnya sendiri. Jalankan test-nya, buka aplikasinya, dan tonton videonya."),
- ("b7_1", "Lalu, model mana yang sebaiknya kamu pakai? Jawabannya tergantung pada dua hal, yaitu perangkat yang kamu punya dan pekerjaan yang ingin kamu kerjakan."),
- ("b7_2", "Kalau laptopmu seperti laptop di video ini, dengan VRAM empat gigabyte, model lokal masih berguna untuk chat, menjelaskan kode, atau menulis fungsi kecil. Namun, untuk agen coding yang mengerjakan tugas dengan banyak langkah, hasil uji kami menunjukkan bahwa model lokal belum mampu."),
- ("b7_3", "Beberapa panduan publik yang kami baca menyarankan VRAM sekitar enam belas gigabyte untuk model coding dengan dua puluhan miliar parameter, dan sekitar dua puluh empat gigabyte untuk model tiga puluh miliar parameter jenis mixture of experts. Kartu grafis seperti ini harganya jauh lebih mahal daripada laptop biasa."),
- ("b7_4", "Di benchmark publik, model terbuka yang terbaik memang terus mengejar model tertutup. Namun, model-model itu berukuran ratusan gigabyte, sehingga hanya bisa dijalankan di server, bukan di laptop."),
- ("b7_5", "Jadi, kalau kamu pelajar dengan anggaran nol rupiah, pakailah model gratis di cloud lewat OpenRouter. Namun, ingat batas lima puluh request per hari, dan selalu periksa hasilnya, seperti kasus video hitam tadi."),
- ("b7_6", "Kalau kamu punya anggaran kecil, model murah seperti GLM Flash memberi hasil yang sangat baik. Seluruh uji kami di OpenRouter, yaitu dua tugas dan empat sesi, hanya menghabiskan lima sen dolar, atau sekitar delapan ratus rupiah."),
- ("b7_7", "Kalau kamu mengerjakan proyek sungguhan, yang menyangkut data pengguna atau tenggat waktu, model yang paling bisa diandalkan tetap model papan atas seperti Claude. Haiku cukup untuk tugas rutin, sedangkan Opus cocok untuk tugas yang rumit dan perlu diperiksa dengan teliti."),
- ("b7_8", "Kalau kamu ingin data dan kode tidak keluar dari komputer, misalnya karena aturan kantor atau sekolah, model lokal adalah pilihannya. Namun, siapkan kartu grafis dengan VRAM yang besar, lalu pilih tugas yang lebih kecil dan jelas."),
- ("b7_9", "Apa pun pilihanmu, ujilah dulu dengan tugas kecil dari proyekmu sendiri. Hasil benchmark orang lain belum tentu sama dengan hasil di komputermu."),
- ("b8_1", "Jadi, apakah Claude Code bisa dipakai secara gratis? Bisa, tetapi tidak dengan cara yang banyak dijanjikan."),
- ("b8_2", "Di laptop dengan VRAM empat gigabyte, model lokal yang muat tidak menyelesaikan satu tugas pun, dan model lokal yang lebih pintar tidak muat sama sekali. Gratis yang benar-benar menghasilkan sesuatu datang dari model gratis di cloud, dengan syarat kamu memeriksa hasilnya dengan teliti."),
- ("b8_3", "Model lokal mulai layak dipakai kalau kamu punya kartu grafis dengan VRAM yang besar, butuh privasi, atau sering bekerja tanpa internet. Untuk sebagian besar pelajar, mulailah dari model gratis di cloud, lalu naik ke model murah kalau sudah membutuhkannya."),
- ("b8_4", "Sebagai keterbukaan, video ini dibuat dengan bantuan Claude, mulai dari menjalankan uji, menulis naskah, sampai menyusun animasinya. Karena itu, semua log mentah, skrip, kode hasil peserta, dan videonya kami simpan di GitHub, supaya kamu bisa memeriksanya sendiri. Alamatnya ada di layar dan di deskripsi."),
- ("b8_5", "Kalau kamu sudah mencoba model lokal di laptopmu sendiri, tulis spesifikasi laptop dan hasilnya di kolom komentar. Siapa tahu, laptopmu justru bisa membuktikan bahwa kami salah."),
+ ("b7_1", "Dua tugas berikutnya menjawab pertanyaan yang sedang ramai, yaitu bisakah AI membuat kartun lucu hanya dengan kode? Tugas ketiga adalah membuat kartun berdurasi lima belas detik dengan cerita yang sudah kami tentukan."),
+ ("b7_2", "Ceritanya sederhana. Seorang tokoh mengantuk di depan laptop, lalu kode muncul sendiri di layar. Kemudian, laptopnya kepanasan sampai berasap, dan akhirnya muncul tulisan kehabisan memori. Tokohnya bebas dipilih oleh setiap model, asalkan wajahnya ekspresif dan tubuhnya bergerak."),
+ ("b7_3", "Ini hasil Opus. Ia memilih seekor kucing oranye bernama Oyen, lengkap dengan kartu pelajar SMK yang tergantung di lehernya."),
+ ("b7_4", "Leluconnya banyak. Ada komentar deadline besok pagi, laptop yang panasnya bisa dipakai untuk memanggang sate, dan di akhir, Oyen mencari cara download RAM gratis, yang macet di satu persen dengan sisa waktu tiga ribu tahun."),
+ ("b7_5", "Hasilnya sangat bagus, tetapi ongkosnya juga besar. Opus bekerja selama tiga puluh tujuh menit, dengan delapan puluh satu pemanggilan tool. Kalau dihitung dengan harga API, nilainya enam koma tujuh enam dolar, hampir lima kali lipat tugas intro tadi."),
+ ("b7_6", "Sekarang giliran GLM. Lucunya, GLM juga memilih kucing oranye, yang ia beri nama Si Oren."),
+ ("b7_7", "Si Oren mengetik terlalu keras sampai tombol P terlempar dari keyboard. Di akhir, layar biru menampilkan pesan bahwa laptopnya memilih untuk tidur, lalu Si Oren ikut terguling dari meja. Hasilnya hampir setara dengan Opus, padahal biaya nyatanya hanya sekitar sepuluh sen dolar, atau seribu tujuh ratus rupiah."),
+ ("b7_8", "Haiku memilih tokoh berupa bola hijau yang polos tetapi manis, dan selesai dalam waktu kurang dari tujuh menit. Hanya saja, tokohnya sudah bersorak sebelum kode muncul di layar, sehingga waktu leluconnya meleset."),
+ ("b7_9", "Bagaimana dengan Nemotron gratis? Tokohnya hanya berupa bentuk lonjong ungu tanpa wajah, hampir tidak ada yang bergerak, dan tulisan kehabisan memori tidak pernah muncul. Videonya bahkan disimpan dengan nama dan di tempat yang salah."),
+ ("b8_1", "Tugas keempat lebih serius. Setiap model diminta membuat animasi lima belas detik yang menjelaskan mengapa model AI yang besar tidak muat di laptop, dengan memakai angka dari uji kita sendiri."),
+ ("b8_2", "Isinya adalah model empat miliar parameter yang mengisi VRAM lalu tumpah ke RAM, model tiga puluh miliar parameter yang membuat keduanya meluap, lalu cloud yang menampungnya dengan mudah. Di sini kami juga menguji satu hal penting, yaitu apakah ukuran gambarnya sebanding dengan angkanya."),
+ ("b8_3", "Opus kembali mendapat nilai sempurna. Ia membuat satu skala yang sama, sehingga luas balok dua puluh lima gigabyte tepat tujuh koma enam kali luas balok tiga koma tiga gigabyte. Ia juga memeriksa sekitar tujuh belas frame sendiri sebelum melapor selesai."),
+ ("b8_4", "Hasil Haiku cukup bagus, dan tinggi baloknya juga sebanding. Namun, model kecilnya tidak benar-benar masuk ke dalam wadah, dan angka kecepatannya tidak terlihat."),
+ ("b8_5", "GLM selesai paling cepat, hanya dua menit, dengan biaya kurang dari tiga sen dolar. Namun, coba perhatikan adegan terakhirnya. Model tiga puluh miliar parameter yang seharusnya paling besar justru menyusut menjadi kotak kecil. Kesalahan yang sama dengan grafik batang tadi ternyata muncul lagi."),
+ ("b8_6", "Nemotron gratis menghasilkan gambar yang hampir diam selama lima belas detik. Namun, ia kembali melaporkan bahwa keempat adegan animasinya berhasil dibuat."),
+ ("b8_7", "Di keempat tugas, pola Nemotron gratis selalu sama, yaitu laporannya terdengar yakin, padahal hasilnya bermasalah. Karena itu, makin besar pekerjaan yang kamu serahkan ke agen AI, makin penting kamu memeriksa hasilnya sendiri."),
+ ("b8_8", "Jadi, untuk membuat animasi, harga dan kualitasnya sangat berbeda. Opus paling teliti, tetapi juga paling mahal. GLM memberi hasil terbaik untuk setiap dolar, asalkan kamu memeriksa sendiri ukuran dan isi gambarnya."),
+ ("b9_1", "Lalu, model mana yang sebaiknya kamu pakai? Jawabannya tergantung pada dua hal, yaitu perangkat yang kamu punya dan pekerjaan yang ingin kamu kerjakan."),
+ ("b9_2", "Kalau laptopmu seperti laptop di video ini, dengan VRAM empat gigabyte, model lokal masih berguna untuk chat, menjelaskan kode, atau menulis fungsi kecil. Namun, untuk agen coding yang mengerjakan tugas dengan banyak langkah, hasil uji kami menunjukkan bahwa model lokal belum mampu."),
+ ("b9_3", "Beberapa panduan publik yang kami baca menyarankan VRAM sekitar enam belas gigabyte untuk model coding dengan dua puluhan miliar parameter, dan sekitar dua puluh empat gigabyte untuk model tiga puluh miliar parameter jenis mixture of experts. Kartu grafis seperti ini harganya jauh lebih mahal daripada laptop biasa."),
+ ("b9_4", "Di benchmark publik, model terbuka yang terbaik memang terus mengejar model tertutup. Namun, model-model itu berukuran ratusan gigabyte, sehingga hanya bisa dijalankan di server, bukan di laptop."),
+ ("b9_5", "Jadi, kalau kamu pelajar dengan anggaran nol rupiah, pakailah model gratis di cloud lewat OpenRouter. Namun, ingat batas lima puluh request per hari, dan selalu periksa hasilnya, seperti kasus video hitam tadi."),
+ ("b9_6", "Kalau kamu punya anggaran kecil, model murah seperti GLM Flash memberi hasil yang sangat baik. Seluruh uji kami di OpenRouter, yaitu empat tugas dan delapan sesi, hanya menghabiskan sekitar delapan belas sen dolar, atau kurang dari tiga ribu rupiah."),
+ ("b9_7", "Kalau kamu mengerjakan proyek sungguhan, yang menyangkut data pengguna atau tenggat waktu, model yang paling bisa diandalkan tetap model papan atas seperti Claude. Haiku cukup untuk tugas rutin, sedangkan Opus cocok untuk tugas yang rumit dan perlu diperiksa dengan teliti."),
+ ("b9_8", "Kalau kamu ingin data dan kode tidak keluar dari komputer, misalnya karena aturan kantor atau sekolah, model lokal adalah pilihannya. Namun, siapkan kartu grafis dengan VRAM yang besar, lalu pilih tugas yang lebih kecil dan jelas."),
+ ("b9_9", "Apa pun pilihanmu, ujilah dulu dengan tugas kecil dari proyekmu sendiri. Hasil benchmark orang lain belum tentu sama dengan hasil di komputermu."),
+ ("b10_1", "Jadi, apakah Claude Code bisa dipakai secara gratis? Bisa, tetapi tidak dengan cara yang banyak dijanjikan."),
+ ("b10_2", "Di laptop dengan VRAM empat gigabyte, model lokal yang muat tidak menyelesaikan satu tugas pun, dan model lokal yang lebih pintar tidak muat sama sekali. Gratis yang benar-benar menghasilkan sesuatu datang dari model gratis di cloud, dengan syarat kamu memeriksa hasilnya dengan teliti."),
+ ("b10_3", "Model lokal mulai layak dipakai kalau kamu punya kartu grafis dengan VRAM yang besar, butuh privasi, atau sering bekerja tanpa internet. Untuk sebagian besar pelajar, mulailah dari model gratis di cloud, lalu naik ke model murah kalau sudah membutuhkannya."),
+ ("b10_4", "Sebagai keterbukaan, video ini dibuat dengan bantuan Claude, mulai dari menjalankan uji, menulis naskah, sampai menyusun animasinya. Karena itu, semua log mentah, skrip, kode hasil peserta, dan videonya kami simpan di GitHub, supaya kamu bisa memeriksanya sendiri. Alamatnya ada di layar dan di deskripsi."),
+ ("b10_5", "Kalau kamu sudah mencoba model lokal di laptopmu sendiri, tulis spesifikasi laptop dan hasilnya di kolom komentar. Siapa tahu, laptopmu justru bisa membuktikan bahwa kami salah."),
 ]
 # pelafalan untuk TTS (teks layar tetap seperti naskah)
 UCAP = [(r"\bClaude\b", "Klod"), (r"\bQwen\b", "Kwen"), (r"\bGLM\b", "G L M"), (r"\bOpenRouter\b", "Open Router"), (r"\bOllama\b|\bollama\b", "Olama"),
@@ -103,7 +120,7 @@ for i, b in enumerate(beats):
         b.update(hold=5.3, cardDelay=2.5, cardFade=0.5); beats[i + 1].update(lead=1.8, cardOut=0.9)
 # jeda "pikirkan dulu" 4 detik + napas pada kalimat penting + waktu tonton klip
 JEDA = {"b0_4": 1.2, "b1_6": 1.0, "b2_4": 3.0, "b2_6": 2.0, "b3_8": 1.2, "b4_3": 4.0, "b4_7": 1.5, "b4_10": 1.2, "b5_3": 1.0, "b5_5": 1.4,
-        "b6_4": 4.5, "b6_5": 3.5, "b6_6": 4.0, "b6_9": 5.0, "b6_10": 1.2, "b6_13": 1.6, "b7_9": 1.0, "b8_1": 1.2}
+        "b6_4": 4.5, "b6_5": 3.5, "b6_6": 4.0, "b6_9": 5.0, "b6_10": 1.2, "b6_13": 1.6, "b9_9": 1.0, "b10_1": 1.2}
 for k, h in JEDA.items():
     b = next(b for b in beats if b["id"] == k); b["hold"] = max(b["hold"], h)
 DIAM = {"b2_2", "b2_4", "b2_5", "b2_6", "b4_7", "b4_9", "b4_10", "b4_11", "b4_12", "b6_4", "b6_5", "b6_6", "b6_7", "b6_9", "b6_10", "b6_12"}
@@ -113,9 +130,9 @@ beats[-1].update(hold=20.0, noCam=True)
 d = {"episode": "D19", "title": "Bisakah Claude Code Dipakai Gratis? Kami Menguji Tujuh Model AI di Laptop RAM 16 GB",
      "kind": "dokumenter", "label": "Uji Coba · I Teach Software Engineering",
      "engine": ["../../_alat/kiko-core.js", "../../_alat/tiktok-core.js", "../../_alat/sinema_dok.js", "../../_alat/short_dok.js",
-                "rekam.js", "aset.js", "kit19.js", "kit19b.js"] + ["bab%d.js" % i for i in range(9)] + ["kartu.js", "sfx.js", "tokoh19.js", "lucu19.js"],
-     "parts": {"D19": {"segs": list(range(9))}}, "segments": SEG, "browser_args": ["--allow-file-access-from-files"], "audio_rate": 44100,
-     "musik": {"versi": 2, "mood": {str(i): m for i, m in enumerate(["misteri", "hangat", "hangat", "tegang", "tegang", "hangat", "misteri", "hangat", "hangat"])}},
+                "rekam.js", "aset.js", "kit19.js", "kit19b.js"] + ["bab%d.js" % i for i in range(11)] + ["kartu.js", "sfx.js", "tokoh19.js", "lucu19.js"],
+     "parts": {"D19": {"segs": list(range(11))}}, "segments": SEG, "browser_args": ["--allow-file-access-from-files"], "audio_rate": 44100,
+     "musik": {"versi": 2, "mood": {str(i): m for i, m in enumerate(["misteri", "hangat", "hangat", "tegang", "tegang", "hangat", "misteri", "hangat", "misteri", "hangat", "hangat"])}},
      "beats": beats}
 json.dump(d, open("script.json", "w"), ensure_ascii=False, indent=1)
 print(len(beats), "beat;", sum(len(b.get("ucap", b["text"])) for b in beats), "karakter ucap")

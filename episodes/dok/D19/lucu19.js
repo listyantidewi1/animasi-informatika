@@ -238,7 +238,7 @@
   };
 
   // ---------- bab 7-8 ----------
-  P.b7_1 = function (ctx, b, l, t) {
+  P.b9_1 = function (ctx, b, l, t) {
     const tP = at(b, "perangkat yang", 6.5), tK = at(b, "pekerjaan yang", 8.5);
     L.kamar(ctx, t, { senja: 1, meja: false, lampu: false, poster: false });
     // tiang penunjuk jalan
@@ -250,7 +250,7 @@
     L.raka(ctx, 420, 700, 1.1, t, { pose: "garuk", eks: "bingung" });
     L.ucap(ctx, "Model mana yang cocok untukku?", 120, 170, 560, 420, 400, l, 0.3, { size: 38 });
   };
-  P.b8_1 = function (ctx, b, l, t) {
+  P.b10_1 = function (ctx, b, l, t) {
     const tB = at(b, "Bisa, tetapi", 4.5);
     L.panggung(ctx, t, { lantai: 800, sorot: [[960]] });
     L.raka(ctx, 960, 650, 1.1, t, { pose: l > tB ? "tunjuk" : "tanya", eks: l > tB ? "senang" : "bingung" });
@@ -261,5 +261,5 @@
   };
 
   L.P19 = P;
-  for (let s = 0; s < 9; s++) { const k = "d19_b" + s, f = K.SCENES[k]; K.SCENES[k] = function (ctx, b, l, t, TL) { if (P[b.id]) { D.vig = 0.32; return P[b.id](ctx, b, l, t, TL); } return f(ctx, b, l, t, TL); }; }
+  for (let s = 0; s < 11; s++) { const k = "d19_b" + s, f = K.SCENES[k]; K.SCENES[k] = function (ctx, b, l, t, TL) { if (P[b.id]) { D.vig = 0.32; return P[b.id](ctx, b, l, t, TL); } return f(ctx, b, l, t, TL); }; }
 })(typeof window !== "undefined" ? window : globalThis);

@@ -21,7 +21,7 @@ want = want or list(beats)
 with sync_playwright() as p:
     br = p.chromium.launch(args=E.browser_args(SCRIPT)); pg = br.new_page(viewport={"width": 1920, "height": 1080})
     errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
-    pg.goto("file://" + BUILT); pg.wait_for_function("window.__ready")
+    pg.goto("file://" + BUILT); pg.wait_for_function("window.__ready", timeout=180000)
     for w in want:
         wid, _, at = w.partition("=")
         b = beats[wid]; t = b["start"] + (float(at) if at else min(b["dur"] - 0.3, b["audio"] * 0.8))

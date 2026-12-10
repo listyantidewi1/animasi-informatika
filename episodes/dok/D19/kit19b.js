@@ -40,14 +40,14 @@
   };
   // pemutar video hasil Remotion: k = claude|haiku|openrouter-murah|openrouter-gratis; detik 0..10
   L.rem = function (ctx, k, x, y, w, detik, o = {}) {
-    const R = K.d19rem, a = o.a == null ? 1 : o.a; if (!R || a <= 0.01) return; const h = w * 9 / 16, n = R[k] || 100;
-    const i = clamp(Math.floor(clamp(detik, 0, 9.99) * R.fps) + 1, 1, n), im = L.img(`rem_${k}_${String(i).padStart(3, "0")}`);
+    const R = K.d19rem, a = o.a == null ? 1 : o.a; if (!R || a <= 0.01) return; const h = w * 9 / 16, n = R[k] || 100, dur = o.dur || 10, fps = (R.fpsK && R.fpsK[k]) || R.fps;
+    const i = clamp(Math.floor(clamp(detik, 0, dur - 0.01) * fps) + 1, 1, n), im = L.img(`rem_${k}_${String(i).padStart(3, "0")}`);
     ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = "rgba(0,0,0,0.6)"; ctx.fillRect(x + 14, y + 14, w, h + 54);
     ctx.fillStyle = "#000"; ctx.fillRect(x, y, w, h); if (im) ctx.drawImage(im, x, y, w, h);
-    ctx.fillStyle = "#171714"; ctx.fillRect(x, y + h, w, 54); const pr = clamp(detik / 10);
+    ctx.fillStyle = "#171714"; ctx.fillRect(x, y + h, w, 54); const pr = clamp(detik / dur);
     ctx.fillStyle = "rgba(238,238,236,0.2)"; ctx.fillRect(x + 150, y + h + 24, w - 300, 6); ctx.fillStyle = o.col || C.merah; ctx.fillRect(x + 150, y + h + 24, (w - 300) * pr, 6);
     ctx.fillStyle = C.inkG; ctx.beginPath(); ctx.moveTo(x + 40, y + h + 14); ctx.lineTo(x + 40, y + h + 40); ctx.lineTo(x + 62, y + h + 27); ctx.fill();
-    L.t(ctx, `0:${String(Math.floor(clamp(detik, 0, 10))).padStart(2, "0")} / 0:10`, x + w - 24, y + h + 36, 22, { mono: true, weight: 600, color: C.ink2G, align: "right" });
+    L.t(ctx, `0:${String(Math.floor(clamp(detik, 0, dur))).padStart(2, "0")} / 0:${dur}`, x + w - 24, y + h + 36, 22, { mono: true, weight: 600, color: C.ink2G, align: "right" });
     L.t(ctx, o.file || "out/intro.mp4", x + 76, y + h + 36, 20, { mono: true, weight: 600, color: C.ink2G, fit: 70 });
     ctx.strokeStyle = o.col || "rgba(238,238,236,0.5)"; ctx.lineWidth = 3; ctx.strokeRect(x, y, w, h + 54);
     if (o.label) { ctx.font = `700 24px ${L.MONO}`; const lw = ctx.measureText(o.label).width + 30; ctx.fillStyle = o.col || C.merah; ctx.fillRect(x, y - 42, lw, 42); L.t(ctx, o.label, x + 15, y - 12, 24, { mono: true, weight: 700, color: "#0A0A09" }); }
