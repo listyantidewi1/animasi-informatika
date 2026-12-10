@@ -76,5 +76,18 @@
       { s: "tidak ada \"kehabisan memori\"", tanda: "✗", at: at(b, "tidak pernah", 7.5) }, { s: "disimpan sebagai 1.mp4", tanda: "✗", at: tN, mono: true }], 1290, 240, 540, l, { size: 32, lh: 110 });
     L.lencana(ctx, "SKOR 1/5", 1550, 790, C.gagal, l, tN + 1, { size: 46 });
   };
+  S.b7_10 = function (ctx, b, l, t) {
+    L.panggung(ctx, t, { lantai: 820, sorot: [[420], [960], [1500]] });
+    L.t(ctx, "Model lokal · tugas kartun", 960, 130, 54, { weight: 800, color: C.ink, align: "center", a: ramp(l, 0.2, 0.4) });
+    const RB = L.RB, d = [
+      ["q4", 420, at(b, "empat miliar", 3), "tidur", "hanya membaca berkas", "4 tool · 45 mnt"],
+      ["q9", 960, at(b, "sembilan miliar", 7), "error", "tool error 5 dari 7", "7 tool · 45 mnt"],
+      ["n30", 1500, at(b, "tidak pernah", 11), "pusing", "tidak pernah termuat", "OOM · 45 mnt"]];
+    d.forEach(([id, x, t0, eks, ket, sub], i) => { const r = RB[id], p = L.pop(l, 0.4 + i * 0.3); if (p.a <= 0) return;
+      const on = l >= t0, s = r.s * 1.1;
+      L.robot(ctx, x, 820 - 128 * s, s, t, { col: r.col, label: r.lab, eks: on ? eks : "fokus", goyang: on && eks === "pusing", fase: i, a: p.a });
+      L.t(ctx, sub, x, 880, 28, { mono: true, weight: 700, color: C.ink2G, align: "center", a: p.a });
+      if (on) { L.t(ctx, ket, x, 940, 32, { weight: 700, color: C.gagal, align: "center", a: ramp(l, t0, 0.4) }); L.lencana(ctx, "0/5", x, 300, C.gagal, l, t0 + 0.3, { size: 50, rot: (i - 1) * 0.04 }); } });
+  };
   L.reg(7, S);
 })(typeof window !== "undefined" ? window : globalThis);
