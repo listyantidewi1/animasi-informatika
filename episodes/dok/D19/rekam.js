@@ -1,2 +1,2 @@
 /* D19 — jumlah bingkai video Remotion para peserta (dibuat siapkan_aset.sh). */
-(function (g) { g.Kiko.d19rem = {"fps": 10, "claude": 100, "haiku": 100, "openrouter-murah": 100, "openrouter-gratis": 100}; })(typeof window !== "undefined" ? window : globalThis);
+(function (g) { g.Kiko.d19rem = {"fps": 10, "claude": 100, "haiku": 100, "openrouter-murah": 100, "openrouter-gratis": 100, "k3_opus": 120, "k3_glm": 120, "k3_haiku": 15, "k3_nf": 15, "k4_opus": 120, "k4_glm": 120, "k4_haiku": 15, "k4_nf": 15, "fpsK": {"k3_opus": 8, "k3_glm": 8, "k3_haiku": 1, "k3_nf": 1, "k4_opus": 8, "k4_glm": 8, "k4_haiku": 1, "k4_nf": 1}}; })(typeof window !== "undefined" ? window : globalThis);

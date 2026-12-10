@@ -6,7 +6,7 @@
   const S = {};
   const at = (b, s, d) => { const v = D.at(b, s); return v == null || isNaN(v) ? d : v; };
   // potongan klip: daftar [mulaiNarasi, detikKlipAwal]; klip berjalan normal dari titik terakhir yang sudah lewat
-  const potong = (l, daftar) => { let d = 0; daftar.forEach(([t0, s0]) => { if (l >= t0) d = s0 + (l - t0); }); return clamp(d, 0, 14.99); };
+  const potong = (l, daftar) => { let d = 0; daftar.forEach(([t0, s0]) => { if (l >= t0) d = s0 + (l - t0); }); return clamp(d, 0, 13.6); };
   // kisi 4 bingkai diam (detik 2, 5, 9, 13)
   function kisi(ctx, k, l, x, y, w, t0, o = {}) { [2, 5, 9, 13].forEach((s, i) => { const p = L.pop(l, t0 + i * 0.25); if (p.a <= 0) return;
     const xx = x + (i % 2) * (w / 2 + 20), yy = y + Math.floor(i / 2) * ((w / 2) * 9 / 16 + 90);
@@ -34,12 +34,12 @@
   };
   S.b7_3 = function (ctx, b, l, t) {
     L.latar(ctx, "gelap", t);
-    L.rem(ctx, "k3_opus", 360, 150, 1200, clamp(l, 0, 14.99), { dur: 15, label: "OPUS · kartun", col: C.claude, file: "out/whatif.mp4" });
+    L.rem(ctx, "k3_opus", 360, 150, 1200, clamp(l, 0, 13.6), { dur: 15, label: "OPUS · kartun", col: C.claude, file: "out/whatif.mp4" });
   };
   S.b7_4 = function (ctx, b, l, t) {
     L.latar(ctx, "gelap", t);
     const tD = at(b, "deadline", 2), tS = at(b, "sate", 6), tR = at(b, "download RAM", 10);
-    L.rem(ctx, "k3_opus", 360, 150, 1200, potong(l, [[0, 0.5], [tS - 0.3, 8], [tR - 0.3, 11.5]]), { dur: 15, label: "OPUS · kartun", col: C.claude, file: "out/whatif.mp4" });
+    L.rem(ctx, "k3_opus", 360, 150, 1200, potong(l, [[0, 0.5], [tS - 0.3, 8], [tR - 0.3, 12.3]]), { dur: 15, label: "OPUS · kartun", col: C.claude, file: "out/whatif.mp4" });
   };
   S.b7_5 = function (ctx, b, l, t) {
     L.latar(ctx, "gelap", t);
@@ -50,14 +50,14 @@
   };
   S.b7_6 = function (ctx, b, l, t) {
     L.latar(ctx, "gelap", t); const tK = at(b, "kucing oranye", 2.5);
-    L.rem(ctx, "k3_glm", 860, 170, 940, clamp(l, 0, 14.99), { dur: 15, label: "GLM-5.3-FLASH · kartun", col: C.cloud, file: "out/whatif.mp4" });
+    L.rem(ctx, "k3_glm", 860, 170, 940, clamp(l, 0, 13.6), { dur: 15, label: "GLM-5.3-FLASH · kartun", col: C.cloud, file: "out/whatif.mp4" });
     L.rem(ctx, "k3_opus", 130, 250, 620, 2.5, { dur: 15, label: "OPUS", col: C.claude, a: ramp(l, tK, 0.4) });
     L.lencana(ctx, "kucing oranye juga!", 1330, 800, C.kuning, l, tK + 0.4, { size: 40, rot: -0.03 });
   };
   S.b7_7 = function (ctx, b, l, t) {
     L.latar(ctx, "gelap", t);
     const tL = at(b, "layar biru", 4.5), tH = at(b, "Hasilnya hampir", 9);
-    L.rem(ctx, "k3_glm", 130, 160, 1020, potong(l, [[0, 4.5], [tL - 0.3, 11.5]]), { dur: 15, label: "GLM-5.3-FLASH · kartun", col: C.cloud });
+    L.rem(ctx, "k3_glm", 130, 160, 1020, potong(l, [[0, 3.7], [tL - 0.3, 10.8]]), { dur: 15, label: "GLM-5.3-FLASH · kartun", col: C.cloud });
     L.stat(ctx, 1250, 170, 540, 200, "biaya nyata OpenRouter", "≈ 0,10 USD", C.ok, l, tH, { ket: "± Rp1.700" });
     L.stat(ctx, 1250, 470, 540, 200, "Opus (harga daftar)", "6,76 USD", C.claude, l, tH + 0.8);
     L.lencana(ctx, "SKOR 5/5", 1520, 780, C.ok, l, tH + 1.4, { size: 46 });

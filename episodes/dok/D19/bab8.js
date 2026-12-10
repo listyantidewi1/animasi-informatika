@@ -5,7 +5,7 @@
   const { clamp, lerp, eio, eout } = D, ramp = L.ramp, TAU = Math.PI * 2;
   const S = {};
   const at = (b, s, d) => { const v = D.at(b, s); return v == null || isNaN(v) ? d : v; };
-  const potong = (l, daftar) => { let d = 0; daftar.forEach(([t0, s0]) => { if (l >= t0) d = s0 + (l - t0); }); return clamp(d, 0, 14.99); };
+  const potong = (l, daftar) => { let d = 0; daftar.forEach(([t0, s0]) => { if (l >= t0) d = s0 + (l - t0); }); return clamp(d, 0, 13.6); };
   function kisi(ctx, k, l, x, y, w, t0, o = {}) { [2, 5, 9, 13].forEach((s, i) => { const p = L.pop(l, t0 + i * 0.25); if (p.a <= 0) return;
     const xx = x + (i % 2) * (w / 2 + 20), yy = y + Math.floor(i / 2) * ((w / 2) * 9 / 16 + 90);
     L.rem(ctx, k, xx, yy, w / 2 - 20, s, { a: p.a, dur: 15, file: `detik ${s}`, col: o.col }); }); }
@@ -36,7 +36,7 @@
   };
   S.b8_3 = function (ctx, b, l, t) {
     L.latar(ctx, "gelap", t); const tS = at(b, "satu skala", 3), tF = at(b, "tujuh belas frame", 13);
-    L.rem(ctx, "k4_opus", 130, 160, 1060, clamp(l, 0, 14.99), { dur: 15, label: "OPUS · animasi penjelas", col: C.claude, file: "out/penjelasan.mp4" });
+    L.rem(ctx, "k4_opus", 130, 160, 1060, clamp(l, 0, 13.6), { dur: 15, label: "OPUS · animasi penjelas", col: C.claude, file: "out/penjelasan.mp4" });
     L.stat(ctx, 1280, 170, 510, 200, "skala yang sama", "1 GB = 6.000 px²", C.claude, l, tS, { vs: 44 });
     L.stat(ctx, 1280, 440, 510, 200, "luas 25 GB ÷ 3,3 GB", "7,6×", C.ok, l, tS + 2.5);
     L.lencana(ctx, "17 frame diperiksa sendiri", 1535, 790, C.ok, l, tF, { size: 34 });
@@ -52,7 +52,7 @@
     L.latar(ctx, "gelap", t); const tP = at(b, "perhatikan adegan", 6), tM = at(b, "menyusut", 11);
     const r = L.rem(ctx, "k4_glm", 130, 160, 1060, potong(l, [[0, 0], [tP, 11.5]]), { dur: 15, label: "GLM-5.3-FLASH · animasi penjelas", col: C.cloud, file: "out/penjelasan.mp4" });
     L.stat(ctx, 1280, 170, 510, 200, "waktu · biaya nyata", "2,3 mnt · 0,026 USD", C.ok, l, 1.5, { vs: 40 });
-    if (l > tM) { ctx.save(); ctx.strokeStyle = C.gagal; ctx.lineWidth = 8; ctx.globalAlpha *= ramp(l, tM, 0.3); ctx.beginPath(); ctx.ellipse(130 + 1060 * 0.5, 160 + 300, 260, 200, 0, 0, TAU); ctx.stroke(); ctx.restore(); }
+    if (l > tM) { ctx.save(); ctx.strokeStyle = C.gagal; ctx.lineWidth = 8; ctx.globalAlpha *= ramp(l, tM, 0.3); ctx.beginPath(); ctx.ellipse(130 + 1060 * 0.725, 160 + 596 * 0.37, 130, 105, 0, 0, TAU); ctx.stroke(); ctx.restore(); }
     L.lencana(ctx, "30B MALAH MENYUSUT", 1535, 520, C.gagal, l, tM, { size: 38, rot: -0.03 });
     L.lencana(ctx, "SKOR 3,5/5", 1535, 790, C.kuning, l, tM + 1.5, { size: 44 });
   };
@@ -62,8 +62,23 @@
     L.t(ctx, "4 bingkai hampir sama · 94 kB", 1300, 925, 30, { mono: true, weight: 700, color: C.ink2G, align: "center", a: ramp(l, 1.5, 0.4) });
     const tL = at(b, "melaporkan", 5); L.robot(ctx, 380, 800 - 128 * 1.3, 1.3, t, { col: C.cloud, label: "FREE", eks: l > tL ? "bangga" : "senang" });
     L.ucap(ctx, "4 adegan animasi berhasil dibuat!", 120, 160, 520, 380, 420, l, tL + 0.3, { size: 36 });
+    L.lencana(ctx, "SKOR 1/5", 1300, 1010, C.gagal, l, tL + 1.5, { size: 40 });
   };
   S.b8_7 = function (ctx, b, l, t) {
+    L.panggung(ctx, t, { lantai: 820, sorot: [[420], [960], [1500]] });
+    L.t(ctx, "Model lokal · animasi penjelas", 960, 130, 54, { weight: 800, color: C.ink, align: "center", a: ramp(l, 0.2, 0.4) });
+    const RB = L.RB, tQ = at(b, "terputus", 6), d = [
+      ["q4", 420, tQ, "error", "respons terputus", "24 mnt · hanya membaca"],
+      ["q9", 960, tQ + 0.4, "error", "respons terputus", "30 mnt · hanya membaca"],
+      ["n30", 1500, at(b, "tidak pernah", 9), "pusing", "tidak pernah termuat", "OOM · 45 mnt"]];
+    d.forEach(([id, x, t0, eks, ket, sub], i) => { const r = RB[id], p = L.pop(l, 0.4 + i * 0.3); if (p.a <= 0) return;
+      const on = l >= t0, s = r.s * 1.1;
+      L.robot(ctx, x, 820 - 128 * s, s, t, { col: r.col, label: r.lab, eks: on ? eks : "fokus", goyang: on && eks === "pusing", fase: i, a: p.a });
+      L.t(ctx, sub, x, 880, 28, { mono: true, weight: 700, color: C.ink2G, align: "center", a: p.a });
+      if (on) { L.t(ctx, ket, x, 940, 32, { weight: 700, color: C.gagal, align: "center", a: ramp(l, t0, 0.4) }); L.lencana(ctx, "0/5", x, 300, C.gagal, l, t0 + 0.3, { size: 50, rot: (i - 1) * 0.04 }); } });
+    L.t(ctx, "Ironis: animasi tugas ini justru menjelaskan kegagalan mereka.", 960, 1030, 34, { weight: 700, color: C.kuning, align: "center", a: ramp(l, at(b, "Ironisnya", 12), 0.4) });
+  };
+  S.b8_8 = function (ctx, b, l, t) {
     L.latar(ctx, "gelap", t);
     L.judul(ctx, "Nemotron gratis: laporan vs kenyataan", l, 0.2, { y: 200, size: 56 });
     const R = [["Laravel", "\"semua test lulus\"", "migration lama diubah, sampah folder"], ["Intro", "\"render berhasil\"", "video hitam 27 kB"],
@@ -75,7 +90,7 @@
       const q = L.pop(l, 1.0 + i * 0.6); if (q.a > 0) L.t(ctx, nyata, 1180, y + 62, 32, { weight: 700, color: C.gagal, a: q.a, fit: 580 }); ctx.restore(); });
     L.lencana(ctx, "PERIKSA SENDIRI", 1560, 860, C.kuning, l, at(b, "makin penting", 9), { size: 40, rot: -0.03 });
   };
-  S.b8_8 = function (ctx, b, l, t) {
+  S.b8_9 = function (ctx, b, l, t) {
     L.panggung(ctx, t, { lantai: 800 });
     const K3 = [["opus", "Opus", "kartun 5 · penjelas 5", "10,89 USD*", C.claude, at(b, "Opus paling", 4)], ["glm", "GLM", "kartun 5 · penjelas 3,5", "0,13 USD", C.cloud, at(b, "GLM memberi", 7.5)], ["haiku", "Haiku", "kartun 4,5 · penjelas 4", "0,35 USD*", C.claude, at(b, "GLM memberi", 7.5) + 0.6]];
     K3.forEach(([id, n, skor, biaya, col, t0], i) => { const p = L.pop(l, t0); if (p.a <= 0) return; const x = 330 + i * 630;

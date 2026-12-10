@@ -16,7 +16,7 @@ potong() { # kunci berkas fps skala
 for k in claude haiku openrouter-murah openrouter-gratis; do potong "$k" "$SRC/$k.mp4" 10 960:540; done
 declare -A NAMA=([opus]=claude [glm]=openrouter-murah [haiku]=haiku [nf]=openrouter-gratis)
 for t in 3 4; do P=$([ $t = 3 ] && echo W || echo M)
-  for s in opus glm haiku nf; do f="$SRC/$P-${NAMA[$s]}.mp4"; [ -f "$f" ] || { echo "TIDAK ADA: $f"; continue; }
+  for s in opus glm haiku nf; do f="$SRC/$P-${NAMA[$s]}.mp4"; [ -f "$f" ] || f="$SRC/$P-${NAMA[$s]}_salah-nama.mp4"; [ -f "$f" ] || { echo "TIDAK ADA: $f"; continue; }
     case $s in opus|glm) potong "k${t}_$s" "$f" 8 800:450;; *) potong "k${t}_$s" "$f" 1 800:450;; esac; done; done
 echo "/* D19 — jumlah bingkai video Remotion para peserta (dibuat siapkan_aset.sh). */
 (function (g) { g.Kiko.d19rem = $JS, \"fpsK\": {$FK}}; })(typeof window !== \"undefined\" ? window : globalThis);" > rekam.js

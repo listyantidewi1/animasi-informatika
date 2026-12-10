@@ -8,11 +8,12 @@
     L.perintah(ctx, 260, 300, 1400, "claude --gratis?", ramp(l, 0.2, 1.0), t, { size: 56, h: 120 });
     L.t(ctx, "Bisa,", 260, 600, 100, { weight: 800, color: C.ok, a: ramp(l, tB, 0.4) }); L.t(ctx, "tetapi tidak dengan cara yang banyak dijanjikan.", 260, 700, 54, { weight: 700, color: C.inkG, a: ramp(l, tB + 0.6, 0.4), fit: 1400 });
   };
-  const AKHIR = { q4: ["Laravel ✗ · Remotion ✗", C.gagal], q9: ["Laravel ✗ · Remotion ✗", C.gagal], n30: ["tidak muat di memori", C.gagal], nf: ["Laravel ✓* · Remotion ✗", C.kuning], glm: ["Laravel ✓ · Remotion 4,5/5", C.ok], opus: ["Laravel ✓ · Remotion 5/5", C.ok], haiku: ["Laravel ✓ · Remotion 5/5", C.ok] };
+  const AKHIR = { q4: ["0 dari 4 tugas selesai", C.gagal], q9: ["0 dari 4 tugas selesai", C.gagal], n30: ["tidak muat di memori", C.gagal], nf: ["Laravel ✓* · animasi 0 · 1 · 1", C.kuning], glm: ["Laravel ✓ · animasi 4,5 · 5 · 3,5", C.ok], opus: ["Laravel ✓ · animasi 5 · 5 · 5", C.ok], haiku: ["Laravel ✓ · animasi 5 · 4,5 · 4", C.ok] };
   S.b10_2 = function (ctx, b, l, t) {
     L.latar(ctx, "gelap", t); const tG = D.at(b, "Gratis yang");
     L.papan(ctx, l, t, { hl: id => id === "nf" ? ramp(l, tG, 0.4) : 0, st: id => ({ s: AKHIR[id][0], col: AKHIR[id][1], at: (["q4", "q9", "n30"].includes(id) ? 0.4 : tG) + L.PESERTA.findIndex(p => p.id === id) * 0.1 }) });
     L.t(ctx, "* test lulus, tetapi kodenya tidak layak di-merge", 700, 960, 26, { weight: 600, color: C.kuning, a: ramp(l, tG + 1, 0.4) });
+    L.t(ctx, "skor animasi dari 5: intro · kartun · penjelas", 700, 1005, 26, { weight: 600, color: C.ink2G, a: ramp(l, tG + 1, 0.4) });
   };
   S.b10_3 = function (ctx, b, l, t) {
     L.latar(ctx, "gelap", t); L.judul(ctx, "Model lokal mulai layak kalau…", l, 0.1, { y: 210, size: 58, aksen: C.lokal });

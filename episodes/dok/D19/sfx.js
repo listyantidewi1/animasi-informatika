@@ -14,6 +14,9 @@
     A("b4_3", "Coba tebak", "riser", 0.3); A("b4_4", "Jawabannya", "pop", 0.4); A("b4_7", "Akibatnya", "clack", 0.4); A("b4_10", "Bayangkan", "clack", 0.35);
     A("b5_2", "GLM hanya", "pop", 0.35); A("b6_6", "Apa yang salah", "riser", 0.3); A("b6_7", "", "pop", 0.35);
     A("b6_9", "", "riser", 0.3); A("b6_10", "Hitam polos", "clack", 0.45); A("b6_13", "Jangan percaya", "shimmer", 0.35); A("b10_1", "Bisa, tetapi", "pop", 0.4);
+    A("b7_1", "kartun lucu", "pop", 0.35); A("b7_6", "kucing oranye", "shimmer", 0.35); A("b7_7", "Hasilnya hampir", "pop", 0.4); A("b7_9", "Bagaimana dengan", "riser", 0.3);
+    A("b7_10", "Hasilnya nol", "clack", 0.45); A("b8_2", "apakah ukuran", "riser", 0.3); A("b8_3", "nilai sempurna", "pop", 0.4); A("b8_5", "coba perhatikan", "riser", 0.3);
+    A("b8_5", "justru menyusut", "clack", 0.4); A("b8_6", "kembali melaporkan", "clack", 0.4); A("b8_7", "nilai nol", "clack", 0.45);
     return out;
   };
 })(typeof window !== "undefined" ? window : globalThis);
