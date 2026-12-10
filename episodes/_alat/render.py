@@ -85,7 +85,7 @@ def render_variant(pg, variant):
     html = (open(os.path.join(E.ALAT, "render.html"), encoding="utf-8").read()
             .replace("__ENGINE__", ENGINE).replace("__TIMELINE__", json.dumps(TL, ensure_ascii=False)))
     built = os.path.join(ROOT, f"render-{variant}.built.html"); open(built, "w", encoding="utf-8").write(html)
-    pg.goto("file://" + built); pg.wait_for_function("window.__ready")
+    pg.goto("file://" + built); pg.wait_for_function("window.__ready", timeout=180000)
     for name, p in TL["parts"].items():
         if only and name not in only: continue
         sb_all = [b for b in beats if b["seg"] in p["segs"]]

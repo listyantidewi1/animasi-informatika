@@ -63,7 +63,7 @@ def timeline(variant):
 def page(pg, TL):
     html = HTML.replace("__ENGINE__", ENGINE).replace("__TIMELINE__", json.dumps(TL, ensure_ascii=False))
     built = os.path.join(ROOT, "render.built.html"); open(built, "w", encoding="utf-8").write(html)
-    pg.goto("file://" + built); pg.wait_for_function("window.__ready")
+    pg.goto("file://" + built); pg.wait_for_function("window.__ready", timeout=180000)
 
 def srt_time(s):
     ms = int(round(s * 1000)); h, ms = divmod(ms, 3600000); m, ms = divmod(ms, 60000); sec, ms = divmod(ms, 1000)
