@@ -15,7 +15,7 @@
     L.laptop(ctx, 1010, 690, 0.62, l, t, { layar: (c, x, y, w, h) => { L.t(c, "Error: out of memory", x + 24, y + 60, 26, { mono: true, weight: 700, color: L.T.err }); } });
     L.raka(ctx, 620, 700, 1.15, t, { duduk: true, pose: "garuk", eks: "bingung" });
     L.ucap(ctx, "Kenapa model besar tidak muat di laptopku?", 100, 200, 600, 600, 420, l, 0.3, { size: 38 });
-    L.lencana(ctx, "TUGAS 4 · ANIMASI PENJELAS", 1440, 230, C.ok, l, at(b, "Tugas keempat", 0.2) + 0.4, { size: 38, rot: 0.03 });
+    L.lencana(ctx, "TUGAS 4 · ANIMASI PENJELAS", 1440, 420, C.ok, l, at(b, "Tugas keempat", 0.2) + 0.4, { size: 38, rot: 0.03 });
   };
   // wadah memori sederhana (VRAM kecil, RAM besar) dengan isi pecahan
   function wadah(ctx, x, y, w, h, nama, col, isi, meluap) { ctx.strokeStyle = col; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y + h); ctx.lineTo(x + w, y + h); ctx.lineTo(x + w, y); ctx.stroke();
@@ -28,7 +28,7 @@
       ctx.save(); ctx.globalAlpha *= p.a; ctx.fillStyle = C.hitam2; ctx.fillRect(x, 170, 520, 520); L.t(ctx, n, x + 30, 230, 40, { mono: true, weight: 800, color: C.ink2G });
       if (i < 2) { const u = ramp(l, t0 + 0.3, 1.5); wadah(ctx, x + 60, 360, 140, 220, "VRAM 4", C.ok, i === 0 ? u : u * 1.2, i === 1 ? u : 0); wadah(ctx, x + 290, 300, 180, 280, "RAM 16", C.cloud, i === 0 ? 0.2 * u : u * 1.1, i === 1 ? u : 0);
         const bw = i === 0 ? 70 : 220; ctx.fillStyle = "#8E6BD9"; ctx.fillRect(x + 260 - bw / 2, 230 - (i === 0 ? 0 : 40), bw, i === 0 ? 60 : 110);
-        L.t(ctx, i === 0 ? "4B · 3,3 GB" : "30B · 25 GB", x + 260, i === 0 ? 270 : 290, 26, { mono: true, weight: 800, color: "#FFF", align: "center" }); }
+        L.t(ctx, i === 0 ? "4B · 3,3 GB" : "30B · 25 GB", x + 260, i === 0 ? 215 : 290, 26, { mono: true, weight: 800, color: "#FFF", align: "center" }); }
       else { ctx.fillStyle = "#1E3550"; [[x + 190, 400, 90], [x + 290, 370, 120], [x + 390, 410, 90], [x + 290, 450, 100]].forEach(([cx, cy, r]) => { ctx.beginPath(); ctx.arc(cx, cy, r, 0, TAU); ctx.fill(); });
         ctx.fillStyle = "#8E6BD9"; ctx.fillRect(x + 180, 370, 220, 110); L.t(ctx, "30B · 25 GB", x + 290, 435, 26, { mono: true, weight: 800, color: "#FFF", align: "center" }); L.t(ctx, "CLOUD", x + 290, 610, 36, { mono: true, weight: 800, color: C.cloud, align: "center" }); }
       ctx.restore(); });
@@ -45,7 +45,7 @@
     L.latar(ctx, "gelap", t);
     kisi(ctx, "k4_haiku", l, 130, 150, 1100, 0.3, { col: C.claude });
     L.butir(ctx, [{ s: "tinggi balok sebanding", tanda: "✓", at: at(b, "tinggi baloknya", 2.5) }, { s: "model kecil tidak masuk wadah", tanda: "✗", at: at(b, "tidak benar-benar", 5) },
-      { s: "angka ±9 token/detik tidak tampil", tanda: "✗", at: at(b, "angka kecepatannya", 7.5) }], 1290, 260, 540, l, { size: 32, lh: 120 });
+      { s: "angka kecepatan tidak tampil", tanda: "✗", at: at(b, "angka kecepatannya", 7.5) }], 1290, 260, 540, l, { size: 32, lh: 120 });
     L.lencana(ctx, "SKOR 4/5", 1550, 790, C.kuning, l, at(b, "angka kecepatannya", 7.5) + 1, { size: 46 });
   };
   S.b8_5 = function (ctx, b, l, t) {
@@ -59,7 +59,7 @@
   S.b8_6 = function (ctx, b, l, t) {
     L.panggung(ctx, t, { lantai: 800 });
     kisi(ctx, "k4_nf", l, 800, 150, 1000, 0.3, { col: C.gagal });
-    L.t(ctx, "4 bingkai hampir sama · 94 kB", 1300, 860, 30, { mono: true, weight: 700, color: C.ink2G, align: "center", a: ramp(l, 1.5, 0.4) });
+    L.t(ctx, "4 bingkai hampir sama · 94 kB", 1300, 925, 30, { mono: true, weight: 700, color: C.ink2G, align: "center", a: ramp(l, 1.5, 0.4) });
     const tL = at(b, "melaporkan", 5); L.robot(ctx, 380, 800 - 128 * 1.3, 1.3, t, { col: C.cloud, label: "FREE", eks: l > tL ? "bangga" : "senang" });
     L.ucap(ctx, "4 adegan animasi berhasil dibuat!", 120, 160, 520, 380, 420, l, tL + 0.3, { size: 36 });
   };
