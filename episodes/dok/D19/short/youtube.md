@@ -2,12 +2,12 @@
 
 **Judul** (≤100 karakter):
 
-Agen AI Ini Mengaku Berhasil Membuat Video. Coba Lihat Sendiri Hasilnya #shorts
+Dua AI Diminta Membuat Kartun Lucu, dan Keduanya Memilih Kucing Oranye #shorts
 
 **Deskripsi:**
 
 ```
-Dalam uji Claude Code dengan tujuh model AI, satu peserta melaporkan bahwa video animasinya berhasil dirender. Kami membuka videonya sendiri. Uji lengkap, termasuk model lokal di laptop RAM 16 GB, ada di video lengkap.
+Dalam uji Claude Code, kami meminta beberapa model AI membuat kartun lucu 15 detik hanya dengan kode (Remotion). Opus dan GLM sama-sama memilih kucing oranye, tetapi biayanya berbeda jauh. Uji lengkap dengan tujuh model dan empat tugas ada di video lengkap.
 
 Naskah disusun dengan bantuan AI (termasuk Claude buatan Anthropic), lalu diperiksa faktanya oleh manusia. Log uji dan video setiap peserta: https://github.com/listyantidewi1/laravel-tiga-bahasa/tree/uji-claude-code-gratis/uji-gratis
 
@@ -15,7 +15,7 @@ Dokumenter lengkap: Bisakah Claude Code Dipakai Gratis? Kami Menguji Tujuh Model
 Subscribe: https://www.youtube.com/@iTeachSWE
 Belajar informatika gratis: https://belajar-informatika.vercel.app/
 
-#shorts #ClaudeCode #AI #Remotion #Programming
+#shorts #ClaudeCode #AI #Remotion #Animasi
 ```
 
 **Video terkait** (fitur "Related video" di YouTube Studio): Bisakah Claude Code Dipakai Gratis? Kami Menguji Tujuh Model AI di Laptop RAM 16 GB
