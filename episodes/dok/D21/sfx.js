@@ -12,7 +12,7 @@
       out.push([+(c0 + 1.1).toFixed(3), "pop", 0.35]); });
     const A = (id, ph, kind, amp, off = 0) => out.push(K.sfxAt(TL, id, ph, off, kind, amp));
     A("b0_1", "mengirim pesan", "pop", 0.45, -0.1); A("b0_2", "sepuluh Desember", "clack", 0.4); A("b0_2", "tanpa daftar tunggu", "clack", 0.4);
-    A("b0_4", "penipu", "riser", 0.3, -0.4); A("b0_4", "perintah untuk AI", "clack", 0.45); A("b0_5", "email jahat itu", "clack", 0.3, 0.5);
+    A("b0_4", "penipu", "riser", 0.3, -0.4); A("b0_4", "melainkan perintah untuk", "clack", 0.45); A("b0_5", "email jahat itu", "clack", 0.3, 0.5);
     A("b1_3", "sekretaris datang", "pop", 0.3); A("b1_5", "masa uji coba itu selesai", "whoosh", 0.3); A("b1_6", "delapan ratus ribu", "pop", 0.35);
     A("b2_1", "dimatikan", "clack", 0.35); A("b2_4", "Keempat", "pop", 0.3); A("b2_5", "morning brief", "pop", 0.3);
     A("b2_7", "memperbaiki bug", "pop", 0.3); A("b2_8", "bukan mengerjakan tugas", "clack", 0.45, 0.2);

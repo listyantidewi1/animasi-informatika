@@ -52,7 +52,7 @@
     const ts = [t1, t2, t3, t4]; let n = 0, act = null; ts.forEach((x, i) => { if (l > x - 0.2) { n = i + 1; act = i; } });
     M.siklus(ctx, 960, 510, 330, t, { n, act, a: L.pop(l, tPut - 0.4).a, size: 38, tengah: (c, cx, cy) => { L.t(c, "tiap", cx, cy - 10, 40, { weight: 700, color: C.ink2, align: "center" }); L.t(c, "beberapa jam", cx, cy + 40, 40, { weight: 800, color: C.ink, align: "center" }); } });
     const ket = ["apa yang baru masuk?", "mana yang penting?", "draf, belum dikirim", "sebelum hal berisiko"];
-    if (act != null) { const u = ramp(l, ts[act], 0.4); L.pil(ctx, ket[act], 1560, 520, 34, M.LANGKAH[act][1], { a: u, align: "center" }); }
+    if (act != null) { const u = ramp(l, ts[act], 0.4); L.pil(ctx, ket[act], 1600, 300, 34, M.LANGKAH[act][1], { a: u, align: "center" }); }
   };
 
   S.b2_5 = function (ctx, b, l, t) {
@@ -118,7 +118,7 @@
   S.b2_8 = function (ctx, b, l, t) {
     const tSem = L.at(b, "sempurna"), tTer = L.at(b, "bagian tersulit"), tBuk = L.at(b, "bukan mengerjakan");
     L.latar(ctx, t);
-    M.siklus(ctx, 960, 520, 280, t, { n: 4, act: null, merah: l > tTer - 0.2 ? 1 : null, size: 36 });
+    M.siklus(ctx, 960, 510, 330, t, { n: 4, act: null, merah: l > tTer - 0.2 ? 1 : null, size: 36 });
     if (l > tSem - 0.2 && l < tTer) L.t(ctx, "sempurna?", 960, 535, 56, { weight: 800, color: C.ink, align: "center", a: ramp(l, tSem - 0.2, 0.4) });
     if (l > tBuk) L.stempel(ctx, "BUKAN\nMENGERJAKAN", 960, 520, C.re, clamp((l - tBuk) / 0.4), { size: 40 });
   };

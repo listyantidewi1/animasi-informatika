@@ -87,7 +87,7 @@
     M.LANGKAH.forEach(([s, col], i) => { const u = clamp(n - i); if (u <= 0) return; const an = -Math.PI / 2 + i * TAU / 4, px = cx + Math.cos(an) * r, py = cy + Math.sin(an) * r;
       const on = o.act != null && Math.round(o.act) % 4 === i, mer = o.merah === i && Math.floor(t * 3) % 2 === 0;
       const c2 = mer ? C.re : col; ctx.save(); ctx.globalAlpha *= eout(u);
-      ctx.font = `800 ${o.size || 36}px ${L.MONO}`; const w = ctx.measureText(s).width + 48, h = (o.size || 36) * 1.9;
+      ctx.font = `800 ${o.size || 36}px ${L.MONO}`; const w = ctx.measureText((i + 1) + " " + s).width + 48, h = (o.size || 36) * 1.9;
       if (on || mer) { ctx.shadowColor = c2; ctx.shadowBlur = 30; }
       ctx.fillStyle = on || mer ? c2 : C.p1; L.rr(ctx, px - w / 2, py - h / 2, w, h, 10); ctx.fill(); ctx.shadowBlur = 0; ctx.strokeStyle = c2; ctx.lineWidth = 3; ctx.stroke();
       L.t(ctx, (i + 1) + " " + s, px, py + (o.size || 36) * 0.36, o.size || 36, { weight: 800, color: on || mer ? C.bg : c2, align: "center" });

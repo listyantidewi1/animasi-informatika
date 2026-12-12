@@ -72,14 +72,14 @@
   S.b4_4 = function (ctx, b, l, t) {
     const tAg = L.at(b, "agen proaktif"), tOto = L.at(b, "secara otomatis"), tJam = L.at(b, "setiap beberapa jam"), tKen = L.at(b, "tidak kamu kenal");
     L.latar(ctx, t);
-    M.siklus(ctx, 760, 520, 270, t, { a: L.pop(l, 0.1).a, act: l > tOto + 1.2 ? 0 + (l - tOto - 1.2) * 1.2 : null, size: 32,
+    M.siklus(ctx, 700, 520, 270, t, { a: L.pop(l, 0.1).a, act: l > tOto + 1.2 ? 0 + (l - tOto - 1.2) * 1.2 : null, size: 32,
       tengah: (c, cx, cy) => { M.jamPasir(c, cx, cy, 90, t * 2, C.ink3); } });
     // amplop jahat masuk lewat langkah AMATI
-    const u = eio(ramp(l, tOto - 0.3, 1.6)); if (l > tOto - 0.4) M.amplop(ctx, lerp(1500, 760, u), lerp(240, 250, u) - Math.sin(u * Math.PI) * 60, lerp(170, 110, u), { jahat: true, glow: true });
-    const pj = L.pop(l, tJam - 0.1); if (pj.a > 0) L.pil(ctx, "setiap beberapa jam, otomatis", 1260, 560, 32, C.cy, { a: pj.a });
-    const pn = L.pop(l, tOto + 0.6); if (pn.a > 0) L.pil(ctx, "tanpa ada yang menekan tombol", 1260, 650, 32, C.ye, { a: pn.a });
-    const pk = L.pop(l, tKen - 0.1); if (pk.a > 0) L.pil(ctx, "pengirim: tidak dikenal", 1260, 740, 32, C.re, { a: pk.a });
-    const pa = L.pop(l, tAg - 0.2); if (pa.a > 0) L.pil(ctx, "agen proaktif = risiko lebih besar", 1260, 300, 32, C.or, { a: pa.a * (1 - ramp(l, tOto - 0.4, 0.3)) });
+    const u = eio(ramp(l, tOto - 0.3, 1.6)); if (l > tOto - 0.4) M.amplop(ctx, lerp(1500, 700, u), lerp(240, 250, u) - Math.sin(u * Math.PI) * 60, lerp(170, 110, u), { jahat: true, glow: true });
+    const pj = L.pop(l, tJam - 0.1); if (pj.a > 0) L.pil(ctx, "setiap beberapa jam, otomatis", 1150, 560, 30, C.cy, { a: pj.a });
+    const pn = L.pop(l, tOto + 0.6); if (pn.a > 0) L.pil(ctx, "tanpa ada yang menekan tombol", 1150, 650, 30, C.ye, { a: pn.a });
+    const pk = L.pop(l, tKen - 0.1); if (pk.a > 0) L.pil(ctx, "pengirim: tidak dikenal", 1150, 740, 30, C.re, { a: pk.a });
+    const pa = L.pop(l, tAg - 0.2); if (pa.a > 0) L.pil(ctx, "agen proaktif = risiko lebih besar", 1150, 300, 30, C.or, { a: pa.a * (1 - ramp(l, tOto - 0.4, 0.3)) });
   };
 
   // ---------- empat dinding pengaman ----------
