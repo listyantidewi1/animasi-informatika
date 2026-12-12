@@ -68,6 +68,11 @@
         const yy = y + h * 0.27 + 100 + i * 120; c.fillStyle = col; c.fillRect(x + 36, yy, 8, 90); L.t(c, s, x + 60, yy + 36, 30, { weight: 800, color: C.bg, sans: true });
         c.fillStyle = "rgba(16,15,15,0.25)"; c.fillRect(x + 60, yy + 56, w - 130, 12); c.fillRect(x + 60, yy + 76, (w - 130) * 0.6, 12); }); c.restore(); } });
     const pl = L.pop(l, tMB); if (pl.a > 0) { L.pil(ctx, "morning brief", 340, 440, 40, C.or, { a: pl.a, align: "center" }); L.t(ctx, "= ringkasan pagi", 340, 530, 40, { weight: 800, color: C.ink, align: "center", a: pl.a }); }
+    // bukti: notifikasi morning brief di halaman produk resmi
+    M.sisip(ctx, l, tMB - 0.1, tKab - 0.3, (a, sp) => {
+      M.bukti(ctx, "web_produk", 280, 200, 500, { a, sp, url: "claude.com/product/claude-duet", src: [1880, 150, 750, 900], sorot: [{ x: 1900, y: 540, w: 712, h: 232, u: ramp(l, tMB + 0.4, 0.5) }] });
+      M.terjemah(ctx, "Selamat pagi. Ringkasanmu yang berisi prioritas utama sudah siap, termasuk persiapan rapat pukul 10 dan tiga email yang mendesak.", 900, 330, 860, a);
+      L.sumber(ctx, "Contoh notifikasi di halaman produk Claude Duet, claude.com", a); });
   };
 
   S.b2_6 = function (ctx, b, l, t) {
@@ -102,6 +107,12 @@
       lines.forEach(([s, col], i) => { const t0 = i === 0 ? tSes : i === 1 ? tBug : tBug + 0.6 + (i - 2) * 0.8; L.ketik(ctx, s, 1040, 330 + i * 70, 38, ramp(l, t0, 0.8), t, { color: col, kursor: false }); });
       ctx.restore(); }
     const pr = L.pop(l, tRem - 0.2); if (pr.a > 0) { ctx.save(); ctx.globalAlpha *= pr.a; L.panah(ctx, 560, 560, 990, 420, C.pu, ramp(l, tRem, 0.6), { putus: true, lw: 5 }); L.pil(ctx, "Remote Control", 1405, 770, 40, C.pu, { align: "center" }); ctx.restore(); }
+    // bukti: paragraf resmi tentang Claude Code
+    M.sisip(ctx, l, tSes + 0.6, tRem - 0.2, (a, sp) => {
+      M.bukti(ctx, "web_cc", 360, 180, 1200, { a, sp, url: "claude.com/resources/articles/claude-duet-waitlist-lifted",
+        sorot: [{ x: 540, y: 222, w: 806, h: 56, u: ramp(l, tSes + 0.9, 0.5) }, { x: 56, y: 350, w: 756, h: 56, u: ramp(l, tSes + 1.9, 0.5) }] });
+      M.terjemah(ctx, "Kamu bisa memulai sesi Claude Code dari aplikasi Duet, dan Duet bisa mengirim pesan ke sesi Claude Code-mu.", 360, 650, 1200, a);
+      L.sumber(ctx, "Pengumuman resmi Anthropic, claude.com, 10 Des 2026", a); });
   };
 
   S.b2_8 = function (ctx, b, l, t) {

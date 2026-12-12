@@ -23,11 +23,17 @@
   S.b0_2 = function (ctx, b, l, t) {
     const tApl = L.at(b, "Claude Duet"), tSep = L.at(b, "sepuluh Desember"), tInd = L.at(b, "Indonesia"), tNeg = L.at(b, "negara"), tTan = L.at(b, "tanpa daftar tunggu");
     L.latar(ctx, t);
-    const p = L.pop(l, 0.05);
+    // fase 1: halaman pengumuman resmi Anthropic (tangkapan layar asli)
+    const tOut = tInd - 0.45, a1 = ramp(l, 0.05, 0.35) * (1 - ramp(l, tOut, 0.35));
+    if (a1 > 0) { M.bukti(ctx, "web_artikel", 380, 180, 1160, { a: a1, sp: L.pop(l, 0.05).sp, url: "claude.com/resources/articles/claude-duet-waitlist-lifted",
+      sorot: [{ x: 1872, y: 876, w: 290, h: 64, u: ramp(l, tSep - 0.2, 0.5) }, { x: 88, y: 892, w: 404, h: 68, u: ramp(l, tSep + 0.5, 0.5), col: C.gr }] }); }
+    L.sumber(ctx, "Pengumuman resmi Anthropic, claude.com, 10 Des 2026", a1);
+    if (l < tOut) return;
+    const p = L.pop(l, tOut);
     L.panel(ctx, 110, 150, 820, 700, { num: "153", title: "NEGARA", right: "Duet", col: C.gr, a: p.a, sp: p.sp });
     ctx.save(); ctx.globalAlpha *= p.a;
     // kisi 153 titik negara
-    const u = ramp(l, tInd - 1.2, 2.2); let k = 0;
+    const u = ramp(l, tInd - 0.1, 2.4); let k = 0;
     for (let r = 0; r < 9; r++) for (let c = 0; c < 17; c++) { if (k >= 153) break; const x = 160 + c * 44, y = 300 + r * 44; const on = k / 153 < u;
       ctx.fillStyle = on ? D.hexA(C.gr, 0.85) : C.p3; ctx.beginPath(); ctx.arc(x, y, 13, 0, Math.PI * 2); ctx.fill(); k++; }
     L.t(ctx, L.fmt(Math.round(153 * clamp(u))) + " negara", 520, 770, 56, { weight: 800, color: C.gr, align: "center" });
@@ -38,8 +44,7 @@
       ctx.save(); ctx.globalAlpha *= q.a; L.t(ctx, s, 1030, y + 70, 50, { weight: 800, color: ok ? C.ink : C.ink3, sans: true });
       L.t(ctx, ok ? "bisa dipakai" : "belum", 1700, y + 66, 34, { weight: 700, color: ok ? C.gr : C.ink3, align: "right" });
       if (ok) M.centang(ctx, 1760, y + 52, 50, C.gr, clamp((l - t0) / 0.4)); else M.silang(ctx, 1760, y + 52, 36, C.re, clamp((l - t0) / 0.4)); ctx.restore(); });
-    if (l > tSep) L.stempel(ctx, "10 DES 2026", 1400, 760, C.or, clamp((l - tSep) / 0.4), { size: 46 });
-    if (l > tTan) L.stempel(ctx, "TANPA\nDAFTAR TUNGGU", 1560, 770, C.gr, clamp((l - tTan) / 0.4), { size: 36, rot: 0.06 });
+    if (l > tTan) L.stempel(ctx, "TANPA\nDAFTAR TUNGGU", 1500, 770, C.gr, clamp((l - tTan) / 0.4), { size: 40, rot: 0.06 });
   };
 
   S.b0_3 = function (ctx, b, l, t) {

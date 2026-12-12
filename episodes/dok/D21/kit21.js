@@ -137,6 +137,74 @@
   // isi layar HP standar: notifikasi Duet pembuka
   M.layarNotif = (u, tek) => (ctx, x, y, w, h) => { M.notif(ctx, x + 14, y + h * 0.27, w - 28, "Claude", "Ada email dari klienmu yang belum dibalas sejak kemarin. Saya sudah membuatkan drafnya. Kirim sekarang?", { a: clamp(u * 2), dy: (1 - eout(clamp(u))) * -60, size: 27, tombol: ["Kirim", "Nanti"], tekan: tek }); };
 
+
+  // ---------- aset resmi: tangkapan layar halaman Anthropic dan gambar diam video resmi kanal YouTube Claude ----------
+  // (diminta Bu Dewi 12 Des 2026; dipakai sebagai bukti/ulasan dengan sumber tertulis di layar). __ready menunggu semua gambar.
+  M.ASET = ["web_artikel", "web_preview", "web_produk", "web_jeda", "web_klasifier", "web_cc", "web_browser",
+    "vid_rilis_0", "vid_rilis_1", "vid_rilis_2", "vid_rilis_3", "vid_intro_0", "vid_intro_1", "vid_intro_2", "vid_intro_3"];
+  const A = M.aset = { img: {}, n: 0, ok: 0 };
+  if (typeof Image !== "undefined" && g.document) {
+    const base = (g.location && g.location.pathname.indexOf("/short/") >= 0 ? "../" : "") + "aset/";
+    M.ASET.forEach(k => { A.n++; const im = new Image(); im.onload = () => { A.ok++; }; im.onerror = () => { A.ok++; (g.__missing = g.__missing || []).push("ASET:" + k); }; im.src = base + k + ".jpg"; A.img[k] = im; });
+    const prev = Object.getOwnPropertyDescriptor(g, "__ready"); let r0 = false;
+    Object.defineProperty(g, "__ready", { configurable: true, get() { const b0 = prev && prev.get ? prev.get() : r0; return !!b0 && A.ok >= A.n; }, set(v) { if (prev && prev.set) prev.set(v); else r0 = v; } });
+  }
+  M.img = k => { const im = A.img[k]; return im && im.complete && im.naturalWidth ? im : null; };
+  M.redup = (ctx, a) => { if (a <= 0.01) return; ctx.save(); ctx.fillStyle = "rgba(8,8,8," + (0.78 * a) + ")"; ctx.fillRect(0, 0, 1920, 1080); ctx.restore(); };
+
+  // jendela browser berisi tangkapan layar asli. o.src [sx,sy,sw,sh] potongan; o.url teks bilah alamat; o.sorot [{x,y,w,h,u,col}] dalam piksel gambar;
+  // o.a, o.sp; o.h tinggi tetap (gambar dipotong dari atas). Mengembalikan {x,y,w,h} area gambar.
+  M.bukti = function (ctx, k, x, y, w, o = {}) {
+    const a = o.a == null ? 1 : o.a; if (a <= 0.01) return null; const im = M.img(k);
+    const src = o.src || (im ? [0, 0, im.naturalWidth, im.naturalHeight] : [0, 0, 16, 9]); const bar = o.url === false ? 0 : 52; const h = o.h || w * src[3] / src[2];
+    ctx.save(); ctx.globalAlpha *= a;
+    if (o.sp != null) { const s = lerp(0.92, 1, o.sp); ctx.translate(x + w / 2, y + h / 2); ctx.scale(s, s); ctx.translate(-x - w / 2, -y - h / 2); }
+    ctx.fillStyle = "rgba(0,0,0,0.55)"; ctx.fillRect(x + 16, y - bar + 18, w, h + bar);
+    if (bar) { ctx.fillStyle = "#2A2927"; ctx.fillRect(x, y - bar, w, bar); [C.re, C.ye, C.gr].forEach((c, i) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x + 26 + i * 24, y - bar / 2, 7, 0, TAU); ctx.fill(); });
+      ctx.fillStyle = "#3A3936"; L.rr(ctx, x + 110, y - bar + 10, w - 130, bar - 20, (bar - 20) / 2); ctx.fill();
+      L.t(ctx, o.url || "", x + 132, y - bar / 2 + 9, 24, { weight: 600, color: C.ink2, fit: w - 170 }); }
+    ctx.fillStyle = "#FAF9F5"; ctx.fillRect(x, y, w, h);
+    if (im) { const sh = Math.min(src[3], h * src[2] / w); ctx.drawImage(im, src[0], src[1], src[2], sh, x, y, w, sh * w / src[2]); }
+    (o.sorot || []).forEach(r => { const u = r.u == null ? 1 : r.u; if (u <= 0.01) return; const sx = w / src[2];
+      const rx = x + (r.x - src[0]) * sx, ry = y + (r.y - src[1]) * sx, rw = r.w * sx, rh = r.h * sx; const col = r.col || C.or;
+      ctx.save(); ctx.globalAlpha *= clamp(u * 2); ctx.fillStyle = D.hexA(col, 0.22); ctx.fillRect(rx, ry, rw * eout(clamp(u)), rh);
+      ctx.strokeStyle = col; ctx.lineWidth = 4; ctx.strokeRect(rx - 3, ry - 3, rw * eout(clamp(u)) + 6, rh + 6); ctx.restore(); });
+    ctx.strokeStyle = C.ln2; ctx.lineWidth = 2; ctx.strokeRect(x, y - bar, w, h + bar);
+    ctx.restore(); return { x, y, w, h };
+  };
+
+  // pemutar "cuplikan video resmi": gambar diam dari video resmi bergantian (crossfade + gerak kamera pelan), bilah kemajuan.
+  // keys: daftar kunci gambar; l: waktu lokal sejak pemutar muncul; o.per detik per gambar; o.judul, o.kanal; o.a, o.sp
+  M.cuplikan = function (ctx, keys, x, y, w, l, o = {}) {
+    const a = o.a == null ? 1 : o.a; if (a <= 0.01) return; const h = w * 9 / 16, per = o.per || 2.6, n = keys.length;
+    ctx.save(); ctx.globalAlpha *= a;
+    if (o.sp != null) { const s = lerp(0.92, 1, o.sp); ctx.translate(x + w / 2, y + h / 2); ctx.scale(s, s); ctx.translate(-x - w / 2, -y - h / 2); }
+    ctx.fillStyle = "rgba(0,0,0,0.55)"; ctx.fillRect(x + 16, y + 18, w, h + (o.judul ? 96 : 0));
+    ctx.fillStyle = "#000"; ctx.fillRect(x, y, w, h);
+    ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+    const lt = Math.max(0, l), i0 = Math.min(n - 1, Math.floor(lt / per)), f = lt - i0 * per;
+    const gambar = (i, al) => { const im = M.img(keys[i]); if (!im || al <= 0.01) return; const loc = lt - i * per + 0.5, z = 1.02 + 0.06 * clamp(loc / (per + 0.5)), dx = (i % 2 ? -1 : 1) * 18 * clamp(loc / (per + 0.5));
+      ctx.save(); ctx.globalAlpha *= al; ctx.translate(x + w / 2 + dx, y + h / 2); ctx.scale(z, z); ctx.drawImage(im, -w / 2, -h / 2, w, h); ctx.restore(); };
+    gambar(i0, 1); if (i0 + 1 < n && f > per - 0.5) gambar(i0 + 1, (f - (per - 0.5)) / 0.5);
+    ctx.restore();
+    // label dan bilah kemajuan
+    ctx.fillStyle = "rgba(0,0,0,0.6)"; L.rr(ctx, x + 18, y + 18, 330, 44, 8); ctx.fill(); ctx.fillStyle = C.re; ctx.beginPath(); ctx.arc(x + 42, y + 40, 8, 0, TAU); ctx.fill();
+    L.t(ctx, "CUPLIKAN VIDEO RESMI", x + 60, y + 49, 24, { weight: 800, color: "#fff" });
+    const u = clamp(lt / (per * n)); ctx.fillStyle = "rgba(255,255,255,0.3)"; ctx.fillRect(x, y + h - 8, w, 8); ctx.fillStyle = C.re; ctx.fillRect(x, y + h - 8, w * u, 8);
+    if (o.judul) { ctx.fillStyle = C.p1; ctx.fillRect(x, y + h, w, 96); L.t(ctx, o.judul, x + 24, y + h + 44, 32, { weight: 800, color: C.ink, sans: true, fit: w - 48 });
+      L.t(ctx, o.kanal || "", x + 24, y + h + 80, 24, { weight: 600, color: C.ink3, fit: w - 48 }); }
+    ctx.strokeStyle = C.ln2; ctx.lineWidth = 2; ctx.strokeRect(x, y, w, h + (o.judul ? 96 : 0));
+    ctx.restore();
+  };
+  // kotak terjemahan bebas di bawah kutipan berbahasa Inggris
+  M.terjemah = function (ctx, teks, x, y, w, a = 1) { if (a <= 0.01) return; const ls = L.wrap(ctx, teks, 34, w - 60, { sans: true, weight: 700 }); const h = 70 + ls.length * 44;
+    ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = "rgba(20,19,18,0.96)"; ctx.fillRect(x, y, w, h); ctx.strokeStyle = C.or; ctx.lineWidth = 3; ctx.strokeRect(x, y, w, h);
+    L.t(ctx, "TERJEMAHAN BEBAS", x + 30, y + 38, 22, { weight: 800, color: C.or });
+    ls.forEach((s, i) => L.t(ctx, s, x + 30, y + 84 + i * 44, 34, { weight: 700, color: C.ink, sans: true })); ctx.restore(); return h; };
+  // sisipan bukti di atas adegan selama [t0, t1]: latar diredupkan, f(a, sp) menggambar isinya
+  M.sisip = function (ctx, l, t0, t1, f) { if (l < t0 - 0.05 || l > t1 + 0.5) return; const a = clamp((l - t0) / 0.35) * (1 - clamp((l - t1) / 0.4)); const sp = L.pop(l, t0).sp;
+    M.redup(ctx, a); f(a, sp); };
+
   // Short vertikal: latar dasbor
   if (g.location && /\/short\//.test(g.location.pathname) && D.P) { D.P.bg0 = C.bg; D.P.bg1 = C.p1; D.P.amber = C.or; D.P.kotak = "rgba(28,27,26,0.94)"; D.P.panel = C.p1; D.P.violet = C.pu;
     D.ctaArt = function (ctx, x, y, t) { M.hp(ctx, x - 120, y - 230, 240, 440, t, { layar: M.layarNotif(1) }); }; }

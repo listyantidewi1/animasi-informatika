@@ -89,7 +89,11 @@
       ctx.globalAlpha = pq.a; L.t(ctx, busy ? "obrolan ramai..." : "sepi", 1400, 700, 44, { weight: 800, color: busy ? C.ink3 : C.cy, align: "center" });
       if (l > tNot) M.notif(ctx, 1040, 560 - 0, 720, "Claude", "Ada satu hal yang perlu kamu putuskan.", { a: ramp(l, tNot, 0.4), size: 32 });
       ctx.restore(); }
-    L.sumber(ctx, "claude.com, 10 Des 2026", ramp(l, tSep, 0.4) * (1 - ramp(l, tMen - 0.5, 0.3)));
+    M.sisip(ctx, l, tSep + 1.0, tMen - 0.4, (a, sp) => {
+      M.bukti(ctx, "web_jeda", 400, 160, 1120, { a, sp, url: "claude.com/resources/articles/claude-duet-waitlist-lifted", src: [0, 0, 1536, 600],
+        sorot: [{ x: 780, y: 352, w: 552, h: 56, u: ramp(l, tSep + 1.3, 0.5) }, { x: 56, y: 416, w: 1304, h: 56, u: ramp(l, tSep + 1.8, 0.6) }] });
+      M.terjemah(ctx, "Kini Duet bertanya sekitar sepertiga lebih jarang sebelum mengerjakan urusan email, kalender, dan dokumen.", 400, 640, 1120, a);
+      L.sumber(ctx, "Pengumuman resmi Anthropic, claude.com, 10 Des 2026", a); });
   };
 
   S.b3_7 = function (ctx, b, l, t) {
