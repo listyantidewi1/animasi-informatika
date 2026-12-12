@@ -33,7 +33,7 @@
     const st = [["NEGARA", "153", C.gr], ["KONEKTOR", "15.000+", C.cy], ["PENGAMAN", buka ? "4 lapis" : "terkunci", buka ? C.gr : C.re]];
     let x = 1810; for (let k = st.length - 1; k >= 0; k--) { const s = st[k]; ctx.font = `800 34px ${L.MONO}`; const vw = Math.max(ctx.measureText(s[1]).width, 90) + (k === 2 ? 44 : 0); x -= vw;
       L.t(ctx, s[0], x, 52, 20, { weight: 600, color: C.ink3, ls: 1 }); L.t(ctx, s[1], x + (k === 2 ? 44 : 0), 92, 34, { weight: 800, color: s[2] });
-      if (k === 2) L.gembok(ctx, x + 16, 70, 32, buka ? 1 : 0, s[2]); x -= 44; }
+      if (k === 2) L.gembok(ctx, x + 16, 78, 26, buka ? 1 : 0, s[2]); x -= 44; }
     ctx.strokeStyle = C.ln; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(110, 116); ctx.lineTo(1810, 116); ctx.stroke();
     ctx.restore(); }
   for (let seg = 0; seg <= 7; seg++) { const f = K.SCENES["d21_b" + seg]; if (!f) continue;

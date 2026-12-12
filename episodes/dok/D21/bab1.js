@@ -70,7 +70,7 @@
     M.bukti(ctx, "web_preview", 110, 250, 980, { a: pw.a, sp: pw.sp, url: "claude.com/resources/articles/claude-duet", src: [0, 40, 2320, 640],
       sorot: [{ x: 1872, y: 616, w: 270, h: 66, u: ramp(l, tDua - 0.1, 0.5), col: C.ye }] });
     const pv = L.pop(l, 0.6);
-    M.cuplikan(ctx, ["vid_intro_0", "vid_intro_2", "vid_intro_1", "vid_intro_3"], 1120, 200, 690, l - 0.6, { a: pv.a, sp: pv.sp, per: 2.9, judul: "Introducing Claude Duet", kanal: "kanal YouTube Claude · video perkenalan" });
+    M.cuplikan(ctx, ["vid_intro_0", "vid_intro_2", "vid_intro_1", "vid_intro_3"], 1120, 200, 690, l - 0.6, { a: pv.a, sp: pv.sp, per: 2.9, judul: "Introducing Claude Duet", kanal: "youtube.com/watch?v=Fb-68zqcSVs · kanal Claude" });
     if (l > tDua) L.stempel(ctx, "21 OKT 2026", 600, 640, C.ye, clamp((l - tDua) / 0.4), { size: 50 });
     const pills = [[tRes, "research preview", C.ye, 420], [tAS, "hanya Amerika Serikat", C.ye, 960], [tDaf, "pakai daftar tunggu", C.re, 1500]];
     pills.forEach(([t0, s, col, x]) => { const q = L.pop(l, t0 - 0.15); if (q.a > 0) L.pil(ctx, s, x, 800, 36, col, { a: q.a, align: "center" }); });
@@ -94,7 +94,7 @@
     const tDel = L.at(b, "delapan ratus ribu"), tKur = L.at(b, "kurang dari satu hari"), tApa = L.at(b, "apa yang sebenarnya");
     L.latar(ctx, t);
     const pv = L.pop(l, 0.1);
-    M.cuplikan(ctx, ["vid_rilis_0", "vid_rilis_1", "vid_rilis_2", "vid_rilis_3"], 120, 180, 1060, l - 0.1, { a: pv.a, sp: pv.sp, per: 3.4, judul: "Claude Duet: Work has a new rhythm", kanal: "kanal YouTube Claude · video peluncuran, 10 Des 2026" });
+    M.cuplikan(ctx, ["vid_rilis_0", "vid_rilis_1", "vid_rilis_2", "vid_rilis_3"], 120, 160, 1000, l - 0.1, { a: pv.a, sp: pv.sp, per: 3.4, judul: "Claude Duet: Work has a new rhythm", kanal: "youtube.com/watch?v=EGV79NQS7O0 · kanal Claude, 10 Des 2026" });
     const p = L.pop(l, tDel - 0.6); L.panel(ctx, 1240, 180, 570, 420, { num: "▶", title: "ditonton", right: "< 24 jam", col: C.re, a: p.a, sp: p.sp, act: true });
     ctx.save(); ctx.globalAlpha *= p.a; const u = ramp(l, tDel - 0.4, 1.6);
     L.t(ctx, L.fmt(Math.round(845000 * u)), 1525, 410, 110, { weight: 800, color: C.ink, align: "center" }); L.t(ctx, "tayangan", 1525, 490, 44, { weight: 700, color: C.ink2, align: "center" });
@@ -102,7 +102,7 @@
     if (l > tKur) L.stempel(ctx, "< 1 HARI", 1640, 600, C.or, clamp((l - tKur) / 0.4), { size: 50 });
     const pa = L.pop(l, tApa - 0.2); if (pa.a > 0) { L.panel(ctx, 1240, 680, 570, 170, { num: "?", title: "pertanyaannya", col: C.or, a: pa.a, sp: pa.sp });
       ctx.save(); ctx.globalAlpha *= pa.a; L.para(ctx, "Apa yang terjadi di dalam aplikasinya?", 1270, 780, 34, 520, { weight: 800, color: C.ink, sans: true }); ctx.restore(); }
-    L.sumber(ctx, "kanal YouTube Claude, dilihat 11 Des 2026", ramp(l, tDel, 0.5));
+    L.sumber(ctx, "youtube.com/watch?v=EGV79NQS7O0, dilihat 11 Des 2026", ramp(l, tDel, 0.5));
   };
 
   M.reg(1, S);

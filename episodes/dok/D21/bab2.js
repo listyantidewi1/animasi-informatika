@@ -52,7 +52,7 @@
     const ts = [t1, t2, t3, t4]; let n = 0, act = null; ts.forEach((x, i) => { if (l > x - 0.2) { n = i + 1; act = i; } });
     M.siklus(ctx, 960, 510, 330, t, { n, act, a: L.pop(l, tPut - 0.4).a, size: 38, tengah: (c, cx, cy) => { L.t(c, "tiap", cx, cy - 10, 40, { weight: 700, color: C.ink2, align: "center" }); L.t(c, "beberapa jam", cx, cy + 40, 40, { weight: 800, color: C.ink, align: "center" }); } });
     const ket = ["apa yang baru masuk?", "mana yang penting?", "draf, belum dikirim", "sebelum hal berisiko"];
-    if (act != null) { const u = ramp(l, ts[act], 0.4); L.t(ctx, ket[act], 960, 880, 44, { weight: 800, color: M.LANGKAH[act][1], align: "center", a: u }); }
+    if (act != null) { const u = ramp(l, ts[act], 0.4); L.pil(ctx, ket[act], 1560, 520, 34, M.LANGKAH[act][1], { a: u, align: "center" }); }
   };
 
   S.b2_5 = function (ctx, b, l, t) {

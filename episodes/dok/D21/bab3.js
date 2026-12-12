@@ -32,7 +32,7 @@
     const pj = L.pop(l, tJar - 0.2); if (pj.a > 0) { L.panel(ctx, 1000, 160, 760, 540, { title: "notifikasi tiap minggu", col: C.bl, a: pj.a, sp: pj.sp, act: true });
       ctx.save(); ctx.globalAlpha *= pj.a; for (let i = 0; i < 12; i++) M.amplop(ctx, 1080 + (i % 6) * 110, 320 + Math.floor(i / 6) * 90, 80, { a: 0.6 });
       const sink = ramp(l, tLew - 0.5, 1.2); M.amplop(ctx, 1380, lerp(500, 640, sink), 150, { col: C.ye, glow: true, a: 1 - sink * 0.6 });
-      L.t(ctx, "dari dosen", 1380, lerp(600, 690, sink) - 20, 34, { weight: 800, color: C.ye, align: "center", a: 1 - sink * 0.6 }); ctx.restore(); }
+      L.t(ctx, "dari dosen", 1380, lerp(600, 690, sink) + 74, 34, { weight: 800, color: C.ye, align: "center", a: 1 - sink * 0.6 }); ctx.restore(); }
   };
 
   S.b3_3 = function (ctx, b, l, t) {
@@ -86,7 +86,7 @@
     const pq = L.pop(l, tMen - 0.3); if (pq.a > 0) { L.panel(ctx, 990, 170, 820, 680, { title: "menunggu jeda", col: C.cy, a: pq.a, sp: pq.sp });
       ctx.save(); ctx.globalAlpha *= pq.a; const busy = l < tNot - 0.3;
       for (let i = 0; i < 4; i++) { const u = busy ? 1 : 1 - ramp(l, tNot - 0.3, 0.6); if (u <= 0) continue; ctx.globalAlpha = pq.a * u; ctx.fillStyle = i % 2 ? D.hexA(C.cy, 0.4) : C.p3; L.rr(ctx, 1030 + (i % 2) * 260, 280 + i * 90 + Math.sin(t * 6 + i) * 4, 460, 70, 16); ctx.fill(); }
-      ctx.globalAlpha = pq.a; L.t(ctx, busy ? "obrolan ramai..." : "sepi", 1400, 700, 44, { weight: 800, color: busy ? C.ink3 : C.cy, align: "center" });
+      ctx.globalAlpha = pq.a * (1 - ramp(l, tNot - 0.1, 0.3)); L.t(ctx, busy ? "obrolan ramai..." : "sepi", 1400, 700, 44, { weight: 800, color: busy ? C.ink3 : C.cy, align: "center" });
       if (l > tNot) M.notif(ctx, 1040, 560 - 0, 720, "Claude", "Ada satu hal yang perlu kamu putuskan.", { a: ramp(l, tNot, 0.4), size: 32 });
       ctx.restore(); }
     M.sisip(ctx, l, tSep + 1.0, tMen - 0.4, (a, sp) => {
