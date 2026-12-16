@@ -30,3 +30,9 @@ data = pd.read_csv("https://raw.githubusercontent.com/listyantidewi1/animasi-inf
 Semua data di folder ini fiktif (nama dan nilai karangan).
 
 Di luar playlist itu: folder [lean](lean) berisi `pertama.lean`, kode yang diketik di video "Apa Itu Lean 4?" (bisa ditempel langsung ke https://live.lean-lang.org).
+
+## Alat keamanan
+
+| Video | Isi folder |
+|---|---|
+| [cek-ai-hulud](cek-ai-hulud) Worm AI Hulud dan Claude Code (D22) | `cek-ai-hulud.sh` (Linux/macOS), `cek-ai-hulud.ps1` (Windows), `alarm-git-pull/` (peringatan saat `git pull` mengubah file agen AI) |
