@@ -15,11 +15,11 @@ ALAT = [x for k in AL["episode"].get(S["episode"], []) for x in AL["alat"][k]]
 KELAS = {"D7": "Kelas 7", "D8": "Kelas 8", "D9": "Kelas 9", "E": "Kelas 10", "F11": "Kelas 11", "F12": "Kelas 12"}.get(S["episode"].split(".")[0], "")
 def mmss(t): t = int(round(t)); return f"{t // 60}:{t % 60:02d}"
 if "for" in S:
-    # video simulasi: satu video bersuara; judul "Simulasi Informatika Kelas X–Y | <judul>", link ke halaman pemutar simulasi
+    # video simulasi: satu video bersuara; judul "<judul> | Simulasi Informatika Kelas X–Y" (topik dulu, label di belakang: Bu Dewi 17 Des 2026), link ke halaman pemutar simulasi
     ks = sorted({{"D7": 7, "D8": 8, "D9": 9, "E": 10, "F11": 11, "F12": 12}[c.split(".")[0]] for c in S["for"]})
     kelas = f"Kelas {ks[0]}" if len(ks) == 1 else f"Kelas {ks[0]}–{ks[-1]}"
     jenis = "simulasi konsep" if S.get("kind") == "konsep" else "simulasi praktik"
-    TL = E.load_timeline(ROOT, "suara"); title = f"Simulasi Informatika {kelas} | {S['title']}"
+    TL = E.load_timeline(ROOT, "suara"); title = f"{S['title']} | Simulasi Informatika {kelas}"
     chapters = [f"{mmss(next(b for b in TL['beats'] if b['seg'] == i)['start'])} {n}" for i, n in enumerate(TL["segments"])]
     eps = "; ".join(f"{c} {E.load_script(os.path.join(E.EPISODES, c))['title']} ({AL['situs']}/{E.code_slug(c)})" for c in S["for"])
     desc = [f"{S['title']} — video {jenis} untuk Informatika {kelas.lower()}.", "", Y.get("ringkas", ""), ""]
@@ -44,7 +44,7 @@ for variant, label in (("suara", ""), ("teks", " (versi teks, tanpa suara)")):
     for pi, (name, p) in enumerate(parts, 1):
         sb = [b for b in TL["beats"] if b["seg"] in p["segs"]]; t0 = sb[0]["start"]; pre = 4 if p.get("pre") else 0
         sub = Y.get("bagian", {}).get(name, "")
-        title = f"Informatika {KELAS} | {S['title']}" + (f" ({pi}/{len(parts)}): {sub}" if len(parts) > 1 else "") + label
+        title = f"{S['title']}" + (f" ({pi}/{len(parts)}): {sub}" if len(parts) > 1 else "") + f" | Informatika {KELAS}" + label
         chapters = []
         for seg in p["segs"]:
             first = next(b for b in sb if b["seg"] == seg); chapters.append(f"{mmss(first['start'] - t0 + pre)} {TL['segments'][seg]}")
