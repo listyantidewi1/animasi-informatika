@@ -1,7 +1,7 @@
 # Menyusun script.json D23 "AI bikin GTA 6 dalam beberapa bulan?". Riset topik puncak 16 Des 2026, topik dipilih Bu Dewi 16 Des 23.13 WIB,
 # uji tiga AI (modal $3) 16-17 Des di laptop Bu Dewi, babak lanjutan Fable 17 Des 01.21 WIB (login langganan), produksi disetujui 17 Des 01.36 WIB.
 # Naskah: Claude Doc https://claude.ai/artifact/7jRxkekPBMcu3SHA4atYt2. Data uji: repo laravel-tiga-bahasa cabang claude/project-thread-5zw1ik
-# (uji-gratis/log, uji-gratis/hasil-gta). b8_7 "Catatan Bu Dewi" menunggu bahan Bu Dewi (tambahkan ke B bila ada).
+# (uji-gratis/log, uji-gratis/hasil-gta). b8_7-b8_7b "Catatan Bu Dewi" dari jawaban Bu Dewi 17 Des 01.52 WIB (dirapikan sedikit).
 # Jalankan dari folder D23 (script.json ditulis ke folder kerja).
 import json, re
 SEG = ["Kait", "Klaimnya", "Membongkar GTA menjadi fitur", "Aturan uji", "Astra, model yang memicu klaim",
@@ -88,6 +88,9 @@ B = [
  ('b8_4', "Jadi, apa pelajarannya? Pertama, agen yang paling cepat menghasilkan sesuatu yang bisa dimainkan adalah agen yang paling sering memeriksa hasilnya sendiri. Astra sudah bisa dimainkan di menit keempat."),
  ('b8_5', "Kedua, modal agen tidak hanya habis untuk menulis kode. Modal juga habis untuk berpikir dan untuk mengirim ulang seluruh percakapan di setiap langkah. Model yang berpikir paling lama belum tentu menghasilkan game yang paling jadi."),
  ('b8_6', "Ketiga, AI sudah sangat baik membuat bagian-bagian game. Bagian yang masih sulit adalah menyambungkannya, mengujinya, dan menentukan apakah hasilnya seru. Di bagian itulah manusia masih sangat dibutuhkan, dan di bagian itu pula kemampuan programmer diuji."),
+ ("b8_7", "Terakhir, ada catatan dari Bu Dewi untuk kamu yang sedang belajar. Kalau ada yang bertanya, buat apa belajar coding kalau AI bisa membuat game sendiri, jawabannya adalah untuk melatih berpikir. Setelah ada AI, kamu justru harus semakin pintar, karena kamulah yang mengelola dan mengaudit hasil kerja AI."),
+ ("b8_7a", "Kamu juga harus semakin pintar memecahkan masalah dan mencari ide, lalu AI membantumu mewujudkan ide itu. Dari uji ini, kita juga belajar bahwa Fable ternyata boros, jadi kita perlu mencari cara memakainya dengan lebih hemat."),
+ ("b8_7b", "Untuk kamu yang ingin menjadi pembuat game, banyak-banyaklah membaca, dan berinteraksi dengan manusia serta alam. Game yang bagus dimulai dari cerita yang bagus, dan cerita yang bagus dimulai dari membaca serta dari hubungan antara manusia dan alam."),
  ('b8_8', "Sebagai keterbukaan, video ini dibuat dengan bantuan Claude, dan Fable adalah model buatan Anthropic, perusahaan yang sama. Semua hasil kami laporkan apa adanya, termasuk saat Fable gagal. Log lengkap, kode ketiga peserta, dan prompt ujinya bisa kamu periksa sendiri di GitHub, tautannya ada di deskripsi."),
  ('b8_9', "Kalau kamu ingin melihat uji serupa yang lebih kecil, yaitu tiga AI dengan modal tiga dolar untuk membuat animasi tiga dimensi, tonton video kami sebelumnya. Dan menurutmu, kapan AI benar-benar bisa membuat game sebesar GTA? Tulis jawabanmu di kolom komentar.")
 ]
@@ -123,7 +126,7 @@ NBAB = len(SEG)
 d = {"episode": "D23", "title": "Benarkah AI Bisa Membuat GTA 6 dalam Beberapa Bulan? Kami Menguji Tiga AI dengan Modal $3",
      "kind": "dokumenter", "label": "AI dan Game · I Teach Software Engineering",
      "engine": ["../../_alat/kiko-core.js", "../../_alat/tiktok-core.js", "../../_alat/sinema_dok.js", "../../_alat/short_dok.js",
-                "../D19/kit19.js", "../D19/kit19b.js", "rekam.js", "aset.js", "kit23.js"]
+                "rekam.js", "aset.js", "../D19/kit19.js", "../D19/kit19b.js", "kit23.js"]
                + ["bab%d.js" % i for i in range(NBAB)] + ["kartu.js", "sfx.js"],
      "parts": {"D23": {"segs": list(range(NBAB))}}, "segments": SEG, "browser_args": ["--allow-file-access-from-files"], "audio_rate": 44100,
      "musik": {"versi": 2, "mood": {str(i): m for i, m in enumerate(["misteri", "tegang", "kagum", "tegang", "tegang", "tegang", "misteri", "renung", "hangat"][:NBAB])}},
