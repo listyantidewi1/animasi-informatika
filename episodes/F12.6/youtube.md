@@ -2,8 +2,8 @@
 
 ## F12.6a
 
-**Judul** (102 karakter):
-Informatika Kelas 12 | Kreasi Konten Digital dengan Metode Bervariasi (1/2): Pesan Inti dan Infografik
+**Judul** (56 karakter):
+Cara Membuat Infografik yang Baik | Informatika Kelas 12
 
 **Deskripsi:**
 ```
@@ -37,8 +37,8 @@ Seri Animasi Informatika untuk SMP–SMA mengikuti CP 2025 (Keputusan Kepala BSK
 
 ## F12.6b
 
-**Judul** (113 karakter):
-Informatika Kelas 12 | Kreasi Konten Digital dengan Metode Bervariasi (2/2): Video Pendek, Halaman Web, dan Etika
+**Judul** (84 karakter):
+Cara Membuat Video Pendek dan Halaman Web untuk Tugas Sekolah | Informatika Kelas 12
 
 **Deskripsi:**
 ```
@@ -73,8 +73,8 @@ Seri Animasi Informatika untuk SMP–SMA mengikuti CP 2025 (Keputusan Kepala BSK
 
 ## F12.6a (versi teks, tanpa suara)
 
-**Judul** (128 karakter):
-Informatika Kelas 12 | Kreasi Konten Digital dengan Metode Bervariasi (1/2): Pesan Inti dan Infografik (versi teks, tanpa suara)
+**Judul** (82 karakter):
+Cara Membuat Infografik yang Baik | Informatika Kelas 12 (versi teks, tanpa suara)
 
 **Deskripsi:**
 ```
@@ -108,8 +108,8 @@ Seri Animasi Informatika untuk SMP–SMA mengikuti CP 2025 (Keputusan Kepala BSK
 
 ## F12.6b (versi teks, tanpa suara)
 
-**Judul** (139 karakter):
-Informatika Kelas 12 | Kreasi Konten Digital dengan Metode Bervariasi (2/2): Video Pendek, Halaman Web, dan Etika (versi teks, tanpa suara)
+**Judul** (110 karakter):
+Cara Membuat Video Pendek dan Halaman Web untuk Tugas Sekolah | Informatika Kelas 12 (versi teks, tanpa suara)
 
 **Deskripsi:**
 ```

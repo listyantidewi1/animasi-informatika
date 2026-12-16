@@ -1,7 +1,7 @@
 # Judul dan deskripsi YouTube — S20 Program Python Pertama di Colab
 
-**Judul** (63 karakter):
-Simulasi Informatika Kelas 11 | Program Python Pertama di Colab
+**Judul** (89 karakter):
+Cara Menggunakan Google Colab untuk Pemula: Program Python Pertama | Informatika Kelas 11
 
 **Deskripsi:**
 ```

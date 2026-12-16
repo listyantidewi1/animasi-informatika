@@ -1,7 +1,7 @@
 # Judul dan deskripsi YouTube — S21 Program Kas Kelas dengan Python
 
-**Judul** (63 karakter):
-Simulasi Informatika Kelas 11 | Program Kas Kelas dengan Python
+**Judul** (75 karakter):
+Contoh Program Python If Else dan While untuk Pemula | Informatika Kelas 11
 
 **Deskripsi:**
 ```

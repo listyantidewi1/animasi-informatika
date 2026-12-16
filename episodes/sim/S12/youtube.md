@@ -1,7 +1,7 @@
 # Judul dan deskripsi YouTube — S12 Memakai Password Manager
 
-**Judul** (56 karakter):
-Simulasi Informatika Kelas 10 | Memakai Password Manager
+**Judul** (52 karakter):
+Cara Memakai Password Manager | Informatika Kelas 10
 
 **Deskripsi:**
 ```

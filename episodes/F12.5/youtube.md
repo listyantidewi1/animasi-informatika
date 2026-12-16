@@ -2,8 +2,8 @@
 
 ## F12.5a
 
-**Judul** (94 karakter):
-Informatika Kelas 12 | Transaksi Digital yang Aman (1/2): Loka Pasar, Dompet Digital, dan QRIS
+**Judul** (68 karakter):
+Cara Aman Bayar Pakai QRIS dan Dompet Digital | Informatika Kelas 12
 
 **Deskripsi:**
 ```
@@ -37,8 +37,8 @@ Seri Animasi Informatika untuk SMP–SMA mengikuti CP 2025 (Keputusan Kepala BSK
 
 ## F12.5b
 
-**Judul** (94 karakter):
-Informatika Kelas 12 | Transaksi Digital yang Aman (2/2): Penipuan dan Autentikasi Dua Langkah
+**Judul** (80 karakter):
+Modus Penipuan OTP dan Cara Kerja Autentikasi Dua Langkah | Informatika Kelas 12
 
 **Deskripsi:**
 ```
@@ -73,8 +73,8 @@ Seri Animasi Informatika untuk SMP–SMA mengikuti CP 2025 (Keputusan Kepala BSK
 
 ## F12.5a (versi teks, tanpa suara)
 
-**Judul** (120 karakter):
-Informatika Kelas 12 | Transaksi Digital yang Aman (1/2): Loka Pasar, Dompet Digital, dan QRIS (versi teks, tanpa suara)
+**Judul** (94 karakter):
+Cara Aman Bayar Pakai QRIS dan Dompet Digital | Informatika Kelas 12 (versi teks, tanpa suara)
 
 **Deskripsi:**
 ```
@@ -108,8 +108,8 @@ Seri Animasi Informatika untuk SMP–SMA mengikuti CP 2025 (Keputusan Kepala BSK
 
 ## F12.5b (versi teks, tanpa suara)
 
-**Judul** (120 karakter):
-Informatika Kelas 12 | Transaksi Digital yang Aman (2/2): Penipuan dan Autentikasi Dua Langkah (versi teks, tanpa suara)
+**Judul** (106 karakter):
+Modus Penipuan OTP dan Cara Kerja Autentikasi Dua Langkah | Informatika Kelas 12 (versi teks, tanpa suara)
 
 **Deskripsi:**
 ```

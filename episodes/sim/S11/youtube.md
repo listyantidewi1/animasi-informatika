@@ -1,7 +1,7 @@
 # Judul dan deskripsi YouTube — S11 Menyalakan Verifikasi Dua Langkah
 
-**Judul** (67 karakter):
-Simulasi Informatika Kelas 7–12 | Menyalakan Verifikasi Dua Langkah
+**Judul** (65 karakter):
+Cara Mengaktifkan Verifikasi Dua Langkah | Informatika Kelas 7–12
 
 **Deskripsi:**
 ```

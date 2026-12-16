@@ -3,7 +3,7 @@
 ## F12.7a
 
 **Judul** (80 karakter):
-Informatika Kelas 12 | Proyek Akhir Fase F (1/2): Masalah, Kebutuhan, dan Desain
+Contoh Proyek Akhir (1/2): Masalah, Kebutuhan, dan Desain | Informatika Kelas 12
 
 **Deskripsi:**
 ```
@@ -37,8 +37,8 @@ Seri Animasi Informatika untuk SMP–SMA mengikuti CP 2025 (Keputusan Kepala BSK
 
 ## F12.7b
 
-**Judul** (80 karakter):
-Informatika Kelas 12 | Proyek Akhir Fase F (2/2): Membangun, Menguji, Memamerkan
+**Judul** (93 karakter):
+Contoh Proyek Akhir (2/2): Membangun, Menguji, dan Memamerkan Aplikasi | Informatika Kelas 12
 
 **Deskripsi:**
 ```
@@ -74,7 +74,7 @@ Seri Animasi Informatika untuk SMP–SMA mengikuti CP 2025 (Keputusan Kepala BSK
 ## F12.7a (versi teks, tanpa suara)
 
 **Judul** (106 karakter):
-Informatika Kelas 12 | Proyek Akhir Fase F (1/2): Masalah, Kebutuhan, dan Desain (versi teks, tanpa suara)
+Contoh Proyek Akhir (1/2): Masalah, Kebutuhan, dan Desain | Informatika Kelas 12 (versi teks, tanpa suara)
 
 **Deskripsi:**
 ```
@@ -108,8 +108,8 @@ Seri Animasi Informatika untuk SMP–SMA mengikuti CP 2025 (Keputusan Kepala BSK
 
 ## F12.7b (versi teks, tanpa suara)
 
-**Judul** (106 karakter):
-Informatika Kelas 12 | Proyek Akhir Fase F (2/2): Membangun, Menguji, Memamerkan (versi teks, tanpa suara)
+**Judul** (119 karakter):
+Contoh Proyek Akhir (2/2): Membangun, Menguji, dan Memamerkan Aplikasi | Informatika Kelas 12 (versi teks, tanpa suara)
 
 **Deskripsi:**
 ```

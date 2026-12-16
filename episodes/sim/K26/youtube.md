@@ -1,7 +1,7 @@
 # Judul dan deskripsi YouTube — K26 Perjalanan Satu Pembayaran QRIS
 
-**Judul** (63 karakter):
-Simulasi Informatika Kelas 12 | Perjalanan Satu Pembayaran QRIS
+**Judul** (38 karakter):
+Cara Kerja QRIS | Informatika Kelas 12
 
 **Deskripsi:**
 ```

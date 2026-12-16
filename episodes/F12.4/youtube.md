@@ -2,8 +2,8 @@
 
 ## F12.4a
 
-**Judul** (89 karakter):
-Informatika Kelas 12 | Hukum Digital dan Demokrasi Digital (1/2): UU ITE dan Data Pribadi
+**Judul** (75 karakter):
+UU ITE dan UU Pelindungan Data Pribadi untuk Pelajar | Informatika Kelas 12
 
 **Deskripsi:**
 ```
@@ -37,8 +37,8 @@ Seri Animasi Informatika untuk SMP–SMA mengikuti CP 2025 (Keputusan Kepala BSK
 
 ## F12.4b
 
-**Judul** (97 karakter):
-Informatika Kelas 12 | Hukum Digital dan Demokrasi Digital (2/2): Hak Cipta dan Demokrasi Digital
+**Judul** (70 karakter):
+Hak Cipta di Media Sosial dan Demokrasi Digital | Informatika Kelas 12
 
 **Deskripsi:**
 ```
@@ -73,8 +73,8 @@ Seri Animasi Informatika untuk SMP–SMA mengikuti CP 2025 (Keputusan Kepala BSK
 
 ## F12.4a (versi teks, tanpa suara)
 
-**Judul** (115 karakter):
-Informatika Kelas 12 | Hukum Digital dan Demokrasi Digital (1/2): UU ITE dan Data Pribadi (versi teks, tanpa suara)
+**Judul** (101 karakter):
+UU ITE dan UU Pelindungan Data Pribadi untuk Pelajar | Informatika Kelas 12 (versi teks, tanpa suara)
 
 **Deskripsi:**
 ```
@@ -108,8 +108,8 @@ Seri Animasi Informatika untuk SMP–SMA mengikuti CP 2025 (Keputusan Kepala BSK
 
 ## F12.4b (versi teks, tanpa suara)
 
-**Judul** (123 karakter):
-Informatika Kelas 12 | Hukum Digital dan Demokrasi Digital (2/2): Hak Cipta dan Demokrasi Digital (versi teks, tanpa suara)
+**Judul** (96 karakter):
+Hak Cipta di Media Sosial dan Demokrasi Digital | Informatika Kelas 12 (versi teks, tanpa suara)
 
 **Deskripsi:**
 ```

@@ -1,7 +1,7 @@
 # Judul dan deskripsi YouTube — K16 Balapan Algoritma Pengurutan
 
-**Judul** (60 karakter):
-Simulasi Informatika Kelas 10 | Balapan Algoritma Pengurutan
+**Judul** (83 karakter):
+Perbandingan Bubble Sort, Selection Sort, dan Insertion Sort | Informatika Kelas 10
 
 **Deskripsi:**
 ```
