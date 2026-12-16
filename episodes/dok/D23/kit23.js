@@ -118,7 +118,7 @@
     return L.kartu(ctx, x, y, w, h, col, l, t0, (X, Y) => {
       ctx.fillStyle = D.hexA(col, 0.25); ctx.beginPath(); ctx.arc(X + 76, Y + 74, 44, 0, TAU); ctx.fill(); L.ikon(ctx, "orang", X + 76, Y + 80, 0.95, col);
       t(ctx, nama, X + 140, Y + 66, 36, { weight: 800, color: C.tinta }); t(ctx, jab, X + 140, Y + 104, 24, { weight: 600, color: C.tinta2, fit: w - 170 });
-      lines.forEach((ln, i) => t(ctx, ln, X + 40, Y + y1 + i * sz * 1.32, sz, { weight: 700, color: C.tinta, a: L19.ramp(l, t0 + 0.3 + i * 0.25, 0.4) }));
+      lines.forEach((ln, i) => t(ctx, ln, X + 40, Y + y1 + i * sz * 1.32, sz, { weight: 700, color: C.tinta, a: L19.ramp(l, (o.tTeks != null ? o.tTeks : t0 + 0.3) + i * 0.25, 0.4) }));
       if (o.sumber) t(ctx, o.sumber, X + w - 24, Y + h - 18, 24, { mono: true, weight: 600, color: C.tinta2, align: "right" });
     }, { tab: o.tab });
   };

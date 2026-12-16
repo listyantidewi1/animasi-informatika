@@ -63,7 +63,7 @@
       if (l > at(b, "tidak punya satu pun", 14)) t(ctx, "✕", 385, y + 42, 44, { weight: 900, color: C.merah, align: "center" }); });
   };
   S.b7_7 = function (ctx, b, l, tt) {
-    L.latar(ctx, tt, { lembar: "07", gelap: 0.15 });
+    L.latar(ctx, tt, { lembar: "07", gelap: 0.15 }); t(ctx, "Lihat lagi kesalahannya", 960, 210, 52, { weight: 800, align: "center", a: ramp(l, 0.4, 0.5) });
     const T = [["astra", 14, "Mobil Astra tersangkut", "Mobil Astra"], ["neon", 20, "Kamera Neon masuk gedung", "Kamera Neon"], ["fable", 3.5, "Fable: lima berkas tak tersambung", "Fable menulis"]];
     T.forEach(([k, m, s, ph], i) => { const t0 = at(b, ph, 3 + i * 3); L.klip(ctx, k, m, l - t0, 120 + i * 580, 330, 520, { a: ramp(l, t0, 0.5), rek: false, label: s }); });
   };

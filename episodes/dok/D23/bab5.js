@@ -42,7 +42,7 @@
   };
   S.b5_5 = function (ctx, b, l, tt) {
     L.latar(ctx, tt, { lembar: "05" }); L.lencana(ctx, "⏱ 22,9 menit", 1640, 130, N, l, 0.3, { size: 34 });
-    L.celengan(ctx, 640, 500, 1.6, 0.1, N, { label: "sisa $0,31", a: ramp(l, at(b, "sisa modal", 2.5), 0.5) });
+    L.celengan(ctx, 640, 500, 1.6, 0.1, N, { label: "sisa $0,31", a: ramp(l, 0.4, 0.5) });
     L.kartu(ctx, 1080, 320, 560, 360, C.kuning, l, at(b, "satu-satunya", 5), (X, Y) => { t(ctx, "LAPORAN.md", X + 280, Y + 190, 54, { mono: true, weight: 800, color: C.kuning, align: "center" }); t(ctx, "satu-satunya yang sempat", X + 280, Y + 260, 28, { weight: 600, color: C.tinta2, align: "center" }); });
   };
   S.b5_6 = function (ctx, b, l, tt) { L.kartuHasil(ctx, "HASIL NEON", N, l, tt); };

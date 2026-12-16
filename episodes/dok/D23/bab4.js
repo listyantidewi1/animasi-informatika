@@ -13,8 +13,13 @@
     jam(ctx, "00:00", l, 0.6);
   };
   S.b4_2 = function (ctx, b, l, tt) {
-    L.latar(ctx, tt, { lembar: "04" }); jam(ctx, "04:06", l, at(b, "empat menit", 1.5));
-    const F = ["geometry.js", "models.js", "city.js", "driving.js", "sky.js", "main.js"], t0 = at(b, "enam berkas", 3);
+    L.latar(ctx, tt, { lembar: "04" });
+    const F = ["geometry.js", "models.js", "city.js", "driving.js", "sky.js", "main.js"], t0 = at(b, "enam berkas", 3), tE = at(b, "empat menit", 1.5);
+    // jam besar berputar cepat dari 00:00 ke 04:06, lalu mengecil ke pojok saat berkas muncul
+    { const u = clamp((l - 0.2) / Math.max(0.5, tE + 0.6 - 0.2)), dt = Math.round(246 * eout(u)), mm = String(Math.floor(dt / 60)).padStart(2, "0"), ss = String(dt % 60).padStart(2, "0");
+      const k = eio(clamp((l - t0 + 0.4) / 0.6)); if (k < 1) { ctx.save(); ctx.globalAlpha *= ramp(l, 0.2, 0.4) * (1 - k);
+        t(ctx, `${mm}:${ss}`, 960, 600, 220, { mono: true, weight: 800, color: A, align: "center" }); t(ctx, "menit sejak mulai", 960, 680, 36, { weight: 700, color: C.tinta2, align: "center" }); ctx.restore(); }
+      if (k > 0) jam(ctx, "04:06", l, t0 - 0.2); }
     F.forEach((s, i) => L.kartu(ctx, 160, 200 + i * 100, 420, 80, A, l, t0 + i * 0.25, (X, Y) => t(ctx, s, X + 24, Y + 52, 30, { mono: true, weight: 700 })));
     const tC = at(b, "pemeriksaan pertamanya", 5);
     L.klip(ctx, "astra", 0.4, 0, 700, 220, 1000, { a: ramp(l, tC, 0.5), rek: false, label: "cek pertama: 01_awal" });
@@ -22,7 +27,7 @@
       L.lencana(ctx, "tiang lampu di belakang kepala → dipindah", 1200, 860, C.merah, l, tL + 0.3, { size: 30 }); }
   };
   S.b4_3 = function (ctx, b, l, tt) {
-    L.latar(ctx, tt, { lembar: "04" });
+    L.latar(ctx, tt, { lembar: "04" }); t(ctx, "Astra memanggil skill bawaan", 960, 210, 48, { weight: 800, align: "center", a: ramp(l, 0.4, 0.5) });
     const T = [["skill: run", "menjalankan aplikasi", at(b, "skill untuk menjalankan", 3)], ["skill: dataviz", "merancang tampilan data", at(b, "merancang tampilan", 5.5)]];
     T.forEach(([s, k, t0], i) => L.kartu(ctx, 220 + i * 760, 300, 700, 260, A, l, t0, (X, Y) => { t(ctx, s, X + 40, Y + 100, 52, { mono: true, weight: 800, color: A }); t(ctx, k, X + 40, Y + 170, 34, { weight: 600, color: C.tinta2 }); }, { tab: "BAWAAN CLAUDE CODE" }));
     L.lencana(ctx, "→ HUD dan peta mini", 960, 700, C.sian, l, at(b, "menyusun HUD", 9), { size: 40 });

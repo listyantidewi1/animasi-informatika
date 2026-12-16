@@ -36,7 +36,7 @@
     L.lencana(ctx, "error 402 · sama seperti uji sebelumnya", 960, 890, C.merah, l, tT, { size: 32 });
   };
   S.b6_3 = function (ctx, b, l, tt) {
-    L.latar(ctx, tt, { lembar: "06" });
+    L.latar(ctx, tt, { lembar: "06" }); t(ctx, "Fable dijalankan ulang dari awal", 960, 150, 46, { weight: 800, align: "center", a: ramp(l, 0.4, 0.5) });
     const T = [["jalur bayar", "OpenRouter → API key Anthropic", "API key", C.kuning], ["proyek", "dikosongkan lagi (bersih)", "proyek yang bersih", C.sian], ["modal", "$3 yang sama", "modal tiga dolar", C.hijau], ["penjaga batas", "--max-budget-usd", "max budget", F]];
     T.forEach(([k, v, ph, col], i) => L.kartu(ctx, 300, 200 + i * 175, 1320, 140, col, l, at(b, ph, 2 + i * 2.5), (X, Y) => { t(ctx, k, X + 40, Y + 86, 34, { weight: 600, color: C.tinta2 }); t(ctx, v, X + 440, Y + 88, 44, { weight: 800, color: col, mono: i === 3 }); }));
   };

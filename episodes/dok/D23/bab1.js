@@ -14,7 +14,7 @@
   S.b1_1 = function (ctx, b, l, tt) {
     L.latar(ctx, tt, { lembar: "01" }); lini(ctx, 0, l);
     const tR = at(b, "merilis", 3), tK = at(b, "dikritik", 6.5), tM = at(b, "meminta maaf", 10);
-    L.kartu(ctx, 260, 300, 820, 330, C.astra, l, tR - 0.4, (X, Y) => {
+    L.kartu(ctx, 260, 300, 820, 330, C.astra, l, 0.4, (X, Y) => {
       t(ctx, "RILIS", X + 40, Y + 70, 28, { mono: true, weight: 700, color: C.astra, ls: 3 }); t(ctx, "GPT-6.3 Astra", X + 40, Y + 170, 84, { weight: 900, color: C.tinta, fit: 740 });
       t(ctx, "OpenAI · 11 Desember 2026", X + 40, Y + 240, 34, { weight: 600, color: C.tinta2 }); }, { tab: "MODEL BARU" });
     L.kartu(ctx, 1160, 300, 520, 150, C.merah, l, tK, (X, Y) => { t(ctx, "versi sebelumnya", X + 30, Y + 60, 28, { weight: 600, color: C.tinta2 }); t(ctx, "dikritik keras", X + 30, Y + 112, 44, { weight: 800, color: C.merah }); });
@@ -23,7 +23,7 @@
   };
   S.b1_2 = function (ctx, b, l, tt) {
     L.latar(ctx, tt, { lembar: "01" }); lini(ctx, 0, l);
-    L.kutip(ctx, 260, 290, 1400, "Daniel Vogel", "chief operating officer (COO) Epic Games · di X", "Astra 6.3 adalah titik balik dalam cara konten 3D dibuat.", l, at(b, "menulis", 2.5), { col: C.kuning, size: 52, sumber: "diterjemahkan, parafrase" });
+    L.kutip(ctx, 260, 290, 1400, "Daniel Vogel", "chief operating officer (COO) Epic Games · di X", "Astra 6.3 adalah titik balik dalam cara konten 3D dibuat.", l, 0.4, { tTeks: at(b, "menulis", 2.5), col: C.kuning, size: 52, sumber: "diterjemahkan, parafrase" });
   };
   S.b1_3 = function (ctx, b, l, tt) {
     L.latar(ctx, tt, { lembar: "01" }); lini(ctx, 1, l);
@@ -46,12 +46,12 @@
   };
   S.b1_5 = function (ctx, b, l, tt) {
     L.latar(ctx, tt, { lembar: "01" }); lini(ctx, 2, l);
-    L.kutip(ctx, 260, 280, 1400, "Daniel Vogel", "13 Desember · di X", "GTA adalah mahakarya yang tersusun dari fitur-fitur yang bisa dipecah, dan tidak satu pun berada di luar jangkauan AI.", l, at(b, "GTA,", 2), { col: C.kuning, size: 46, sumber: "diterjemahkan, parafrase" });
+    L.kutip(ctx, 260, 280, 1400, "Daniel Vogel", "13 Desember · di X", "GTA adalah mahakarya yang tersusun dari fitur-fitur yang bisa dipecah, dan tidak satu pun berada di luar jangkauan AI.", l, 0.4, { tTeks: at(b, "GTA,", 2), col: C.kuning, size: 46, sumber: "diterjemahkan, parafrase" });
     const tH = at(b, "fitur-fitur yang bisa dipecah", 6); if (l > tH) { const u = eout(clamp((l - tH) / 0.6)); ctx.fillStyle = D.hexA(C.kuning, 0.22); ctx.fillRect(296, 474, 1320 * u, 58); }
   };
   S.b1_6 = function (ctx, b, l, tt) {
     L.latar(ctx, tt, { lembar: "01" }); lini(ctx, 3, l);
-    L.kutip(ctx, 220, 260, 760, "Tim Sweeney", "pendiri & CEO Epic Games", "Itu benar.", l, at(b, "itu benar", 4), { col: C.merah, size: 72 });
+    L.kutip(ctx, 220, 260, 760, "Tim Sweeney", "pendiri & CEO Epic Games", "Itu benar.", l, 0.4, { tTeks: at(b, "itu benar", 4), col: C.merah, size: 72 });
     const tB = at(b, "bukan lagi apakah", 12);
     L.kartu(ctx, 1040, 260, 660, 470, C.merah, l, at(b, "siapa pun", 6), (X, Y) => {
       t(ctx, "model yang ia sebut:", X + 40, Y + 70, 30, { weight: 600, color: C.tinta2 });
