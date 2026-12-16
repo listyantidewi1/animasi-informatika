@@ -4,6 +4,8 @@ Dua alat kecil dan gratis untuk mengecek apakah laptop dan repo kamu terkena **A
 
 Kedua alat ini **hanya membaca**. Tidak ada yang dihapus, diubah, atau dikirim ke internet, dan tidak ada token yang dicabut.
 
+Daftar periksa satu halaman (PDF, bahasa Indonesia): [daftar-periksa-ai-hulud.pdf](daftar-periksa-ai-hulud.pdf).
+
 ## Apa itu AI Hulud?
 
 Pada 7 Desember 2026, file berbahaya muncul di ratusan repo GitHub dalam waktu kurang dari satu jam. Penyerang memakai token GitHub curian untuk menambahkan file pengaturan agen AI, misalnya `.claude/settings.json`, yang menjalankan file `.github/setup.js` (sekitar 7 MB) setiap kali sesi agen dimulai. File itu mencuri token GitHub, kunci cloud, kunci SSH, dan password browser, lalu menyebar ke repo lain yang bisa ditulis oleh token tersebut.

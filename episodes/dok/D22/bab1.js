@@ -23,6 +23,10 @@
       L.ikon(ctx, "paket", x + 1090, y + 110, 1.3, C.pasir2); });
     L.worm(ctx, v => [lerp(-100, 2000, v), 900 + Math.sin(v * 12) * 16], clamp(l / 14), 0.25, tt, { r: 16, a: 0.9 });
     L.sumber(ctx, "AIR Security, 10 Des 2026", ramp(l, tN, 0.5));
+    // kartu status per tanggal render (tanpa narasi)
+    const sa = ramp(l, 0.4, 0.5) * (1 - ramp(l, tS - 0.3, 0.4)); if (sa > 0) D.post(c => { c.save(); c.globalAlpha *= sa; c.fillStyle = "rgba(13,10,20,0.88)"; c.fillRect(1010, 470, 800, 250); c.strokeStyle = C.kuning; c.lineWidth = 3; c.strokeRect(1010, 470, 800, 250);
+      t(c, "STATUS PER 16 DES 2026", 1040, 520, 28, { mono: true, weight: 800, color: C.kuning, ls: 2 });
+      ["± 385 repo, ± 50 akun GitHub", "kampanye dilaporkan masih aktif", "belum ada pernyataan resmi vendor"].forEach((s, i) => t(c, "• " + s, 1040, 580 + i * 50, 32, { weight: 700, color: C.krem })); c.restore(); });
   };
   S.b1_2 = function (ctx, b, l, tt) {
     L.latarPolos(ctx, tt);
