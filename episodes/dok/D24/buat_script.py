@@ -107,7 +107,7 @@ for b in beats:
     if b["id"] in KLIP: b["zoom"] = 0
 beats[-1].update(hold=20.0, noCam=True)
 NBAB = len(SEG)
-d = {"episode": "D24", "title": "Game 3D Ini Dibuat dari Nol di Browser Tanpa Unity: Begini Cara Kerja Fisika Motor Kurir Senja",
+d = {"episode": "D24", "title": "Cara Membuat Game dengan AI yang Benar-Benar Seru: Bedah Game 3D Kurir Senja Buatan Claude",
      "kind": "dokumenter", "label": "Bedah Game · I Teach Software Engineering",
      "engine": ["../../_alat/kiko-core.js", "../../_alat/tiktok-core.js", "../../_alat/sinema_dok.js", "../../_alat/short_dok.js",
                 "../D19/kit19.js", "../D19/kit19b.js", "kit24.js", "klip.js"]
