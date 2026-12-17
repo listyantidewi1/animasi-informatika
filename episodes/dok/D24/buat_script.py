@@ -110,7 +110,7 @@ NBAB = len(SEG)
 d = {"episode": "D24", "title": "Game 3D Ini Dibuat dari Nol di Browser Tanpa Unity: Begini Cara Kerja Fisika Motor Kurir Senja",
      "kind": "dokumenter", "label": "Bedah Game · I Teach Software Engineering",
      "engine": ["../../_alat/kiko-core.js", "../../_alat/tiktok-core.js", "../../_alat/sinema_dok.js", "../../_alat/short_dok.js",
-                "../D19/kit19.js", "../D19/kit19b.js", "kit24.js"]
+                "../D19/kit19.js", "../D19/kit19b.js", "kit24.js", "klip.js"]
                + ["bab%d.js" % i for i in range(NBAB)] + ["kartu.js", "sfx.js"],
      "parts": {"D24": {"segs": list(range(NBAB))}}, "segments": SEG, "browser_args": ["--allow-file-access-from-files"], "audio_rate": 44100,
      "musik": {"versi": 2, "mood": {str(i): m for i, m in enumerate(["misteri", "hangat", "tegang", "misteri", "tegang", "hangat", "misteri", "tegang", "hangat"][:NBAB])}},
