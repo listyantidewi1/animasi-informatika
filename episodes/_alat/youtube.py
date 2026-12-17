@@ -13,13 +13,23 @@ AL = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "al
 LINK = f"{AL['situs']}/{E.code_slug(S['episode'])}"   # link pendek; redirect di vercel.json (dibuat indeks.py)
 ALAT = [x for k in AL["episode"].get(S["episode"], []) for x in AL["alat"][k]]
 KELAS = {"D7": "Kelas 7", "D8": "Kelas 8", "D9": "Kelas 9", "E": "Kelas 10", "F11": "Kelas 11", "F12": "Kelas 12"}.get(S["episode"].split(".")[0], "")
+# Judul YouTube (Bu Dewi 17 Des 2026): topik dulu, label "Informatika Kelas N" di belakang, dan topiknya frasa sederhana
+# yang benar-benar diketik orang (mis. "Cara Kerja QRIS", bukan "Perjalanan Satu Pembayaran QRIS"). Tulis frasanya di
+# youtube.judul (string; episode berbagian: {"D7.0a": "...", "D7.0b": "..."}). Tanpa kunci itu dipakai title + peringatan.
+def judul_cari(bagian=None, cadangan=None):
+    j = Y.get("judul")
+    if isinstance(j, dict): j = j.get(bagian)
+    if not j:
+        print(f"PERINGATAN: youtube.judul belum ada{' untuk ' + bagian if bagian else ''}; tulis frasa yang dicari orang", file=sys.stderr)
+        j = cadangan or S["title"]
+    return j
 def mmss(t): t = int(round(t)); return f"{t // 60}:{t % 60:02d}"
 if "for" in S:
-    # video simulasi: satu video bersuara; judul "Simulasi Informatika Kelas X–Y | <judul>", link ke halaman pemutar simulasi
+    # video simulasi: satu video bersuara; judul "<youtube.judul> | Informatika Kelas X–Y", link ke halaman pemutar simulasi
     ks = sorted({{"D7": 7, "D8": 8, "D9": 9, "E": 10, "F11": 11, "F12": 12}[c.split(".")[0]] for c in S["for"]})
     kelas = f"Kelas {ks[0]}" if len(ks) == 1 else f"Kelas {ks[0]}–{ks[-1]}"
     jenis = "simulasi konsep" if S.get("kind") == "konsep" else "simulasi praktik"
-    TL = E.load_timeline(ROOT, "suara"); title = f"Simulasi Informatika {kelas} | {S['title']}"
+    TL = E.load_timeline(ROOT, "suara"); title = f"{judul_cari()} | Informatika {kelas}"
     chapters = [f"{mmss(next(b for b in TL['beats'] if b['seg'] == i)['start'])} {n}" for i, n in enumerate(TL["segments"])]
     eps = "; ".join(f"{c} {E.load_script(os.path.join(E.EPISODES, c))['title']} ({AL['situs']}/{E.code_slug(c)})" for c in S["for"])
     desc = [f"{S['title']} — video {jenis} untuk Informatika {kelas.lower()}.", "", Y.get("ringkas", ""), ""]
@@ -44,7 +54,7 @@ for variant, label in (("suara", ""), ("teks", " (versi teks, tanpa suara)")):
     for pi, (name, p) in enumerate(parts, 1):
         sb = [b for b in TL["beats"] if b["seg"] in p["segs"]]; t0 = sb[0]["start"]; pre = 4 if p.get("pre") else 0
         sub = Y.get("bagian", {}).get(name, "")
-        title = f"Informatika {KELAS} | {S['title']}" + (f" ({pi}/{len(parts)}): {sub}" if len(parts) > 1 else "") + label
+        title = judul_cari(name, f"{S['title']}" + (f" ({pi}/{len(parts)}): {sub}" if len(parts) > 1 else "")) + f" | Informatika {KELAS}" + label
         chapters = []
         for seg in p["segs"]:
             first = next(b for b in sb if b["seg"] == seg); chapters.append(f"{mmss(first['start'] - t0 + pre)} {TL['segments'][seg]}")

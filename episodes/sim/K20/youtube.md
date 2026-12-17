@@ -1,7 +1,7 @@
 # Judul dan deskripsi YouTube — K20 Rekursi dan Call Stack
 
-**Judul** (54 karakter):
-Simulasi Informatika Kelas 11 | Rekursi dan Call Stack
+**Judul** (66 karakter):
+Cara Kerja Rekursi dan Call Stack di Python | Informatika Kelas 11
 
 **Deskripsi:**
 ```

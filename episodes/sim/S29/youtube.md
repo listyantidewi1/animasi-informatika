@@ -1,7 +1,7 @@
 # Judul dan deskripsi YouTube — S29 Halaman Web Pertama dengan HTML
 
-**Judul** (63 karakter):
-Simulasi Informatika Kelas 12 | Halaman Web Pertama dengan HTML
+**Judul** (68 karakter):
+Cara Membuat Website dengan HTML untuk Pemula | Informatika Kelas 12
 
 **Deskripsi:**
 ```
