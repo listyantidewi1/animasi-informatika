@@ -1,0 +1,28 @@
+"""Spesifikasi rakit P1 (dibuat alat/gen_spec.py dari naskah.py; jangan disunting tangan)."""
+NAMA = 'P1_Persiapan'
+REKAMAN = ['rek']
+BEATS = {1: [{'k': 'adegan',
+      'nama': 'kartuBab',
+      'min': 5.0,
+      'bobot': 0.2,
+      'a': {'bab': 'Persiapan', 'judul': 'Node.js, VS Code, dan folder proyek', 'sub': '', 'no': 0}},
+     {'k': 'adegan',
+      'nama': 'catatanK',
+      'min': 6.0,
+      'a': {'judul': 'Yang perlu dipasang',
+            'baris': ['Node.js versi LTS  ·  nodejs.org', 'VS Code  ·  code.visualstudio.com', 'Browser: Chrome, Edge, atau Firefox'],
+            'warna': None,
+            'muncul': [0, 1, 1]}}],
+ 2: [{'k': 'rek', 'a': 'b02', 'b': 'b02_akhir'}],
+ 3: [{'k': 'rek', 'a': 'b03', 'b': 'b03_akhir'}],
+ 4: [{'k': 'rek', 'a': 'b04', 'b': 'b04_akhir'}],
+ 5: [{'k': 'rek', 'a': 'b05', 'b': 'b05_akhir'}],
+ 6: [{'k': 'adegan',
+      'nama': 'catatanK',
+      'min': 8.0,
+      'a': {'judul': 'Unduh aset game',
+            'baris': ['Tekstur Poly Haven (CC0) dan model motor + helm', 'Ekstrak ke folder kurir-senja → folder public'],
+            'warna': None,
+            'url': ['github.com/listyantidewi1/animasi-informatika', '/raw/main/bahan-tutorial/kurir-senja-dari-nol/aset-kurir-senja.zip']},
+      'bg': ['rek', 'b05_akhir']},
+     {'k': 'rek', 'a': 'b06', 'b': 'b06_akhir'}]}

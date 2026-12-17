@@ -1,0 +1,28 @@
+"""Spesifikasi rakit B09 (dibuat alat/gen_spec.py dari naskah.py; jangan disunting tangan)."""
+NAMA = 'B09_Pesanan_dan_paket_rapuh'
+REKAMAN = ['rek', 'klip_b09']
+BEATS = {1: [{'k': 'adegan', 'nama': 'kartuBab', 'min': 5.0, 'bobot': 0.2, 'a': {'bab': 'Bab 9', 'judul': 'Pesanan dan paket rapuh', 'sub': '', 'no': 9}},
+     {'k': 'adegan', 'nama': 'misi', 'min': 6.0, 'bobot': 2, 'a': {}}],
+ 2: [{'k': 'rek', 'a': 'b02', 'b': 'b02_akhir'}],
+ 3: [{'k': 'rek', 'a': 'b03', 'b': 'b03_akhir'}],
+ 4: [{'k': 'adegan', 'nama': 'guncang', 'min': 6.0, 'bobot': 2, 'a': {}}, {'k': 'rek', 'a': 'b04', 'b': 'b04_akhir', 'kalimat': 2}],
+ 5: [{'k': 'adegan',
+      'nama': 'cekAI',
+      'min': 6.0,
+      'a': {'judul': 'Cek kerjaan AI',
+            'baris': ['Versi pertama: telur rusak di polisi tidur pada kecepatan berapa pun',
+                      'Penyebab: guncangan naik turun tidak diredam',
+                      'Perbaikan: guncangan dihaluskan seperti busa di boks'],
+            'warna': 'coral',
+            'muncul': [1, 2, 3]},
+      'bg': ['rek', 'b04_akhir']}],
+ 6: [{'k': 'rek', 'a': 'b06', 'b': 'b06_akhir'}],
+ 7: [{'k': 'rek', 'a': 'b07', 'b': 'b07_akhir'}],
+ 8: [{'k': 'rek', 'a': 'b08', 'b': 'b08_akhir'}],
+ 9: [{'k': 'rek', 'a': 'b09', 'b': 'b09_akhir'}],
+ 10: [{'k': 'rek', 'a': 'b10', 'b': 'b10_akhir'}],
+ 11: [{'k': 'rek', 'a': 'b11', 'b': 'b11_akhir'}],
+ 12: [{'k': 'rek', 'a': 'b12', 'b': 'b12_akhir'}],
+ 13: [{'k': 'rek', 'a': 'b13', 'b': 'b13_akhir'}],
+ 14: [{'k': 'rek', 'a': 'b14', 'b': 'b14_akhir'}],
+ 15: [{'k': 'rek', 'a': 'b15', 'b': 'b15_akhir'}, {'k': 'klip', 'r': 'klip_b09', 'a': 0, 'b': 12, 'asli': True, 'kalimat': 2}]}
