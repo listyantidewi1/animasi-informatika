@@ -5,7 +5,7 @@
 - Konten diubah atau sintetis (AI use): **Tidak dicentang** (animasi kode + rekaman layar game buatan sendiri; aturan Bu Dewi 17 Des). Baris keterbukaan tetap ada di deskripsi.
 - Semua gambar adalah rekaman game Kurir Senja buatan sendiri dan animasi yang digambar dengan kode. Ojol di dalam game tanpa logo. Nama Unity, Unreal Engine, Three.js, Rapier, Cannon, Ammo, Poly Haven, dan Blender hanya ditulis sebagai teks.
 - Layar akhir: 20 detik terakhir (mulai sekitar 23:05, durasi total 23:25). Separuh bawah layar sengaja dikosongkan. Saran: video vibe coding film 3D "Paket Terakhir Malam Ini" (satu semesta dengan Kurir Senja) dan D23 "AI bikin GTA 6", plus tombol subscribe.
-- Thumbnail: `thumbnail.jpg` (A, Mas Adit + "GAME 3D DARI NOL / TANPA UNITY / DI BROWSER") dan `thumbnail_b.jpg` (B, jalan hujan + "120× PER DETIK / FISIKA MOTOR KURIR DARI NOL") untuk Test & compare. Keduanya tidak membocorkan jawaban es kopi.
+- Thumbnail: `thumbnail.jpg` saja (Mas Adit + "GAME 3D DARI NOL / TANPA UNITY / DI BROWSER"; pilihan Bu Dewi 17 Des). Tidak ada thumbnail kedua untuk Test & compare. Thumbnail ini tidak membocorkan jawaban es kopi.
 - "Catatan Bu Dewi" (21:36) memakai kata-kata Bu Dewi sendiri dari percakapan pembuatan game, dibacakan narator. Kalau Ibu ingin, bagian ini bisa diganti rekaman suara Ibu sendiri (beat b8_2 sampai b8_4).
 - Jangan unggah bersamaan dengan video panjang lain di hari yang sama (pedoman anti-demonetisasi).
 

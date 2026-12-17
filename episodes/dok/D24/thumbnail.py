@@ -1,5 +1,5 @@
-"""D24 thumbnail A/B (1280x720) dari tangkapan gameplay Kurir Senja + huruf piksel tema Kabin Arcade Senja.
-  python3 episodes/dok/D24/thumbnail.py   ->  thumbnail.jpg (A) dan thumbnail_b.jpg (B)
+"""D24 thumbnail (1280x720) dari tangkapan gameplay Kurir Senja + huruf piksel tema Kabin Arcade Senja.
+  python3 episodes/dok/D24/thumbnail.py   ->  thumbnail.jpg (pilihan Bu Dewi 17 Des: hanya versi "GAME 3D DARI NOL")
 Gambar sumber: $KLIP_DIR/stills (bawaan /home/user/klip/stills, cadangan folder Library game-dari-nol/kurir/klip/stills)."""
 import os, sys
 from PIL import Image, ImageDraw, ImageFilter, ImageEnhance
@@ -44,13 +44,5 @@ def A():
     bingkai(dr); im.save(os.path.join(HERE, "thumbnail.jpg"), quality=92)
 
 
-def B():
-    im = gradasi_kanan(dasar("hujan.png", geser=200, cerah=1.25, zoom=1.35), 600); dr = ImageDraw.Draw(im)
-    px(dr, "120×", 990, 90, 22, EMAS)
-    px(dr, "PER DETIK", 985, 300, 9, KREM)
-    panel(dr, 760, 420, 450, 210, JINGGA); px(dr, "FISIKA", 985, 446, 9, JINGGA); px(dr, "MOTOR KURIR", 985, 530, 6, KREM); px(dr, "DARI NOL", 985, 582, 6, KREM)
-    bingkai(dr, TOSKA); im.save(os.path.join(HERE, "thumbnail_b.jpg"), quality=92)
-
-
 if __name__ == "__main__":
-    A(); B(); print("thumbnail.jpg, thumbnail_b.jpg")
+    A(); print("thumbnail.jpg")
