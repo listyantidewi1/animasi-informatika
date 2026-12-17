@@ -179,6 +179,129 @@
   };
   L.img = n => (K.aset && K.aset.img[n]) || null;
 
+
+  // ---------- pencarian teks di rekaman ----------
+  const teksBaris = (Ld, id) => { Ld._tb = Ld._tb || {}; if (Ld._tb[id] != null) return Ld._tb[id]; const runs = Ld.baris[id] || []; let s = "";
+    for (const [c0, x] of runs) { if (s.length < c0) s += " ".repeat(c0 - s.length); s += x; } return (Ld._tb[id] = s); };
+  L.teksBaris = teksBaris;
+  // waktu pertama (>= t0) ketika ada baris yang cocok dengan pola; d bila tidak ketemu
+  L.cari = function (Ld, pola, t0 = 0, d = null) { if (!Ld) return d; const re = pola instanceof RegExp ? pola : new RegExp(pola);
+    for (const sn of Ld.snap) { if (sn[0] < t0) continue; if (sn[4].some(id => re.test(teksBaris(Ld, id)))) return sn[0]; } return d; };
+  // baris (0..rows-1) pertama yang cocok pada waktu ct
+  L.barisDi = function (Ld, ct, pola) { if (!Ld) return -1; const re = pola instanceof RegExp ? pola : new RegExp(pola), sn = L.snapAt(Ld, ct);
+    return sn[4].findIndex(id => re.test(teksBaris(Ld, id))); };
+
+  // ---------- jendela terminal pada tata letak baku (terminal kiri, kolom catatan kanan 1560-1880) ----------
+  L.TX = 170; L.TY = 78; L.TF = 22;
+  L.term = (ctx, Ld, ct, o = {}) => L.terminal(ctx, Ld, ct, Object.assign({ x: L.TX, y: L.TY, font: L.TF }, o));
+
+  // ---------- tombol keyboard ----------
+  // keys: ["Shift", "Tab"]; tekan: 0..1 (1 = sedang ditekan)
+  L.tuts = function (ctx, keys, x, y, o = {}) {
+    const a = o.a == null ? 1 : o.a; if (a <= 0.01) return 0; const sz = o.size || 34, h = sz * 1.9, tekan = o.tekan || 0;
+    ctx.save(); ctx.globalAlpha *= a; let cx = x; const ws = keys.map(k => { ctx.font = `700 ${sz}px ${L19.SANS}`; return Math.max(h, ctx.measureText(k).width + sz * 1.3); });
+    const total = ws.reduce((p, w) => p + w, 0) + (keys.length - 1) * sz * 1.2; if (o.align === "center") cx = x - total / 2; else if (o.align === "right") cx = x - total;
+    keys.forEach((k, i) => { const w = ws[i], dy = tekan * 6;
+      ctx.fillStyle = "#B9B2A0"; ctx.beginPath(); ctx.roundRect(cx, y - h / 2 + 8, w, h, 12); ctx.fill();
+      ctx.fillStyle = tekan > 0.5 ? "#FFE58A" : "#FFFFFF"; ctx.beginPath(); ctx.roundRect(cx, y - h / 2 + dy, w, h - 2, 12); ctx.fill();
+      ctx.strokeStyle = "#8C8574"; ctx.lineWidth = 2; ctx.stroke();
+      t(ctx, k, cx + w / 2, y + sz * 0.36 + dy, sz, { weight: 700, color: C.tinta, align: "center" });
+      cx += w; if (i < keys.length - 1) { t(ctx, "+", cx + sz * 0.6, y + sz * 0.36, sz, { weight: 700, color: C.tinta2, align: "center" }); cx += sz * 1.2; } });
+    ctx.restore(); return total;
+  };
+
+  // ---------- coretan tangan: garis bawah, lingkaran, panah ----------
+  const goyang = (i, s) => Math.sin(i * 1.7 + s) * 2.2 + Math.sin(i * 0.53 + s * 2) * 1.6;
+  L.garisBawah = function (ctx, x0, x1, y, u, o = {}) { if (u <= 0.01) return; ctx.save(); ctx.strokeStyle = o.warna || C.merah; ctx.lineWidth = o.lw || 5; ctx.lineCap = "round";
+    ctx.beginPath(); const n = 24, xe = lerp(x0, x1, eout(clamp(u))); for (let i = 0; i <= n; i++) { const x = lerp(x0, xe, i / n); const yy = y + goyang(i, o.s || 1) * 0.6 + (i / n) * (o.miring || 0);
+      i ? ctx.lineTo(x, yy) : ctx.moveTo(x, yy); } ctx.stroke(); ctx.restore(); };
+  L.lingkar = function (ctx, cx, cy, rx, ry, u, o = {}) { if (u <= 0.01) return; ctx.save(); ctx.strokeStyle = o.warna || C.merah; ctx.lineWidth = o.lw || 5; ctx.lineCap = "round";
+    ctx.beginPath(); const n = 60, end = clamp(u) * 1.08; for (let i = 0; i <= n * end; i++) { const a = -2.3 + (i / n) * TAU, r = 1 + goyang(i, o.s || 2) * 0.006;
+      const x = cx + Math.cos(a) * rx * r, y = cy + Math.sin(a) * ry * r; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke(); ctx.restore(); };
+  L.panahTangan = function (ctx, x0, y0, x1, y1, u, o = {}) { if (u <= 0.01) return; const k = eout(clamp(u)), mx = (x0 + x1) / 2 + (o.lengkung || 40), my = (y0 + y1) / 2 - (o.lengkung || 40);
+    ctx.save(); ctx.strokeStyle = o.warna || C.merah; ctx.fillStyle = ctx.strokeStyle; ctx.lineWidth = o.lw || 5; ctx.lineCap = "round"; ctx.beginPath();
+    const P = s => [(1 - s) * (1 - s) * x0 + 2 * (1 - s) * s * mx + s * s * x1, (1 - s) * (1 - s) * y0 + 2 * (1 - s) * s * my + s * s * y1];
+    for (let i = 0; i <= 30; i++) { const [x, y] = P((i / 30) * k); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke();
+    if (k > 0.95) { const [xa, ya] = P(0.9), [xb, yb] = P(1), ang = Math.atan2(yb - ya, xb - xa); ctx.beginPath(); ctx.moveTo(xb, yb);
+      ctx.lineTo(xb - 22 * Math.cos(ang - 0.45), yb - 22 * Math.sin(ang - 0.45)); ctx.lineTo(xb - 22 * Math.cos(ang + 0.45), yb - 22 * Math.sin(ang + 0.45)); ctx.closePath(); ctx.fill(); }
+    ctx.restore(); };
+
+  // ---------- kartu prompt besar (untuk ketik-ikut: teks prompt bisa dibaca utuh) ----------
+  L.kartuPrompt = function (ctx, label, teks, x, y, w, o = {}) {
+    const a = o.a == null ? 1 : o.a; if (a <= 0.01) return 0; const sz = o.size || 30, lh = sz * 1.36;
+    const ls = [].concat(...String(teks).split("\n").map(p => p ? L19.wrap(ctx, p, sz, w - 64, { weight: 600 }) : [""]));
+    const hgt = 86 + ls.length * lh + 26;
+    ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.rotate(o.rot == null ? -0.008 : o.rot);
+    ctx.shadowColor = "rgba(60,40,10,0.22)"; ctx.shadowBlur = 22; ctx.shadowOffsetY = 8; ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, w, hgt); ctx.shadowColor = "transparent";
+    ctx.fillStyle = C.biru; ctx.fillRect(0, 0, 10, hgt);
+    L.lencana(ctx, label, 32, 44, { size: 24, warna: C.biru });
+    if (o.ket) t(ctx, o.ket, w - 28, 52, 22, { weight: 600, color: C.tinta2, align: "right" });
+    const nTampil = o.ketik == null ? Infinity : o.ketik; let sisa = nTampil;
+    ls.forEach((ln, i) => { if (sisa <= 0) return; const s = sisa >= ln.length ? ln : ln.slice(0, Math.floor(sisa)); sisa -= ln.length + 1;
+      t(ctx, s, 34, 86 + sz + i * lh - 4, sz, { weight: 600, color: C.tinta }); });
+    L.selotip(ctx, w / 2, -4, 150, 0.02);
+    ctx.restore(); return hgt;
+  };
+
+  // ---------- panel pencarian Start (digambar generik) ----------
+  L.cariStart = function (ctx, x, y, ketik, u, o = {}) {
+    const a = o.a == null ? 1 : o.a; if (a <= 0.01) return; const w = 760, h = 560;
+    ctx.save(); ctx.globalAlpha *= a; ctx.shadowColor = "rgba(30,20,10,0.35)"; ctx.shadowBlur = 40; ctx.shadowOffsetY = 14;
+    ctx.fillStyle = "#F3F3F3"; ctx.beginPath(); ctx.roundRect(x, y, w, h, 16); ctx.fill(); ctx.shadowColor = "transparent";
+    ctx.fillStyle = "#FFFFFF"; ctx.beginPath(); ctx.roundRect(x + 30, y + 30, w - 60, 64, 32); ctx.fill(); ctx.strokeStyle = "#2F6FB5"; ctx.lineWidth = 2; ctx.stroke();
+    ctx.strokeStyle = "#555"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x + 70, y + 60, 11, 0, TAU); ctx.moveTo(x + 78, y + 68); ctx.lineTo(x + 88, y + 78); ctx.stroke();
+    t(ctx, ketik || "Ketik di sini untuk mencari", x + 104, y + 72, 28, { weight: 500, color: ketik ? C.tinta : "#888" });
+    if (u > 0) { ctx.globalAlpha *= clamp(u * 2);
+      t(ctx, "Hasil terbaik", x + 40, y + 150, 22, { weight: 700, color: "#444" });
+      ctx.fillStyle = "rgba(47,111,181,0.12)"; ctx.beginPath(); ctx.roundRect(x + 30, y + 170, w - 60, 130, 10); ctx.fill();
+      ctx.fillStyle = "#2A5DB0"; ctx.beginPath(); ctx.roundRect(x + 56, y + 196, 78, 78, 10); ctx.fill();
+      t(ctx, ">_", x + 70, y + 250, 34, { mono: true, weight: 800, color: "#FFFFFF" });
+      t(ctx, "Windows PowerShell", x + 160, y + 228, 32, { weight: 700, color: C.tinta });
+      t(ctx, "Aplikasi", x + 160, y + 268, 24, { weight: 500, color: "#666" });
+      [["Buka", 0], ["Jalankan sebagai administrator", 1]].forEach(([s, i]) => { t(ctx, s, x + 70, y + 360 + i * 56, 26, { weight: i ? 500 : 700, color: i ? "#777" : C.biru }); });
+      if (o.coretAdmin) { ctx.strokeStyle = C.merah; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(x + 62, y + 408); ctx.lineTo(x + 470, y + 408); ctx.stroke(); }
+    }
+    ctx.restore();
+  };
+
+
+  // ---------- cuplikan rekaman: waktu adegan -> waktu rekaman + lencana percepatan ----------
+  // c0, c1 = rentang waktu rekaman; t0 = mulai di adegan; d = lama tampil di adegan
+  L.cuplik = function (ctx, Ld, c0, c1, l, t0, d, o = {}) {
+    if (!Ld) return L.belum(ctx, o.belum || "rekaman laptop menyusul", o);
+    const ct = L.peta(l - t0, c0, c1, d, o.mode), k = L.kali(c0, c1, d), lagi = l > t0 && l < t0 + d;
+    return L.term(ctx, Ld, ct, Object.assign({ cepat: (lagi && k) ? k : null }, o));
+  };
+  L.belum = function (ctx, s, o = {}) { const x = o.x == null ? L.TX : o.x, y = o.y == null ? L.TY : o.y, w = o.w || 1360, h = o.h || 850;
+    ctx.save(); ctx.fillStyle = C.term; ctx.beginPath(); ctx.roundRect(x, y, w, h, 12); ctx.fill();
+    t(ctx, "⟳ " + s, x + w / 2, y + h / 2, 34, { weight: 700, color: "#888", align: "center" }); ctx.restore(); return { x, y, w, h, cw: 13, ch: 26, cx0: x + 18, cy0: y + 66, bar: 48 }; };
+  // koordinat layar untuk baris r / kolom c dari hasil L.terminal (tanpa zoom)
+  L.sel = (T, r, c = 0) => ({ x: T.cx0 + c * T.cw, y: T.cy0 + r * T.ch });
+
+
+  // ---------- sketsa website (cadangan sampai tangkapan layar rekaman tersedia) ----------
+  L.sketsaWeb = function (ctx, x, y, w, h, o = {}) {
+    ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip(); ctx.fillStyle = "#FFFDF7"; ctx.fillRect(x, y, w, h);
+    const g0 = y - (o.gulir || 0) * 0.5; ctx.fillStyle = "#C8553D"; ctx.fillRect(x, g0, w, h * 0.34);
+    t(ctx, "Warung Bu Tini", x + w / 2, g0 + h * 0.15, Math.min(64, w / 9), { weight: 900, color: "#FFFFFF", align: "center" });
+    t(ctx, "Masakan rumahan · Senin–Sabtu 07.00–15.00", x + w / 2, g0 + h * 0.23, Math.min(28, w / 22), { weight: 600, color: "#FFE9DF", align: "center" });
+    const cols = w > 700 ? 3 : 1, cw = (w - 60 - (cols - 1) * 20) / cols;
+    for (let i = 0; i < 6; i++) { const cx = x + 30 + (i % cols) * (cw + 20), cy = g0 + h * 0.4 + Math.floor(i / cols) * 150;
+      ctx.fillStyle = "#FFFFFF"; ctx.strokeStyle = "#E4D9C6"; ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect(cx, cy, cw, 130, 12); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#EAD9C0"; ctx.fillRect(cx + 16, cy + 22, cw * 0.5, 18); ctx.fillStyle = "#C8553D"; ctx.fillRect(cx + 16, cy + 56, cw * 0.3, 16);
+      ctx.fillStyle = "#2E9E5B"; ctx.beginPath(); ctx.roundRect(cx + cw - 110, cy + 80, 90, 34, 17); ctx.fill(); }
+    ctx.restore();
+  };
+  L.web = function (ctx, nama, x, y, w, h, o = {}) { const im = L.img(nama);
+    L.browser(ctx, im && im.complete && im.naturalWidth ? im : null, x, y, w, h, o);
+    if (!(im && im.complete && im.naturalWidth)) L.sketsaWeb(ctx, x, y + 64, w, h - 64, o); };
+  L.webHp = function (ctx, nama, cx, cy, hgt, o = {}) { const im = L.img(nama), ada = im && im.complete && im.naturalWidth;
+    L.hp(ctx, ada ? im : null, cx, cy, hgt, o); if (!ada) { const w = hgt * 0.49; L.sketsaWeb(ctx, cx - w / 2 + 14, cy - hgt / 2 + 60, w - 28, hgt - 88, o); } };
+  // gelembung pesan chat (generik, bukan tampilan aplikasi tertentu)
+  L.gelembungChat = function (ctx, baris, x, y, w, o = {}) { const a = o.a == null ? 1 : o.a; if (a <= 0.01) return; const sz = o.size || 26, lh = sz * 1.35, h = baris.length * lh + 40;
+    ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = "#DCF8C6"; ctx.shadowColor = "rgba(0,0,0,0.15)"; ctx.shadowBlur = 10; ctx.beginPath(); ctx.roundRect(x, y, w, h, 16); ctx.fill(); ctx.shadowColor = "transparent";
+    baris.forEach((s, i) => t(ctx, s, x + 22, y + 20 + sz + i * lh - 4, sz, { weight: i === 0 ? 700 : 500, color: "#1F2D1F", fit: w - 40 })); ctx.restore(); return h; };
+
   // ---------- pemetaan waktu: waktu adegan l (detik) -> waktu rekaman ----------
   // seg = [c0, c1] waktu rekaman; durasi tampil d detik; mode "nyata" (1x lalu tahan) atau "pas" (dipadatkan agar pas d)
   L.peta = function (l, c0, c1, d, mode) { const n = c1 - c0; if (n <= 0) return c0;

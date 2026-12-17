@@ -12,6 +12,12 @@ assert sorted(P) == list(range(1, 8)), P.keys()
 
 IDLE = {"tunggu": "idle", "diam": 5000, "maks": 1500000}
 langkah = [
+    # contoh galat "not recognized" yang ASLI: PATH sesi ini sengaja dipersempit sebentar, lalu dipulihkan (yang tampil di video
+    # hanya baris claude --version dan pesan galatnya; layar dibersihkan sesudahnya)
+    {"ketik": "$env:Path = 'C:\\Windows\\System32;C:\\Windows'", "enter": True}, {"jeda": 1500}, {"ketik": "cls", "enter": True}, {"jeda": 1200},
+    {"tanda": "b2_galat"}, {"ketik": "claude --version", "enter": True}, {"jeda": 4000},
+    {"ketik": "$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')", "enter": True},
+    {"jeda": 1500}, {"ketik": "cls", "enter": True}, {"jeda": 1200},
     {"tanda": "b2_versi"}, {"ketik": "claude --version", "enter": True}, {"jeda": 3000},
     {"tanda": "b3_folder"}, {"ketik": "mkdir C:\\belajar\\warung-bu-tini", "enter": True}, {"jeda": 2500},
     {"ketik": "cd C:\\belajar\\warung-bu-tini", "enter": True}, {"jeda": 2000},

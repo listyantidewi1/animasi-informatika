@@ -7,9 +7,9 @@ SEG = ["Kait", "Apa itu Claude Code dan apa yang perlu disiapkan", "Memasang Cla
 B = [
  # ---------- Bab 0: kait (versi jadi dulu) ----------
  ("b0_1", "Ini adalah website Warung Bu Tini. Pembeli bisa memilih menu, menambah porsi, melihat total harganya, lalu mengirim pesanan langsung lewat WhatsApp."),
- ("b0_2", "Website ini tidak saya ketik sendiri. Saya hanya menulis permintaan dalam Bahasa Indonesia, lalu Claude Code membuat file-file-nya di laptop, satu per satu, dan selalu meminta izin dulu sebelum mengubah sesuatu."),
+ ("b0_2", "Website ini tidak kami ketik sendiri. Kami hanya menulis permintaan dalam Bahasa Indonesia, lalu Claude Code membuat file-file-nya di laptop, satu per satu, dan selalu meminta izin dulu sebelum mengubah sesuatu."),
  ("b0_3", "Setelah menonton video ini, kamu bisa memasang Claude Code di Windows, login, memahami setiap tulisan di layarnya, lalu membuat website pertamamu sendiri dari folder yang masih kosong, walaupun kamu belum pernah memakai terminal."),
- ("b0_4", "Semua perintah dan prompt yang saya ketik tersedia di GitHub, dan alamatnya selalu tampil di pojok layar. Jadi, siapkan laptopmu, lalu kita mengetik bersama-sama."),
+ ("b0_4", "Semua perintah dan prompt yang kami ketik tersedia di GitHub, dan alamatnya selalu tampil di pojok layar. Jadi, siapkan laptopmu, lalu kita mengetik bersama-sama."),
  # ---------- Bab 1 ----------
  ("b1_1", "Mungkin kamu sudah pernah memakai Claude di browser. Di sana, Claude menjawab di kotak chat, lalu kamu sendiri yang menyalin kodenya ke dalam file."),
  ("b1_2", "Claude Code bekerja dengan cara yang berbeda. Ia berjalan di terminal laptopmu, di dalam sebuah folder proyek. Di folder itu, Claude bisa membaca file, membuat file baru, mengubah kode, dan menjalankan perintah, seperti seorang programmer yang duduk di sebelahmu."),
@@ -30,7 +30,7 @@ B = [
  # ---------- Bab 3 ----------
  ("b3_1", "Claude Code selalu bekerja di dalam sebuah folder. Jadi, kita buat dulu folder kosong untuk website kita dengan perintah mkdir, diikuti alamat C:\\belajar\\warung-bu-tini."),
  ("b3_2", "Lalu, masuk ke folder itu dengan perintah cd, diikuti alamat folder yang sama. Perhatikan bahwa tulisan di depan kursor sekarang berubah menjadi alamat folder tersebut."),
- ("b3_3", "Sekarang, ketik claude, lalu tekan Enter. Saat pertama kali dibuka, Claude Code menanyakan tema warna. Pilih dengan tombol panah atas dan bawah, lalu tekan Enter. Di video ini, saya memilih Dark mode."),
+ ("b3_3", "Sekarang, ketik claude, lalu tekan Enter. Saat pertama kali dibuka, Claude Code menanyakan tema warna. Pilih dengan tombol panah atas dan bawah, lalu tekan Enter. Di video ini, kami memilih Dark mode."),
  ("b3_4", "Berikutnya, Claude Code menanyakan cara login. Pilih nomor satu, yaitu akun Claude dengan langganan, karena kita memakai paket Pro."),
  ("b3_5", "Browser akan terbuka dan menampilkan halaman login Claude. Login dengan akun kamu, lalu klik tombol untuk memberi izin. Kalau browser tidak terbuka sendiri, salin alamat yang tampil di terminal, lalu tempel di browser."),
  ("b3_6", "Setelah login berhasil, kembali ke terminal. Claude Code lalu bertanya, apakah kamu mempercayai isi folder ini. Pertanyaan ini penting, karena folder yang diunduh dari internet bisa berisi pengaturan yang menjalankan perintah. Folder ini kita buat sendiri dan masih kosong, jadi pilih yes."),
@@ -42,7 +42,7 @@ B = [
  ("b4_4", "Sekarang, coba ketik satu garis miring. Muncul daftar perintah bawaan, misalnya /help untuk bantuan, /model untuk mengganti model, dan /clear untuk memulai percakapan baru. Beberapa perintah ini akan kita pakai nanti."),
  ("b4_5", "Lalu, perhatikan tulisan kecil di bawah kotak ketik, karena tulisan itu menunjukkan mode izin. Sejak versi 2.1.283, Claude Code dimulai dalam auto mode. Di mode ini, sebuah pemeriksa otomatis menilai setiap tindakan, lalu menjalankan tindakan yang dianggap aman tanpa bertanya."),
  ("b4_6", "Tekan tombol Shift dan Tab bersamaan untuk berganti mode. Manual mode berarti Claude selalu bertanya sebelum mengubah file atau menjalankan perintah. Accept edits berarti Claude boleh langsung mengubah file. Plan mode berarti Claude hanya membaca dan menyusun rencana, tanpa mengubah apa pun."),
- ("b4_7", "Untuk belajar, saya menyarankan memakai plan mode lalu manual mode, supaya kamu bisa melihat setiap langkah yang dikerjakan Claude. Setelah terbiasa, kamu bisa memakai mode yang lebih cepat."),
+ ("b4_7", "Untuk belajar, kami menyarankan plan mode lalu manual mode, supaya kamu bisa melihat setiap langkah yang dikerjakan Claude. Setelah terbiasa, kamu bisa memakai mode yang lebih cepat."),
  # ---------- Bab 5 ----------
  ("b5_1", "Tekan Shift dan Tab sampai muncul tulisan plan mode on. Lalu, ketik prompt kedua. Prompt ini cukup panjang, jadi silakan jeda video dan salin dari GitHub."),
  ("b5_2", "Perhatikan cara menulis prompt ini. Kita menyebutkan untuk siapa website ini dibuat, apa saja isinya, teknologi yang dipakai, nama file-nya, dan syaratnya, yaitu rapi di layar HP. Semakin jelas permintaanmu, semakin sedikit hal yang harus ditebak oleh Claude."),
@@ -50,9 +50,9 @@ B = [
  ("b5_4", "[REKAMAN] Rencananya berisi struktur halaman, daftar menu contoh, warna, dan cara membuat tombol WhatsApp."),
  ("b5_5", "Bacalah rencana ini sebelum menyetujuinya. Kalau ada yang tidak sesuai, misalnya jumlah menu atau warnanya, pilih opsi untuk terus merencanakan, lalu tulis koreksimu. Mengubah rencana jauh lebih murah daripada mengubah kode yang sudah jadi."),
  # ---------- Bab 6 ----------
- ("b6_1", "Rencananya sudah sesuai, jadi kita setujui. Saya memilih opsi untuk menyetujui setiap perubahan secara manual, supaya kita bisa melihat bagaimana Claude meminta izin."),
+ ("b6_1", "Rencananya sudah sesuai, jadi kita setujui. Kami memilih opsi untuk menyetujui setiap perubahan secara manual, supaya kita bisa melihat bagaimana Claude meminta izin."),
  ("b6_2", "Claude menampilkan isi file yang akan dibuat, lalu bertanya, Do you want to create index.html? Pilihan nomor satu berarti ya, hanya untuk kali ini. Pilihan nomor dua berarti ya, dan izinkan semua perubahan file selama sesi ini. Pilihan nomor tiga berarti tidak, lalu kamu bisa memberi tahu Claude apa yang harus diubah."),
- ("b6_3", "Untuk file pertama, saya memilih nomor satu. Untuk file berikutnya, saya memilih nomor dua, karena saya sudah membaca rencananya dan ingin Claude bekerja lebih cepat."),
+ ("b6_3", "Untuk file pertama, kami memilih nomor satu. Untuk file berikutnya, kami memilih nomor dua, karena kami sudah membaca rencananya dan ingin Claude bekerja lebih cepat."),
  ("b6_4", "[REKAMAN] Dalam beberapa menit, Claude membuat tiga file, yaitu index.html, style.css, dan script.js, lalu menuliskan ringkasan pekerjaannya."),
  ("b6_5", "Sekarang, kita lihat hasilnya. Ketik prompt ketiga, yaitu buka index.html di browser. Claude akan menjalankan perintah untuk membuka file itu. Karena ini adalah perintah terminal, Claude meminta izin lagi."),
  ("b6_6", "[REKAMAN] Inilah website pertama kita. Ada nama warung, jam buka, daftar menu dengan harga, alamat, dan tombol WhatsApp."),
@@ -89,5 +89,5 @@ B = [
  ("b11_3", "Untuk keluar dari Claude Code, ketik /exit. Besok, kalau kamu ingin melanjutkan, buka folder yang sama, lalu ketik claude -c untuk meneruskan percakapan terakhir."),
  ("b11_4", "Mari kita ulangi langkah-langkahnya. Pasang dengan satu perintah, buat folder, login, minta rencana di plan mode, setujui perubahan dengan teliti, uji hasilnya sendiri, simpan dengan git, dan pakai rewind bila perlu."),
  ("b11_5", "Supaya website ini bisa dibuka oleh orang lain lewat internet, website perlu di-hosting, dan caranya akan kita bahas di video lain. Di video berikutnya, kita juga akan membahas skills, hooks, dan MCP, supaya Claude Code bisa bekerja lebih otomatis."),
- ("b11_6", "Kalau kamu berhasil membuat website pertamamu, tulis nama website-mu di kolom komentar. Sebagai keterbukaan, narasi video ini memakai suara sintetis, sedangkan rekaman layarnya adalah sesi Claude Code sungguhan."),
+ ("b11_6", "Kalau kamu berhasil membuat website pertamamu, tulis nama website-mu di kolom komentar. Sebagai keterbukaan, narasi video ini memakai suara sintetis, sedangkan sesi pembuatan website di video ini adalah sesi Claude Code sungguhan yang direkam di laptop."),
 ]
