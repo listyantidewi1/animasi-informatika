@@ -13,7 +13,7 @@
     L.web(ctx, "web_akhir", lerp(260, 200, geser), lerp(150, 120, u), lerp(1400, 1060, geser), lerp(840, 820, geser), { a: u, gulir: lerp(0, 520, ramp(l, tP, 6)) });
     L.webHp(ctx, "web_hp_keranjang", 1520, 560, 840, { a: ramp(l, tM - 0.6, 0.6), rot: 0.03, gulir: lerp(0, 300, ramp(l, tM, 4)) });
     L.catatan(ctx, "+ porsi, total langsung berubah", 1330, 860, { a: ramp(l, tT - 0.3, 0.5), w: 380, size: 26, rot: -0.03 });
-    L.gelembungChat(ctx, ["Halo Bu Tini, saya pesan:", "2× Nasi Pecel   Rp24.000", "1× Es Teh       Rp4.000", "Total: Rp28.000"], 1290, 120, 470, { a: ramp(l, tW - 0.2, 0.5) });
+    L.gelembungChat(ctx, ["Halo Bu Tini, saya mau pesan:", "- 2x Nasi Ayam Goreng = Rp30.000", "- 1x Nasi Sayur Lodeh + Tempe = Rp9.000", "Total: 3 porsi, Rp39.000"], 1290, 120, 470, { a: ramp(l, tW - 0.2, 0.5) });
     L.lencana(ctx, "pesan terkirim lewat WhatsApp", 1525, 90, { a: ramp(l, tW, 0.5), warna: C.hijau, align: "center", size: 22 });
   };
   S.b0_2 = function (ctx, b, l, tt) {
@@ -36,7 +36,7 @@
       ctx.save(); ctx.globalAlpha *= a; ctx.strokeStyle = C.tinta2; ctx.lineWidth = 4; ctx.strokeRect(270, y - 44, 52, 52);
       if (l > t0 + 0.2) t(ctx, "✓", 278, y, 56, { weight: 900, color: i === 4 ? C.jingga : C.hijau, a: ramp(l, t0 + 0.2, 0.3) });
       t(ctx, s, 360, y, 46, { weight: i === 4 ? 700 : 600, color: i === 4 ? C.jingga : C.tinta }); ctx.restore(); });
-    L.webHp(ctx, "web_hp", 1620, 600, 760, { a: ramp(l, 1, 0.8), rot: -0.04 });
+    L.webHp(ctx, "web_akhir_hp", 1620, 600, 760, { a: ramp(l, 1, 0.8), rot: -0.04 });
   };
   S.b0_4 = function (ctx, b, l, tt) {
     L.latar(ctx, tt);

@@ -3,9 +3,10 @@
 ## Pengaturan unggah (wajib)
 - Penonton: **Tidak, video ini tidak dibuat untuk anak-anak**.
 - Konten diubah atau sintetis (AI use): **Tidak** (animasi + rekaman layar terminal; aturan Bu Dewi 17 Des 2026). Baris keterbukaan narasi tetap ada di deskripsi.
-- Layar terminal digambar ulang dari rekaman sesi Claude Code SUNGGUHAN di laptop (Windows, PowerShell). Layar pemasangan disusun dari keluaran asli pemasang resmi (install.ps1 dan `claude install` v2.1.351). Halaman login di browser hanya skema, bukan halaman asli. Tanpa logo; nama Claude Code, GitHub, WhatsApp, dan VS Code hanya teks.
+- Layar terminal digambar ulang dari rekaman sesi Claude Code SUNGGUHAN di laptop (Windows, PowerShell). Layar pemasangan disusun dari keluaran asli pemasang resmi (install.ps1 dan `claude install`); versi Claude Code di rekaman laptop: 2.1.345. Halaman login di browser hanya skema, bukan halaman asli. Tanpa logo; nama Claude Code, GitHub, WhatsApp, dan VS Code hanya teks.
 - Layar akhir: 20 detik terakhir. Separuh bawah layar sengaja dikosongkan. Saran: video D19 "Bisakah Claude Code Dipakai Gratis?" dan Roadmap Software Engineer (R01), plus tombol subscribe.
-- Thumbnail: `thumbnail.jpg` (A) dan `thumbnail_b.jpg` (B) untuk Test & compare. (menyusul setelah rekaman)
+- Thumbnail: `CC01_thumbnail_A.jpg` (judul PEMULA + website jadi) dan `CC01_thumbnail_B.jpg` (prompt terminal + "TANPA NGETIK KODE?") untuk Test & compare.
+- Data pribadi di layar sudah disamarkan: nama pengguna Windows, email, daftar konektor, dan baris jawaban /init yang menyebut aplikasi lain di laptop. Layar /usage hanya bagian atasnya.
 - Harga paket dicek Desember 2026; bila diunggah jauh setelahnya, cek ulang halaman harga.
 
 ## Judul
@@ -27,7 +28,18 @@ Kode website hasil sesi ini:
 https://github.com/listyantidewi1/animasi-informatika/tree/main/bahan-tutorial/claude-code-pemula/hasil
 
 Bab:
-(diisi setelah render)
+0:00 Website pertama dari folder kosong
+1:01 Apa itu Claude Code dan apa yang perlu disiapkan
+3:04 Memasang Claude Code di Windows
+5:40 Membuat folder proyek dan login
+8:23 Mengenal layar dan mode izin
+10:56 Minta rencana dulu dengan plan mode
+12:43 Claude menulis kode, kamu memberi izin
+15:21 Menambah fitur keranjang dan WhatsApp
+17:06 Jangan langsung percaya hasil AI
+18:50 Catatan proyek CLAUDE.md
+20:15 Menyimpan dengan git dan membatalkan dengan /rewind
+22:49 Kuota, tips hemat, dan langkah berikutnya
 
 Yang perlu disiapkan: Windows 10 versi 1809 ke atas atau Windows 11, RAM 4 GB, internet, dan paket Claude berbayar (paket Free tidak termasuk Claude Code; Pro 20 dolar per bulan, dicek Desember 2026). Git for Windows dianjurkan.
 
@@ -51,3 +63,9 @@ claude code tutorial, claude code tutorial indonesia, cara install claude code, 
 
 ## Komentar tersemat
 Sudah berhasil membuat website pertamamu dengan Claude Code? Tulis nama website-mu di bawah. Kalau macet di langkah tertentu (misalnya "claude is not recognized" atau login), tulis pesan galatnya (tanpa email atau kode login) dan di menit ke berapa, nanti kami bantu.
+
+## Short (CC01_Short_Rewind.mp4, 83 detik, vertikal)
+Judul: Hasil AI Terlalu Norak? Begini Cara Membatalkannya dengan Satu Perintah di Claude Code #shorts
+Deskripsi: Claude Code mengganti semua warna website menjadi ungu neon, dan hasilnya terlalu mencolok. Dengan /rewind, kode dan percakapan kembali ke titik sebelum permintaan itu. Tutorial lengkap dari pemasangan sampai website pertama ada di video utama. Narasi memakai suara sintetis ElevenLabs; naskah dan pemeriksaan oleh Bu Dewi.
+Tagar: #shorts #ClaudeCode #tutorialpemula
+Related video: video utama CC01.
