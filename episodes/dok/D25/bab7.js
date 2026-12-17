@@ -56,7 +56,7 @@
     t(ctx, "Alamat lengkap ada di deskripsi.", 960, 860, 38, { weight: 700, color: C.krem2, align: "center", a: ramp(l, at(b, "deskripsi", 8), 0.5) });
   };
   S.b7_7 = function (ctx, b, l, tt) {
-    L.latar(ctx, tt);
+    L.latar(ctx, tt, { rak: false, gelap: 0.1 });
     const tQ = at(b, "Pertanyaan berikutnya", 5), tH = at(b, "dihapus oleh orang", 9), tJ = at(b, "Kalau jawabannya bisa", 13);
     const a1 = 1 - ramp(l, tQ, 0.5);
     ctx.save(); ctx.globalAlpha *= a1;
