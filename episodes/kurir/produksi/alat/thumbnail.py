@@ -47,12 +47,14 @@ d.rectangle((x + 2, y - 30, x + 4, y - 8), fill=(230, 230, 230))  # kursor
 # judul
 def teks_bayang(xy, s, f, isi, bayang=(0, 0, 0, 200), o=5):
     d.text((xy[0] + o, xy[1] + o), s, font=f, fill=bayang); d.text(xy, s, font=f, fill=isi)
-f1 = font("Inter-ExtraBold.otf", 92) if __import__("os").path.exists(F + "Inter-ExtraBold.otf") else font("Inter-Bold.otf", 92)
-teks_bayang((38, 26), "KETIK SENDIRI", f1, (255, 255, 255))
-teks_bayang((38, 124), "GAME 3D INI", f1, (255, 176, 59))
-f2 = font("Inter-Bold.otf", 34); s = "dari folder kosong"; tw = d.textlength(s, font=f2)
-d.rounded_rectangle((40, 236, 40 + tw + 36, 288), 10, fill=(255, 92, 92, 255)); d.text((58, 241), s, font=f2, fill=(255, 255, 255))
-# tagline kecil
+fx = "Inter-ExtraBold.otf" if __import__("os").path.exists(F + "Inter-ExtraBold.otf") else "Inter-Bold.otf"
+import os
+L1, L2 = os.environ.get("L1", "TUTORIAL VIBE CODING"), os.environ.get("L2", "GAME 3D")
+S1, S2 = int(os.environ.get("S1", 64)), int(os.environ.get("S2", 132))
+teks_bayang((38, 22), L1, font(fx, S1), (255, 255, 255), o=4)
+teks_bayang((36, 34 + S1 * 1.05), L2, font(fx, S2), (255, 176, 59))
+f2 = font("Inter-Bold.otf", 30); s = os.environ.get("CHIP", "dari folder kosong"); tw = d.textlength(s, font=f2)
+d.rounded_rectangle((40, 258, 40 + tw + 32, 302), 10, fill=(255, 92, 92, 255)); d.text((56, 261), s, font=f2, fill=(255, 255, 255))
 f3 = font("Inter-SemiBold.otf", 22); s = "Jangan Langsung Percaya Hasil AI"; tw = d.textlength(s, font=f3)
 d.rounded_rectangle((W - tw - 52, H - 54, W - 20, H - 18), 8, fill=(10, 12, 24, 200)); d.text((W - tw - 36, H - 50), s, font=f3, fill=(255, 220, 150))
 img.save(sys.argv[2], quality=92)
