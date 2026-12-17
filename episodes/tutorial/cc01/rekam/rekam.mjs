@@ -93,7 +93,7 @@ async function jalankanPenangan() {
     console.log(`[rekam] penangan "${h.pola}" (${h.kali}/${h.maks})`);
     fs.writeFileSync(`${berkasKeluar}.penangan-${h.nama || h.kali}.txt`, samar(L));
     await tidur(h.jeda ?? 2500);
-    if (h.pilih) { const n = nomorPilihan(h.pilih); if (n) kirim(n); else console.log('[rekam]   pilihan tidak ketemu:', h.pilih); }
+    if (h.pilih) { const n = nomorPilihan(h.pilih); if (n) kirim(n); else { console.log('[rekam]   pilihan tidak ketemu:', h.pilih); for (const t of [].concat(h.cadangan || [])) { kirim(TOMBOL[t] ?? t); await tidur(600); } } }
     if (h.henti) { console.log('[rekam] PENANGAN MINTA BERHENTI:', h.pola); tulis(); process.exit(3); }
     for (const t of [].concat(h.tombol || [])) { kirim(TOMBOL[t] ?? t); await tidur(500); }
     if (h.ketik) { for (const ch of h.ketik) { kirim(ch); await tidur(50); } if (h.enter) { await tidur(600); kirim('\r'); } }
@@ -104,6 +104,8 @@ async function jalankanPenangan() {
 }
 const POLA_IZIN = /Do you want to (proceed|make this edit|create|run|allow|overwrite)|Do you want to /;
 const POLA_SIBUK = /esc to interrupt|esc to cancel/i;
+// Layar pilihan yang menunggu jawaban (persetujuan rencana): dianggap diam supaya langkah berikut bisa memilih.
+const POLA_TUNGGU_PILIHAN = /Would you like to proceed\?/;
 let jumlahIzin = 0;
 
 let izinKe = 0;
@@ -118,7 +120,7 @@ async function tanganiIzin() {
   await tidur(sk.jedaIzin ?? 2500); // beri waktu dialog terlihat di video
   izinKe++;
   if (kebijakanIzin === 'ya') kirim('1');
-  else if (kebijakanIzin === 'ya-lalu-semua') kirim(izinKe === 1 ? '1' : '2');
+  else if (kebijakanIzin === 'ya-lalu-semua') kirim(izinKe === 2 ? '2' : '1'); // pertama "Yes", kedua "izinkan semua edit", sisanya "Yes" (opsi 2 bisa berarti pindah ke auto mode)
   else if (kebijakanIzin === 'ya-semua') kirim('2');
   else kirim('\x1b');
   await tidur(1500);
@@ -130,8 +132,9 @@ async function tungguIdle(diam = 4000, maks = 900000) {
   while (Date.now() - mulai < maks && !selesai) {
     const izin = await tanganiIzin();
     if (izin === 'berhenti') { console.log('[rekam] dialog izin muncul, kebijakan "tanya": lanjut ke langkah berikut'); return 'izin'; }
+    if (antreKontrol.length) { await jalankanKontrol(); continue; }
     const L = layarTeks();
-    if (Date.now() - terakhirData > diam && !POLA_SIBUK.test(L)) return 'idle';
+    if (Date.now() - terakhirData > diam && (!POLA_SIBUK.test(L) || POLA_TUNGGU_PILIHAN.test(L))) return 'idle';
     await tidur(250);
   }
   return 'waktu-habis';
@@ -185,7 +188,7 @@ async function langkah(L) {
     if (L.tunggu === 'teks') { const r = await tungguTeks(L.pola, L.maks); console.log('[rekam]   ->', r ? 'ketemu' : 'TIDAK ketemu'); if (!r && L.wajib) return 'henti'; }
     if (L.jeda && !L.tombol && !L.pilih) await tidur(L.jeda);
     if (L.layar) fs.writeFileSync(`${berkasKeluar}.${L.layar}.txt`, samar(layarTeks()));
-    if (L.salin) salinFolder(sk.cwd || process.cwd(), path.join(path.dirname(path.resolve(berkasKeluar)), 'tahap', L.salin));
+    if (L.salin) salinFolder(sk.salinDari || sk.cwd || process.cwd(), path.join(path.dirname(path.resolve(berkasKeluar)), 'tahap', L.salin));
     tulis();
 }
 
