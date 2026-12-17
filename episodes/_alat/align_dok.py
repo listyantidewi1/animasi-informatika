@@ -15,7 +15,7 @@ for b in script["beats"]:
     out = os.path.join(OUT, b["id"] + ".json"); mp3 = os.path.join(SRC, b["id"] + ".mp3")
     if (os.path.exists(out) and not ULANG) or not os.path.exists(mp3): continue
     for attempt in range(4):
-        r = subprocess.run(["curl", "-s", "-X", "POST", "https://api.elevenlabs.io/v1/forced-alignment", *hdr, "-F", f"file=@{mp3}", "-F", f"text={b['text']}"],
+        r = subprocess.run(["curl", "-s", "-X", "POST", "https://api.elevenlabs.io/v1/forced-alignment", *hdr, "-F", f"file=@{mp3}", "--form-string", f"text={b['text']}"],
                            capture_output=True, text=True, timeout=180)
         try: d = json.loads(r.stdout); words = [[w["text"], round(w["start"], 3), round(w["end"], 3)] for w in d["words"] if w["text"].strip()]; break
         except Exception: words = None
