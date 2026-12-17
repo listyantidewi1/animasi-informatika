@@ -1,0 +1,93 @@
+# Naskah CC01 "Claude Code Tutorial untuk Pemula" (draf 17 Des 2026). Sumber kebenaran sesudah Bu Dewi menyunting = Claude Doc.
+# Beat bertanda "[REKAMAN]" diisi ulang setelah sesi Claude Code sungguhan direkam di laptop (isinya bergantung pada jawaban Claude).
+SEG = ["Kait", "Apa itu Claude Code dan apa yang perlu disiapkan", "Memasang Claude Code di Windows", "Membuat folder proyek dan login",
+       "Mengenal layar dan mode izin", "Minta rencana dulu dengan plan mode", "Claude menulis kode, kamu memberi izin",
+       "Menambah fitur keranjang dan WhatsApp", "Jangan langsung percaya hasil AI", "Catatan proyek CLAUDE.md",
+       "Menyimpan dengan git dan membatalkan dengan rewind", "Kuota, tips hemat, dan langkah berikutnya"]
+B = [
+ # ---------- Bab 0: kait (versi jadi dulu) ----------
+ ("b0_1", "Ini adalah website Warung Bu Tini. Pembeli bisa memilih menu, menambah porsi, melihat total harganya, lalu mengirim pesanan langsung lewat WhatsApp."),
+ ("b0_2", "Website ini tidak saya ketik sendiri. Saya hanya menulis permintaan dalam Bahasa Indonesia, lalu Claude Code membuat file-file-nya di laptop, satu per satu, dan selalu meminta izin dulu sebelum mengubah sesuatu."),
+ ("b0_3", "Setelah menonton video ini, kamu bisa memasang Claude Code di Windows, login, memahami setiap tulisan di layarnya, lalu membuat website pertamamu sendiri dari folder yang masih kosong, walaupun kamu belum pernah memakai terminal."),
+ ("b0_4", "Semua perintah dan prompt yang saya ketik tersedia di GitHub, dan alamatnya selalu tampil di pojok layar. Jadi, siapkan laptopmu, lalu kita mengetik bersama-sama."),
+ # ---------- Bab 1 ----------
+ ("b1_1", "Mungkin kamu sudah pernah memakai Claude di browser. Di sana, Claude menjawab di kotak chat, lalu kamu sendiri yang menyalin kodenya ke dalam file."),
+ ("b1_2", "Claude Code bekerja dengan cara yang berbeda. Ia berjalan di terminal laptopmu, di dalam sebuah folder proyek. Di folder itu, Claude bisa membaca file, membuat file baru, mengubah kode, dan menjalankan perintah, seperti seorang programmer yang duduk di sebelahmu."),
+ ("b1_3", "Karena Claude bisa mengubah isi laptopmu, setiap tindakan yang penting harus melewati izin. Nanti kita akan melihat sendiri bagaimana Claude bertanya dulu sebelum membuat atau mengubah file."),
+ ("b1_4", "Lalu, apa saja yang perlu disiapkan? Pertama, laptop dengan Windows 10 versi 1809 atau yang lebih baru, atau Windows 11, dengan RAM minimal empat gigabyte dan koneksi internet."),
+ ("b1_5", "Kedua, akun Claude yang berbayar, karena paket Free tidak termasuk Claude Code. Paket termurah yang sudah bisa dipakai adalah Pro, seharga dua puluh dolar per bulan, atau tujuh belas dolar per bulan bila dibayar tahunan. Harga ini kami cek pada bulan Desember 2026, jadi periksa lagi di halaman harga resminya."),
+ ("b1_6", "Ketiga, aplikasi Git for Windows. Aplikasi ini sebenarnya tidak wajib, tetapi sangat dianjurkan, karena Claude Code memakainya untuk menjalankan perintah terminal, dan kita juga akan memakai git di bab sepuluh."),
+ ("b1_7", "Sebagai catatan, Claude Code juga tersedia sebagai aplikasi desktop dan sebagai extension di VS Code. Di video ini, kita memakai versi terminal, karena setelah kamu memahami versi ini, versi yang lain akan terasa mudah."),
+ # ---------- Bab 2 ----------
+ ("b2_1", "Mari kita mulai. Tekan tombol Windows, ketik PowerShell, lalu buka aplikasi Windows PowerShell. Kamu tidak perlu membukanya sebagai Administrator."),
+ ("b2_2", "Perhatikan tulisan di depan kursor. Kalau tulisan itu diawali huruf P S, berarti kamu sudah berada di PowerShell. Kalau tidak ada tulisan P S, berarti kamu sedang berada di Command Prompt, dan perintahnya berbeda. Perintah untuk Command Prompt juga ada di GitHub."),
+ ("b2_3", "Sekarang, ketik perintah ini dengan teliti, atau salin saja dari GitHub. Perintahnya adalah irm, alamat claude.ai garis miring install.ps1, garis tegak, lalu iex. Setelah itu, tekan Enter."),
+ ("b2_4", "Perintah ini mengunduh pemasang resmi dari situs Claude, lalu menjalankannya. Selama proses mengunduh, layar akan terlihat diam tanpa tanda kemajuan apa pun. Jadi, tunggu saja sampai muncul tulisan Installation complete."),
+ ("b2_5", "Setelah selesai, Claude Code terpasang di folder pengguna kamu, tepatnya di folder .local, lalu bin. Langkah berikutnya sering terlupa. Tutup jendela PowerShell ini, lalu buka jendela PowerShell yang baru, supaya Windows mengenali perintah claude."),
+ ("b2_6", "Di jendela yang baru, ketik claude --version, lalu tekan Enter. Kalau muncul nomor versi yang diikuti tulisan Claude Code, berarti pemasangan sudah berhasil."),
+ ("b2_7", "Kalau yang muncul justru tulisan claude is not recognized, berarti folder pemasangannya belum masuk ke PATH. Biasanya, masalah ini selesai dengan menutup semua jendela terminal lalu membukanya lagi. Kalau masih gagal, ikuti petunjuk Fix your PATH di dokumentasi resmi, yang tautannya ada di deskripsi."),
+ ("b2_8", "Pengguna macOS dan Linux cukup menjalankan satu perintah curl, yang juga ada di GitHub. Setelah langkah ini, cara pemakaiannya sama persis."),
+ # ---------- Bab 3 ----------
+ ("b3_1", "Claude Code selalu bekerja di dalam sebuah folder. Jadi, kita buat dulu folder kosong untuk website kita dengan perintah mkdir, diikuti alamat C:\\belajar\\warung-bu-tini."),
+ ("b3_2", "Lalu, masuk ke folder itu dengan perintah cd, diikuti alamat folder yang sama. Perhatikan bahwa tulisan di depan kursor sekarang berubah menjadi alamat folder tersebut."),
+ ("b3_3", "Sekarang, ketik claude, lalu tekan Enter. Saat pertama kali dibuka, Claude Code menanyakan tema warna. Pilih dengan tombol panah atas dan bawah, lalu tekan Enter. Di video ini, saya memilih Dark mode."),
+ ("b3_4", "Berikutnya, Claude Code menanyakan cara login. Pilih nomor satu, yaitu akun Claude dengan langganan, karena kita memakai paket Pro."),
+ ("b3_5", "Browser akan terbuka dan menampilkan halaman login Claude. Login dengan akun kamu, lalu klik tombol untuk memberi izin. Kalau browser tidak terbuka sendiri, salin alamat yang tampil di terminal, lalu tempel di browser."),
+ ("b3_6", "Setelah login berhasil, kembali ke terminal. Claude Code lalu bertanya, apakah kamu mempercayai isi folder ini. Pertanyaan ini penting, karena folder yang diunduh dari internet bisa berisi pengaturan yang menjalankan perintah. Folder ini kita buat sendiri dan masih kosong, jadi pilih yes."),
+ ("b3_7", "[REKAMAN] Inilah layar utama Claude Code. Di bagian atas, ada versi Claude Code, nama model yang sedang dipakai, dan alamat folder kerja. Di bagian bawah, ada kotak tempat kita mengetik permintaan."),
+ # ---------- Bab 4 ----------
+ ("b4_1", "Sebelum membuat website, kita berkenalan dulu. Ketik prompt pertama dari GitHub. Prompt ini hanya bertanya, jadi Claude tidak akan mengubah apa pun."),
+ ("b4_2", "Selama Claude bekerja, muncul tulisan esc to interrupt. Artinya, kamu bisa menekan tombol Escape untuk menghentikan Claude kapan saja, misalnya ketika kamu sadar bahwa permintaanmu salah."),
+ ("b4_3", "[REKAMAN] Claude menjawab dalam Bahasa Indonesia, lalu menyebutkan hal-hal yang bisa ia kerjakan di folder ini."),
+ ("b4_4", "Sekarang, coba ketik satu garis miring. Muncul daftar perintah bawaan, misalnya /help untuk bantuan, /model untuk mengganti model, dan /clear untuk memulai percakapan baru. Beberapa perintah ini akan kita pakai nanti."),
+ ("b4_5", "Lalu, perhatikan tulisan kecil di bawah kotak ketik, karena tulisan itu menunjukkan mode izin. Sejak versi 2.1.283, Claude Code dimulai dalam auto mode. Di mode ini, sebuah pemeriksa otomatis menilai setiap tindakan, lalu menjalankan tindakan yang dianggap aman tanpa bertanya."),
+ ("b4_6", "Tekan tombol Shift dan Tab bersamaan untuk berganti mode. Manual mode berarti Claude selalu bertanya sebelum mengubah file atau menjalankan perintah. Accept edits berarti Claude boleh langsung mengubah file. Plan mode berarti Claude hanya membaca dan menyusun rencana, tanpa mengubah apa pun."),
+ ("b4_7", "Untuk belajar, saya menyarankan memakai plan mode lalu manual mode, supaya kamu bisa melihat setiap langkah yang dikerjakan Claude. Setelah terbiasa, kamu bisa memakai mode yang lebih cepat."),
+ # ---------- Bab 5 ----------
+ ("b5_1", "Tekan Shift dan Tab sampai muncul tulisan plan mode on. Lalu, ketik prompt kedua. Prompt ini cukup panjang, jadi silakan jeda video dan salin dari GitHub."),
+ ("b5_2", "Perhatikan cara menulis prompt ini. Kita menyebutkan untuk siapa website ini dibuat, apa saja isinya, teknologi yang dipakai, nama file-nya, dan syaratnya, yaitu rapi di layar HP. Semakin jelas permintaanmu, semakin sedikit hal yang harus ditebak oleh Claude."),
+ ("b5_3", "[REKAMAN] Karena sedang berada di plan mode, Claude hanya memeriksa folder dan menyusun rencana. Belum ada satu file pun yang dibuat."),
+ ("b5_4", "[REKAMAN] Rencananya berisi struktur halaman, daftar menu contoh, warna, dan cara membuat tombol WhatsApp."),
+ ("b5_5", "Bacalah rencana ini sebelum menyetujuinya. Kalau ada yang tidak sesuai, misalnya jumlah menu atau warnanya, pilih opsi untuk terus merencanakan, lalu tulis koreksimu. Mengubah rencana jauh lebih murah daripada mengubah kode yang sudah jadi."),
+ # ---------- Bab 6 ----------
+ ("b6_1", "Rencananya sudah sesuai, jadi kita setujui. Saya memilih opsi untuk menyetujui setiap perubahan secara manual, supaya kita bisa melihat bagaimana Claude meminta izin."),
+ ("b6_2", "Claude menampilkan isi file yang akan dibuat, lalu bertanya, Do you want to create index.html? Pilihan nomor satu berarti ya, hanya untuk kali ini. Pilihan nomor dua berarti ya, dan izinkan semua perubahan file selama sesi ini. Pilihan nomor tiga berarti tidak, lalu kamu bisa memberi tahu Claude apa yang harus diubah."),
+ ("b6_3", "Untuk file pertama, saya memilih nomor satu. Untuk file berikutnya, saya memilih nomor dua, karena saya sudah membaca rencananya dan ingin Claude bekerja lebih cepat."),
+ ("b6_4", "[REKAMAN] Dalam beberapa menit, Claude membuat tiga file, yaitu index.html, style.css, dan script.js, lalu menuliskan ringkasan pekerjaannya."),
+ ("b6_5", "Sekarang, kita lihat hasilnya. Ketik prompt ketiga, yaitu buka index.html di browser. Claude akan menjalankan perintah untuk membuka file itu. Karena ini adalah perintah terminal, Claude meminta izin lagi."),
+ ("b6_6", "[REKAMAN] Inilah website pertama kita. Ada nama warung, jam buka, daftar menu dengan harga, alamat, dan tombol WhatsApp."),
+ ("b6_7", "Untuk melihat tampilan di HP, tekan F12 di browser, lalu tekan Ctrl, Shift, dan M. Tampilannya berubah menjadi selebar layar HP, sehingga kita bisa memeriksa apakah semua bagian masih rapi."),
+ # ---------- Bab 7 ----------
+ ("b7_1", "Website kita sudah tampil, tetapi pembeli belum bisa memesan lebih dari satu menu. Jadi, kita tambahkan fitur keranjang. Ketik prompt keempat."),
+ ("b7_2", "Perhatikan bagian terakhir prompt ini. Kita meminta nomor WhatsApp disimpan di satu variabel, dengan nomor contoh yang berisi angka nol. Nanti, ganti nomor ini dengan nomor warungmu sendiri, dan jangan memakai nomor milik orang lain untuk percobaan."),
+ ("b7_3", "[REKAMAN] Claude membaca file yang sudah ada lebih dulu, lalu mengubah ketiga file tersebut. Karena tadi kita sudah mengizinkan semua perubahan file, kali ini Claude tidak bertanya lagi."),
+ ("b7_4", "[REKAMAN] Sekarang setiap menu punya tombol tambah dan kurang. Jumlah porsi dan total harga langsung berubah di bagian bawah layar."),
+ ("b7_5", "Tombol pesan membuka alamat wa.me, yang diikuti nomor dan isi pesan. Di HP, alamat ini langsung membuka aplikasi WhatsApp dengan pesan yang sudah terisi."),
+ # ---------- Bab 8 ----------
+ ("b8_1", "Website ini terlihat sudah bekerja. Tetapi, terlihat bekerja belum tentu benar. Sebelum website dipakai oleh pembeli sungguhan, kita perlu mengujinya."),
+ ("b8_2", "Cara paling sederhana adalah mencoba sendiri hal-hal yang aneh, misalnya menekan tombol kurang berkali-kali, atau menambah lalu mengurangi menu yang sama sampai habis."),
+ ("b8_3", "Kita juga bisa meminta Claude memeriksa kodenya sendiri, dengan pertanyaan yang spesifik. Ketik prompt kelima."),
+ ("b8_4", "[REKAMAN] Claude membaca ulang script.js, lalu menjelaskan temuannya satu per satu dengan bahasa sederhana."),
+ ("b8_5", "[REKAMAN] Ringkasan temuan dan perbaikan Claude."),
+ ("b8_6", "Ingat, Claude bisa keliru, dan Claude juga bisa terlalu yakin. Jadi, setelah Claude bilang sudah diperbaiki, coba lagi sendiri di browser."),
+ # ---------- Bab 9 ----------
+ ("b9_1", "Setiap kali kamu membuka Claude Code, Claude memulai dari nol dan tidak ingat percakapan sebelumnya. Supaya Claude langsung memahami proyek ini, kita bisa membuat file catatan bernama CLAUDE.md."),
+ ("b9_2", "Ketik /init, lalu tekan Enter. Claude membaca semua file di folder ini, lalu menulis ringkasan proyek, cara menjalankannya, dan aturan yang penting."),
+ ("b9_3", "[REKAMAN] Isi CLAUDE.md yang ditulis Claude."),
+ ("b9_4", "Kamu boleh mengubah file ini sendiri, misalnya dengan menambahkan aturan bahwa semua teks website memakai Bahasa Indonesia. File ini dibaca otomatis setiap kali Claude Code dibuka di folder ini."),
+ # ---------- Bab 10 ----------
+ ("b10_1", "Sebelum mencoba perubahan yang besar, sebaiknya kita menyimpan pekerjaan dengan git. Git mencatat setiap versi file, sehingga kita bisa kembali ke versi lama kapan saja. Ketik prompt keenam."),
+ ("b10_2", "[REKAMAN] Claude menjalankan beberapa perintah git, dan setiap perintah meminta izin lebih dulu."),
+ ("b10_3", "Sekarang, kita coba sebuah perubahan yang ternyata tidak kita sukai. Ketik prompt ketujuh, yaitu ganti semua warna website menjadi ungu neon dengan latar hitam."),
+ ("b10_4", "[REKAMAN] Hasilnya seperti ini."),
+ ("b10_5", "Ternyata hasilnya terlalu mencolok. Untuk membatalkannya, ketik /rewind. Claude Code menampilkan daftar pesan kita. Pilih pesan yang berisi permintaan ganti warna, lalu pilih opsi untuk mengembalikan kode dan percakapan."),
+ ("b10_6", "[REKAMAN] Warna website kembali seperti semula, dan percakapan kembali ke titik sebelum permintaan itu."),
+ ("b10_7", "Kamu juga bisa membuka menu ini dengan menekan Escape dua kali. Perlu diingat, rewind hanya mengembalikan file yang pernah diubah lewat alat edit Claude. File yang hanya diubah oleh perintah terminal tidak ikut dikembalikan. Karena itu, git tetap menjadi jaring pengaman yang utama."),
+ # ---------- Bab 11 ----------
+ ("b11_1", "Terakhir, ketik /usage untuk melihat pemakaian kuota. Setiap paket punya batas pemakaian yang di-reset secara berkala, dan perintah ini menunjukkan seberapa banyak kuota yang sudah terpakai."),
+ ("b11_2", "Ada beberapa cara untuk menghemat kuota. Pertama, tulis prompt yang jelas sejak awal. Kedua, ketik /clear ketika berganti ke pekerjaan yang tidak berhubungan, supaya Claude tidak membawa percakapan lama yang panjang. Ketiga, minta rencana dulu untuk pekerjaan yang besar."),
+ ("b11_3", "Untuk keluar dari Claude Code, ketik /exit. Besok, kalau kamu ingin melanjutkan, buka folder yang sama, lalu ketik claude -c untuk meneruskan percakapan terakhir."),
+ ("b11_4", "Mari kita ulangi langkah-langkahnya. Pasang dengan satu perintah, buat folder, login, minta rencana di plan mode, setujui perubahan dengan teliti, uji hasilnya sendiri, simpan dengan git, dan pakai rewind bila perlu."),
+ ("b11_5", "Supaya website ini bisa dibuka oleh orang lain lewat internet, website perlu di-hosting, dan caranya akan kita bahas di video lain. Di video berikutnya, kita juga akan membahas skills, hooks, dan MCP, supaya Claude Code bisa bekerja lebih otomatis."),
+ ("b11_6", "Kalau kamu berhasil membuat website pertamamu, tulis nama website-mu di kolom komentar. Sebagai keterbukaan, narasi video ini memakai suara sintetis, sedangkan rekaman layarnya adalah sesi Claude Code sungguhan."),
+]
