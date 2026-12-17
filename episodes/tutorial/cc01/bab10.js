@@ -1,2 +1,33 @@
-/* CC01 bab 10 — adegan menyusul setelah rekaman laptop. */
-(function (g) { const K = g.Kiko, L = K.cc; const S = {}; L.reg(10, S); })(typeof window !== "undefined" ? window : globalThis);
+/* CC01 bab 10 — git (prompt 6, tiap perintah minta izin), perubahan yang tidak disukai (prompt 7 ungu neon), /rewind
+   (pilih pesan, kembalikan kode dan percakapan), Esc dua kali, batas rewind: file yang diubah lewat perintah terminal tidak ikut. */
+(function (g) {
+  const K = g.Kiko, D = K.dok, L = K.cc, C = L.C, L19 = K.d19;
+  const { clamp, lerp } = D, ramp = L19.ramp, at = L.at, t = L.t;
+  const S = {};
+  S.b10_1 = L.adegan({ m0: "b10_git", lama: 6, mulai: "Ketik prompt keenam.", prompt: ["Prompt 6", L.PR[6], "prompt keenam.", 1180, 560, 700, 26],
+    catatan: [["git mencatat setiap versi file", "Git mencatat", null]], belum: "prompt 6 (rekaman laptop)" });
+  S.b10_2 = L.adegan({ m0: "b10_git", m1: "b10_ungu", dari: /esc to interrupt/i, g0: -0.5, sorot: [[/Do you want to proceed/i, "meminta izin", null]],
+    catatan: [["git init · git add · git commit", "beberapa perintah git", null]], belum: "Claude menjalankan git (rekaman laptop)" });
+  S.b10_3 = L.adegan({ m0: "b10_ungu", lama: 6, mulai: "Ketik prompt ketujuh,", prompt: ["Prompt 7", L.PR[7], "prompt ketujuh,", 1180, 560, 700, 30],
+    catatan: [["Percobaan: perubahan yang nanti dibatalkan", "tidak kita sukai.", "#FFE1C7"]], belum: "prompt 7 (rekaman laptop)" });
+  S.b10_4 = function (ctx, b, l, tt) { L.latar(ctx, tt); L.web(ctx, "web_ungu", 230, 110, 1300, 860, { a: ramp(l, 0.1, 0.4), gulir: lerp(0, 500, ramp(l, 1, 4)) });
+    L.catatan(ctx, "Terlalu mencolok…", 1560, 220, { a: ramp(l, 1.5, 0.5), w: 300, size: 32, warna: "#F3D9F2" }); };
+  S.b10_5 = L.adegan({ m0: "b10_rewind", m1: "b11_usage", sampai: /Restore code and conversation/i, g1: 0.6, mulai: "ketik /rewind.", tuts: [[["/rewind"], "ketik /rewind."]],
+    sorot: [[/ungu neon/i, "Pilih pesan", "rgba(220,150,255,0.55)"], [/Restore code and conversation/i, "mengembalikan kode", null]],
+    catatan: [["Pilih pesan yang ingin dibatalkan", "Pilih pesan", null], ["Restore code and conversation", "mengembalikan kode", "#D8F0DF"]], belum: "/rewind (rekaman laptop)" });
+  S.b10_6 = function (ctx, b, l, tt) { L.latar(ctx, tt); const u = ramp(l, 1, 0.8);
+    L.web(ctx, "web_ungu", 160, 160, 760, 620, { a: 1 - u * 0.5 }); L.web(ctx, "web_kembali", 1000, 160, 760, 620, { a: ramp(l, 0.6, 0.5) });
+    L.panahTangan(ctx, 880, 860, 1100, 860, ramp(l, 0.8, 0.6), { lengkung: 30, warna: C.hijau }); t(ctx, "/rewind", 990, 950, 34, { mono: true, weight: 800, color: C.hijau, align: "center", a: ramp(l, 1, 0.4) }); };
+  S.b10_7 = function (ctx, b, l, tt) {
+    L.latar(ctx, tt);
+    const tE = at(b, "Escape dua kali.", 3), tH = at(b, "hanya mengembalikan", 6), tT = at(b, "perintah terminal", 11), tG = at(b, "jaring pengaman", 18);
+    L.tuts(ctx, ["Esc", "Esc"], 600, 260, { a: ramp(l, tE - 0.5, 0.4), tekan: (l > tE && l < tE + 0.25) || (l > tE + 0.4 && l < tE + 0.65) ? 1 : 0, align: "center" });
+    t(ctx, "= buka menu rewind", 980, 275, 36, { weight: 700, color: C.tinta2, a: ramp(l, tE, 0.4) });
+    const kol = (x, j, s, ok, t0) => { const p = L19.pop(l, t0); if (p.a <= 0) return; ctx.save(); ctx.globalAlpha *= p.a; ctx.translate(x, 400); ctx.fillStyle = "#FFFFFF"; ctx.shadowColor = "rgba(60,40,10,0.2)"; ctx.shadowBlur = 16; ctx.fillRect(0, 0, 640, 300); ctx.shadowColor = "transparent";
+      t(ctx, ok ? "✓" : "✗", 40, 100, 80, { weight: 900, color: ok ? C.hijau : C.merah }); t(ctx, j, 140, 90, 38, { weight: 800 }); L19.para(ctx, s, 140, 160, 30, 460, { weight: 600, color: C.tinta2 }); ctx.restore(); };
+    kol(260, "Ikut dikembalikan", "file yang diubah lewat alat edit Claude", true, tH);
+    kol(1000, "Tidak ikut", "file yang hanya diubah oleh perintah terminal", false, tT);
+    L.catatan(ctx, "Jaring pengaman utama tetap git.", 700, 780, { a: ramp(l, tG - 0.5, 0.5), w: 560, size: 40, warna: "#D8F0DF" });
+  };
+  L.reg(10, S);
+})(typeof window !== "undefined" ? window : globalThis);

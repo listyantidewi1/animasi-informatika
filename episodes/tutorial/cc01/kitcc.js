@@ -12,6 +12,7 @@
     selotip: "rgba(240,228,180,0.78)", term: "#0C0C0C", termBar: "#202020", termTab: "#2B2B2B", stabilo: "rgba(255,226,92,0.55)"
   };
   const L = K.cc = Object.assign(Object.create(L19), { C, MONO });
+  const ramp = L19.ramp, at = (b, ph, d) => L.at(b, ph, d);
   const t = (ctx, s, x, y, size, o = {}) => L19.t(ctx, s, x, y, size, Object.assign({ color: C.tinta }, o));
   L.t = t;
   L.reg = (seg, S) => { K.SCENES["cc_b" + seg] = function (ctx, b, l, tt, TL) { D.vig = 0.05; const f = S[b.id]; if (f) f(ctx, b, l, tt, TL); else L.latar(ctx, tt); }; };
@@ -193,7 +194,7 @@
 
   // ---------- jendela terminal pada tata letak baku (terminal kiri, kolom catatan kanan 1560-1880) ----------
   L.TX = 170; L.TY = 78; L.TF = 22;
-  L.term = (ctx, Ld, ct, o = {}) => L.terminal(ctx, Ld, ct, Object.assign({ x: L.TX, y: L.TY, font: L.TF }, o));
+  L.term = (ctx, Ld, ct, o = {}) => !Ld ? L.belum(ctx, o.belum || "rekaman laptop menyusul", o) : L.terminal(ctx, Ld, ct, Object.assign({ x: L.TX, y: L.TY, font: L.TF }, o));
 
   // ---------- tombol keyboard ----------
   // keys: ["Shift", "Tab"]; tekan: 0..1 (1 = sedang ditekan)
@@ -301,6 +302,43 @@
   L.gelembungChat = function (ctx, baris, x, y, w, o = {}) { const a = o.a == null ? 1 : o.a; if (a <= 0.01) return; const sz = o.size || 26, lh = sz * 1.35, h = baris.length * lh + 40;
     ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = "#DCF8C6"; ctx.shadowColor = "rgba(0,0,0,0.15)"; ctx.shadowBlur = 10; ctx.beginPath(); ctx.roundRect(x, y, w, h, 16); ctx.fill(); ctx.shadowColor = "transparent";
     baris.forEach((s, i) => t(ctx, s, x + 22, y + 20 + sz + i * lh - 4, sz, { weight: i === 0 ? 700 : 500, color: "#1F2D1F", fit: w - 40 })); ctx.restore(); return h; };
+
+
+  // ---------- rentang rekaman "utama" antara dua tanda (nama tanda atau detik); m1 null = sampai tanda berikutnya ----------
+  L.rentang = function (Ld, m0, m1) { if (!Ld) return [0, 1]; const T = Ld.tanda || {}, v = m => typeof m === "number" ? m : T[m];
+    const c0 = v(m0) != null ? v(m0) : 0; let c1 = m1 != null ? v(m1) : null;
+    if (c1 == null) { const nx = Object.values(T).filter(x => x > c0 + 0.01).sort((a, b) => a - b)[0]; c1 = nx != null ? nx : Ld.durasi; }
+    return [c0, c1]; };
+  // sorot baris yang cocok pola pada waktu ct dengan stabilo
+  L.stabiloBaris = function (ctx, T, Ld, ct, pola, u, o = {}) { if (!Ld || u <= 0.01) return -1; const r = L.barisDi(Ld, ct, pola); if (r < 0) return r; const p = L.sel(T, r + (o.dr || 0));
+    ctx.save(); ctx.globalAlpha *= u * 0.5; ctx.fillStyle = o.warna || C.stabilo; ctx.fillRect(p.x - 6, p.y - 2, (o.n || 96) * T.cw, (o.baris || 1) * T.ch + 4); ctx.restore(); return r; };
+
+
+  // ---------- teks prompt (sama persis dengan bahan-tutorial/claude-code-pemula/PROMPT.md) ----------
+  L.PR = {"1": "Halo! Saya baru pertama kali memakai Claude Code. Folder ini masih kosong. Jelaskan dengan singkat apa saja yang bisa kamu lakukan di folder ini, dalam Bahasa Indonesia.", "2": "Saya ingin membuat website satu halaman untuk Warung Bu Tini, warung nasi rumahan di dekat sekolah. Isinya: bagian pembuka berisi nama warung, slogan singkat, dan jam buka (Senin sampai Sabtu, pukul 07.00 sampai 15.00); daftar 6 menu beserta harganya dalam rupiah; alamat warung; dan tombol untuk memesan lewat WhatsApp. Pakai HTML, CSS, dan JavaScript biasa tanpa framework, dalam tiga file: index.html, style.css, dan script.js, supaya bisa dibuka langsung di browser tanpa instalasi apa pun. Tampilannya harus rapi di layar HP. Buat rencananya dulu dan jelaskan dengan bahasa sederhana.", "3": "Buka index.html di browser.", "4": "Tambahkan fitur keranjang pesanan. Setiap menu punya tombol Tambah dan Kurang. Di bagian bawah layar tampil jumlah porsi dan total harga. Tombol Pesan lewat WhatsApp membuka WhatsApp dengan pesan berisi daftar pesanan dan totalnya. Simpan nomor WhatsApp di satu variabel di bagian atas script.js dengan nilai contoh 6280000000000, supaya mudah diganti.", "5": "Sebelum saya pakai, periksa script.js. Apakah total harga tetap benar kalau menu yang sama ditambah lalu dikurangi sampai nol? Apakah tombol Kurang bisa membuat jumlah menjadi minus? Jelaskan temuanmu dengan bahasa sederhana, lalu perbaiki kalau ada yang salah.", "6": "Simpan pekerjaan ini dengan git. Buat repository git baru di folder ini, lalu buat commit pertama dengan pesan dalam Bahasa Indonesia.", "7": "Ganti semua warna website menjadi ungu neon dengan latar hitam."};
+  // ---------- adegan baku dari rekaman "utama" ----------
+  // o: m0/m1 (tanda atau detik), dari (regex: mulai dari tampilan pertama pola sesudah m0), sampai (regex), mulai (frasa narasi),
+  //    lama (detik tampil; bawaan sampai akhir ucapan), catatan [[teks, frasa, warna]], prompt [label, teks, frasa], web [nama, frasa, "hp"],
+  //    sorot [[regex, frasa, warna]], tuts [[keys, frasa]], belum (teks cadangan)
+  L.adegan = function (o) { return function (ctx, b, l, tt) {
+    L.latar(ctx, tt); const Ld = L.layar("utama"); let [c0, c1] = L.rentang(Ld, o.m0, o.m1);
+    if (o.dari && Ld) c0 = L.cari(Ld, o.dari, c0, c0); if (o.sampai && Ld) c1 = L.cari(Ld, o.sampai, c0, c1); c0 += o.g0 || 0; c1 += o.g1 || 0;
+    const t0 = o.mulai ? at(b, o.mulai, 0.5) : 0.3, d = o.lama || Math.max(2, D.speechEnd(b) - t0 - 0.3);
+    const web = o.web, tw = web ? at(b, web[1], d * 0.6) : Infinity, geser = web ? ramp(l, tw - 0.4, 0.7) : 0;
+    ctx.save(); if (geser > 0) { ctx.globalAlpha *= 1 - 0.75 * geser; }
+    const T = L.cuplik(ctx, Ld, c0, c1, l, t0, d, { w: 1360, tt, belum: o.belum || "rekaman laptop menyusul" });
+    const ct = Ld ? L.peta(l - t0, c0, c1, d, o.mode) : 0;
+    (o.sorot || []).forEach(([re, fr, w]) => { const u = ramp(l, at(b, fr, 1), 0.5); if (Ld) L.stabiloBaris(ctx, T, Ld, ct, re, u, { warna: w }); });
+    ctx.restore();
+    if (web) { if (web[2] === "hp") L.webHp(ctx, web[0], 900, 560, 900, { a: geser, gulir: lerp(0, 600, ramp(l, tw + 0.6, 6)) });
+      else L.web(ctx, web[0], 230, 110, 1300, 860, { a: geser, gulir: lerp(0, web[3] || 700, ramp(l, tw + 0.8, Math.max(2, b.dur - tw - 2))) }); }
+    if (o.prompt) { const tp = at(b, o.prompt[2] || "prompt", 1); L.kartuPrompt(ctx, o.prompt[0], o.prompt[1], o.prompt[3] || 1180, o.prompt[4] || 520, o.prompt[5] || 700, { a: ramp(l, tp - 0.5, 0.5) * (1 - geser), size: o.prompt[6] || 24 });
+      L.salin(ctx, o.prompt[0], ramp(l, tp, 0.5)); }
+    (o.tuts || []).forEach(([k, fr], i) => { const tk = at(b, fr, 1); L.tuts(ctx, k, KX + 150, 260 + i * 120, { a: ramp(l, tk - 0.3, 0.4), tekan: l > tk && l < tk + 0.4 ? 1 : 0, align: "center", size: 30 }); });
+    let y = (o.tuts || []).length ? 260 + o.tuts.length * 120 : 200;
+    (o.catatan || []).forEach(([s, fr, w]) => { const h = L.catatan(ctx, s, KX - 40, y, { a: ramp(l, at(b, fr, 1), 0.5), w: 320, size: s.length > 60 ? 24 : 27, warna: w }); y += (h || 160) + 40; });
+  }; };
+  const KX = 1565;
 
   // ---------- pemetaan waktu: waktu adegan l (detik) -> waktu rekaman ----------
   // seg = [c0, c1] waktu rekaman; durasi tampil d detik; mode "nyata" (1x lalu tahan) atau "pas" (dipadatkan agar pas d)

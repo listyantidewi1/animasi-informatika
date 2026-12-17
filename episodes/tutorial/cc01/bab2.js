@@ -64,10 +64,10 @@
     const Ldu = U(), asli = Ldu && Ldu.tanda && Ldu.tanda.b2_versi != null, Ld = asli ? Ldu : L.layar("versi_sintetis");
     const c0 = asli ? Ldu.tanda.b2_versi : L.tanda(Ld, "ketik", 1.2), c1 = asli ? c0 + 3 : L.tanda(Ld, "selesai", 4.4);
     const tK = at(b, "ketik claude --version,", 1.5), tV = at(b, "nomor versi", 7);
-    const T = L.cuplik(ctx, Ld, c0, c1 + 0.3, l, tK, Math.max(3, tV - tK), { w: 1360, tt, x: L.TX + 40, y: L.TY + 30 });
+    const rr = Ld ? Math.max(0, L.snapAt(Ld, c1 + 0.3)[2] - 2) : 5, zu = ramp(l, tK - 0.8, 0.8);
+    const T = L.cuplik(ctx, Ld, c0, c1 + 0.3, l, tK, Math.max(3, tV - tK), { w: 1360, tt, x: L.TX + 40, y: L.TY + 30, zoom: { r0: rr, r1: rr + 2, z: 1.7, u: zu, c: 26 } });
     L.kartuPrompt(ctx, "Ketik", "claude --version", KX - 40, 220, 330, { a: ramp(l, tK - 0.4, 0.5), size: 34 });
-    if (l > tV) { const r = L.barisDi(Ld, c1 + 0.3, /\(Claude Code\)/); if (r >= 0) { const p = L.sel(T, r); L.lingkar(ctx, p.x + 11 * T.cw, p.y + 13, 12 * T.cw, 28, ramp(l, tV, 0.6), { warna: C.hijau }); } }
-    L.lencana(ctx, "berhasil terpasang", KX + 120, 560, { a: ramp(l, tV + 2, 0.4), warna: C.hijau, align: "center", size: 28 });
+        L.lencana(ctx, "berhasil terpasang", KX + 120, 560, { a: ramp(l, tV + 2, 0.4), warna: C.hijau, align: "center", size: 28 });
   };
   S.b2_7 = function (ctx, b, l, tt) {
     L.latar(ctx, tt);

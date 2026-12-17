@@ -1,2 +1,40 @@
-/* CC01 bab 7 — adegan menyusul setelah rekaman laptop. */
-(function (g) { const K = g.Kiko, L = K.cc; const S = {}; L.reg(7, S); })(typeof window !== "undefined" ? window : globalThis);
+/* CC01 bab 7 — prompt 4: keranjang + pesan WhatsApp (nomor contoh berisi nol, ganti dengan nomor warungmu), Claude membaca lalu
+   mengubah tiga file tanpa bertanya (izin semua edit), hasil di browser, alamat wa.me. */
+(function (g) {
+  const K = g.Kiko, D = K.dok, L = K.cc, C = L.C, L19 = K.d19;
+  const { clamp, lerp } = D, ramp = L19.ramp, at = L.at, t = L.t;
+  const S = {};
+  S.b7_1 = L.adegan({ m0: "b7_p4", lama: 6, mulai: "Ketik prompt keempat.", prompt: ["Prompt 4", L.PR[4], "prompt keempat.", 170, 560, 1360, 28],
+    catatan: [["Pembeli ingin memesan lebih dari satu menu", "belum bisa memesan", null]], belum: "prompt 4 (rekaman laptop)" });
+  S.b7_2 = function (ctx, b, l, tt) {
+    L.latar(ctx, tt);
+    const tV = at(b, "satu variabel,", 4), tN = at(b, "angka nol.", 7), tG = at(b, "ganti nomor ini", 9), tJ = at(b, "jangan memakai", 13);
+    L.kartuPrompt(ctx, "Prompt 4", L.PR[4], 200, 170, 1180, { size: 29 });
+    ctx.save(); ctx.globalAlpha *= ramp(l, tV, 0.5); ctx.fillStyle = "#1E1E1E"; ctx.beginPath(); ctx.roundRect(200, 640, 1180, 120, 12); ctx.fill();
+    t(ctx, "script.js", 230, 680, 22, { mono: true, weight: 600, color: "#8A8A8A" });
+    t(ctx, "const NOMOR_WA = \"6280000000000\";", 230, 734, 36, { mono: true, weight: 600, color: "#D4D4D4" }); ctx.restore();
+    L.garisBawah(ctx, 760, 1080, 750, ramp(l, tN, 0.6), { warna: C.kuning });
+    L.catatan(ctx, "Nomor contoh. Ganti dengan nomor warungmu sendiri.", 1460, 600, { a: ramp(l, tG, 0.5), w: 320, size: 27 });
+    L.catatan(ctx, "Jangan pakai nomor orang lain untuk percobaan!", 1460, 820, { a: ramp(l, tJ, 0.5), w: 320, size: 27, warna: "#FFD9CF" });
+    t(ctx, "(nama variabel mengikuti kode buatan Claude)", 790, 800, 22, { weight: 600, color: C.tinta2, align: "center", a: ramp(l, tV + 1, 0.5) });
+  };
+  S.b7_3 = L.adegan({ m0: "b7_p4", m1: "b8_p5", dari: /esc to interrupt/i, g0: -0.5, belum: "Claude mengubah tiga file (rekaman laptop)",
+    catatan: [["Membaca file yang ada dulu, baru mengubah", "membaca file", null], ["Tidak bertanya lagi: tadi kita pilih nomor 2", "tidak bertanya lagi.", "#DCE8F7"]] });
+  S.b7_4 = function (ctx, b, l, tt) {
+    L.latar(ctx, tt);
+    L.web(ctx, "web_t2", 160, 110, 1060, 860, { a: ramp(l, 0.1, 0.5), gulir: lerp(0, 500, ramp(l, 1, 5)) });
+    L.webHp(ctx, "web_t2_hp", 1500, 560, 860, { a: ramp(l, 1, 0.6), rot: 0.02, gulir: 0 });
+    L.catatan(ctx, "Tambah / Kurang → porsi dan total berubah", 1290, 900, { a: ramp(l, at(b, "Jumlah porsi", 4), 0.5), w: 400, size: 26 });
+  };
+  S.b7_5 = function (ctx, b, l, tt) {
+    L.latar(ctx, tt);
+    const tA = at(b, "alamat wa.me,", 2.5), tI = at(b, "isi pesan.", 5), tH = at(b, "Di HP,", 7);
+    L.kartuPrompt(ctx, "Alamat yang dibuka tombol Pesan", "https://wa.me/6280000000000?text=Halo%20Bu%20Tini%2C%20saya%20pesan%3A%20…", 200, 220, 1560, { a: ramp(l, tA - 0.5, 0.5), size: 30 });
+    L.garisBawah(ctx, 240, 640, 380, ramp(l, tA, 0.5), { warna: C.biru }); L.garisBawah(ctx, 660, 900, 380, ramp(l, tA + 1, 0.5), { warna: C.kuning }); L.garisBawah(ctx, 920, 1660, 380, ramp(l, tI, 0.5), { warna: C.hijau });
+    t(ctx, "alamat", 440, 430, 28, { weight: 700, color: C.biru, align: "center", a: ramp(l, tA, 0.5) }); t(ctx, "nomor", 780, 430, 28, { weight: 700, color: C.jingga, align: "center", a: ramp(l, tA + 1, 0.5) });
+    t(ctx, "isi pesan (huruf khusus disandikan)", 1290, 430, 28, { weight: 700, color: C.hijau, align: "center", a: ramp(l, tI, 0.5) });
+    L.gelembungChat(ctx, ["Halo Bu Tini, saya pesan:", "…daftar pesanan…", "Total: Rp…"], 700, 560, 520, { a: ramp(l, tH, 0.5), size: 30 });
+    t(ctx, "Di HP: aplikasi chat terbuka dengan pesan sudah terisi", 960, 860, 32, { weight: 700, color: C.tinta2, align: "center", a: ramp(l, tH + 0.5, 0.5) });
+  };
+  L.reg(7, S);
+})(typeof window !== "undefined" ? window : globalThis);
