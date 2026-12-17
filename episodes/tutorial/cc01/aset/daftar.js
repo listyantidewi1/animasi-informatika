@@ -1,1 +1,1 @@
-(function (g) { g.Kiko.ccAset = []; })(typeof window !== 'undefined' ? window : globalThis);
+(function (g) { g.Kiko.ccAset = ["web_t1", "web_t1_hp", "web_t2", "web_t2_hp", "web_t2_hp_keranjang", "web_akhir", "web_akhir_hp", "web_hp_keranjang", "web_ungu", "web_ungu_hp", "web_kembali", "web_kembali_hp"]; })(typeof window !== 'undefined' ? window : globalThis);

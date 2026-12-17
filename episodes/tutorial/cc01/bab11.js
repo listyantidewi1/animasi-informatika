@@ -2,9 +2,17 @@
 (function (g) {
   const K = g.Kiko, D = K.dok, L = K.cc, C = L.C, L19 = K.d19;
   const { clamp, lerp } = D, ramp = L19.ramp, at = L.at, t = L.t;
-  const S = {};
-  S.b11_1 = L.adegan({ m0: "b11_usage", m1: "b11_keluar", mulai: "ketik /usage", tuts: [[["/usage"], "ketik /usage"]],
-    catatan: [["Batas pemakaian di-reset berkala", "di-reset", null]], belum: "/usage (rekaman laptop)" });
+  const S = {}, KX = 1565;
+  // rekaman: 640.8 /usage; 641.6 layar Usage (atasnya saja yang ditampilkan: sesi dan mingguan)
+  S.b11_1 = function (ctx, b, l, tt) {
+    L.latar(ctx, tt);
+    const Ld = L.layar("utama"), tU = at(b, "ketik /usage", 1), tS = at(b, "Batas sesi", 6), tM = at(b, "batas mingguan", 9), tB = at(b, "Bilahnya", 13);
+    const T = L.term(ctx, Ld, 641.7, { w: 1360, tt, zoom: { r0: 3, r1: 11, z: 1.6, u: 1, c: 30 } });
+    L.tuts(ctx, ["/usage"], KX + 150, 260, { a: ramp(l, tU - 0.3, 0.4), align: "center" });
+    L.catatan(ctx, "Sesi: reset tiap 5 jam", KX - 40, 400, { a: ramp(l, tS, 0.5), w: 320, size: 28 });
+    L.catatan(ctx, "Mingguan: reset tiap 7 hari", KX - 40, 600, { a: ramp(l, tM, 0.5), w: 320, size: 28, warna: "#DCE8F7" });
+    L.catatan(ctx, "Bilah = persen kuota terpakai", KX - 40, 800, { a: ramp(l, tB, 0.5), w: 320, size: 26, warna: "#D8F0DF" });
+  };
   S.b11_2 = function (ctx, b, l, tt) {
     L.latar(ctx, tt);
     t(ctx, "Tips hemat kuota", 300, 220, 58, { weight: 800 });
@@ -12,7 +20,8 @@
       const p = L19.pop(l, at(b, fr, 3 + i * 5) - 0.2); if (p.a <= 0) return; ctx.save(); ctx.globalAlpha *= p.a; ctx.translate(300, 360 + i * 170);
       t(ctx, String(i + 1), 0, 60, 100, { weight: 900, color: C.jingga }); t(ctx, s, 110, 50, 48, { weight: 700, mono: false }); ctx.restore(); });
   };
-  S.b11_3 = L.adegan({ m0: "b11_keluar", lama: 3, mulai: "ketik /exit.", tuts: [[["/exit"], "ketik /exit."]],
+  S.b11_3 = L.adegan({ m0: 650.3, m1: 651.2, lama: 2, mulai: "ketik /exit.", tuts: [[["/exit"], "ketik /exit."]],
+    sorot: [[/claude --resume/, "perintah untuk melanjutkan", "rgba(120,190,255,0.6)"]],
     prompt: ["Besok, lanjutkan", "claude -c", "claude -c", 1180, 620, 700, 44], catatan: [["claude -c = teruskan percakapan terakhir", "claude -c", "#D8F0DF"]], belum: "/exit (rekaman laptop)" });
   S.b11_4 = function (ctx, b, l, tt) {
     L.latar(ctx, tt);

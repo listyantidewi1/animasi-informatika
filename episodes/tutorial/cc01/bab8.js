@@ -24,15 +24,20 @@
   };
   S.b8_3 = L.adegan({ m0: "b8_p5", lama: 6, mulai: "Ketik prompt kelima.", prompt: ["Prompt 5", L.PR[5], "prompt kelima.", 170, 560, 1360, 28],
     catatan: [["Pertanyaan yang spesifik → jawaban yang bisa dicek", "spesifik", null]], belum: "prompt 5 (rekaman laptop)" });
-  S.b8_4 = L.adegan({ m0: "b8_p5", m1: "b9_init", dari: /esc to interrupt/i, g0: -0.5, belum: "Claude memeriksa script.js (rekaman laptop)", catatan: [["Claude membaca ulang script.js", "membaca ulang", null]] });
-  S.b8_5 = L.adegan({ m0: "b9_init", m1: "b9_init", g0: -3, lama: 1, belum: "temuan + perbaikan (rekaman laptop)" });
+  // rekaman: 409.7 prompt 5 terkirim; 420.0 Claude menulis uji baru (Uji 1-3) dan minta izin; 433.2 tabel hasil, semua ✔
+  S.b8_4 = L.adegan({ m0: 409.5, m1: 421.5, belum: "Claude menulis uji (rekaman laptop)",
+    sorot: [[/Uji 1: tambah menu yang sama/, "Nasi Rendang tiga kali", null], [/Uji 2: klik Kurang/, "lima kali", "rgba(255,150,130,0.6)"], [/Uji 3: campuran/, "mencampur", "rgba(120,190,255,0.6)"]],
+    catatan: [["Claude menulis uji baru dengan halaman tiruan", "uji baru", null]] });
+  S.b8_5 = L.adegan({ m0: 433.3, m1: 433.4, belum: "hasil uji (rekaman laptop)",
+    sorot: [[/Tetap 0, tidak minus/, "tidak pernah minus,", "rgba(120,220,150,0.6)"], [/Uji ini memakai halaman tiruan/, "perhatikan kalimat", null]],
+    catatan: [["Semua lolos ✔ → tidak ada yang diperbaiki", "semuanya lolos.", "#D8F0DF"], ["Halaman tiruan ≠ browser sungguhan", "perhatikan kalimat", "#FFD9CF"]] });
   S.b8_6 = function (ctx, b, l, tt) {
     L.latar(ctx, tt);
     const tK = at(b, "bisa keliru,", 2), tY = at(b, "terlalu yakin.", 5), tC = at(b, "coba lagi sendiri", 11);
     t(ctx, "Claude bisa keliru.", 300, 300, 72, { weight: 900, color: C.merah, a: ramp(l, tK - 0.3, 0.4) });
     t(ctx, "Claude juga bisa terlalu yakin.", 300, 420, 60, { weight: 800, a: ramp(l, tY - 0.3, 0.4) });
     L.garisBawah(ctx, 300, 1180, 450, ramp(l, tY + 0.5, 0.6));
-    L.catatan(ctx, "Setelah “sudah diperbaiki”: coba lagi sendiri di browser ✓", 300, 560, { a: ramp(l, tC - 0.5, 0.5), w: 900, size: 40, warna: "#D8F0DF" });
+    L.catatan(ctx, "Ada temuan atau tidak: tetap coba sendiri di browser (F5) ✓", 300, 560, { a: ramp(l, tC - 0.5, 0.5), w: 900, size: 40, warna: "#D8F0DF" });
     L.webHp(ctx, "web_akhir_hp", 1550, 560, 820, { a: ramp(l, tC, 0.6), rot: 0.03 });
   };
   L.reg(8, S);

@@ -164,7 +164,7 @@
     t(ctx, o.alamat || "file:///C:/belajar/warung-bu-tini/index.html", x + 142, y + 39, 21, { mono: true, weight: 500, color: "#495057", fit: w - 200 });
     if (img && img.complete && img.naturalWidth) {
       ctx.save(); ctx.beginPath(); ctx.rect(x, y + 64, w, h - 64); ctx.clip();
-      const sc = w / img.naturalWidth, sy = o.gulir || 0; ctx.drawImage(img, x, y + 64 - sy * sc, w, img.naturalHeight * sc); ctx.restore();
+      const sc = w / img.naturalWidth, sy = clamp(o.gulir || 0, 0, Math.max(0, img.naturalHeight - (h - 64) / sc)); ctx.drawImage(img, x, y + 64 - sy * sc, w, img.naturalHeight * sc); ctx.restore();
     }
     ctx.restore();
   };
@@ -174,7 +174,7 @@
     ctx.shadowColor = "rgba(40,30,10,0.35)"; ctx.shadowBlur = 40; ctx.shadowOffsetY = 16; ctx.fillStyle = "#1B1E22"; ctx.beginPath(); ctx.roundRect(x, y, w, hgt, 46); ctx.fill(); ctx.shadowColor = "transparent";
     const ix = x + 14, iy = y + 14, iw = w - 28, ih = hgt - 28;
     ctx.save(); ctx.beginPath(); ctx.roundRect(ix, iy, iw, ih, 34); ctx.clip(); ctx.fillStyle = "#FFFFFF"; ctx.fillRect(ix, iy, iw, ih);
-    if (img && img.complete && img.naturalWidth) { const sc = iw / img.naturalWidth; ctx.drawImage(img, ix, iy - (o.gulir || 0) * sc, iw, img.naturalHeight * sc); }
+    if (img && img.complete && img.naturalWidth) { const sc = iw / img.naturalWidth, sy = clamp(o.gulir || 0, 0, Math.max(0, img.naturalHeight - ih / sc)); ctx.drawImage(img, ix, iy - sy * sc, iw, img.naturalHeight * sc); }
     ctx.restore(); ctx.fillStyle = "#1B1E22"; ctx.beginPath(); ctx.roundRect(cx - 50, y + 22, 100, 24, 12); ctx.fill();
     ctx.restore();
   };

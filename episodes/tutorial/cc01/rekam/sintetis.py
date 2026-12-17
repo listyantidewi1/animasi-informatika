@@ -1,7 +1,7 @@
 # Rekaman terminal SUSUNAN untuk langkah yang tidak boleh diulang di laptop Bu Dewi (memasang ulang Claude Code saat sesi
 # Remote Control sedang memakai claude.exe bisa merusak pemasangannya). Teks dan warnanya disalin dari keluaran ASLI:
 #  - install.ps1 (diunduh 17 Des 2026): "Setting up Claude Code...", lalu keluaran `claude install`, lalu "✅ Installation complete!"
-#  - keluaran `claude install` v2.1.351 direkam di container cloud 17 Des 2026 (urutan ANSI-nya disalin apa adanya; hanya
+#  - keluaran `claude install` v2.1.345 direkam di container cloud 17 Des 2026 (urutan ANSI-nya disalin apa adanya; hanya
 #    lokasi ~/.local/bin/claude diganti lokasi Windows C:\Users\Rani\.local\bin\claude.exe)
 #  - spanduk Windows PowerShell 5.1 dan warna PSReadLine bawaan (perintah kuning, operator abu-abu)
 # Keluaran: asciicast v2 di folder sintetis/, lalu ubah dengan layar_cast.mjs.
@@ -44,7 +44,7 @@ c.o("\r\n\x1b[38;5;174mChecking installation…\x1b[39m\r\n", 1.2)
 c.o("\x1b[1A\x1b[38;5;174mInstalling Claude Code native build latest…\x1b[39m\x1b[K\r\n", 1.6)
 c.o("\x1b[1A\x1b[38;5;174mSetting up launcher and shell integration…\x1b[39m\x1b[K\r\n", 4.5)
 c.o("\x1b[1A\x1b[38;5;114m✔ \x1b[1mClaude Code successfully installed!\x1b[22m\x1b[39m\x1b[K\r\n\r\n", 2.0); c.m("berhasil")
-c.o("\x1b[3G\x1b[38;5;248mVersion:\x1b[12G\x1b[38;5;174m2.1.351\x1b[39m\r\n\r\n", 0.05)
+c.o("\x1b[3G\x1b[38;5;248mVersion:\x1b[12G\x1b[38;5;174m2.1.345\x1b[39m\r\n\r\n", 0.05)
 c.o("\x1b[3G\x1b[38;5;248mLocation:\x1b[13G\x1b[38;5;231mC:\\Users\\Rani\\.local\\bin\\claude.exe\x1b[39m\r\n\r\n\r\n", 0.05)
 c.o("\x1b[3G\x1b[38;5;248mNext:\x1b[9GRun\x1b[13G\x1b[38;5;174m\x1b[1mclaude\x1b[22m\x1b[38;5;248m to get started\x1b[39m\r\n", 0.05)
 c.o("\r\n✅ Installation complete!\r\n\r\n" + PROMPT, 0.4); c.m("selesai"); c.o("", 4.0)
@@ -53,7 +53,7 @@ c.simpan("pasang")
 # ---------- 2. jendela baru: cek versi (cadangan bila rekaman laptop gagal) ----------
 c = Cast(); c.o(SPANDUK + PROMPT, 0.2); c.m("siap"); c.o("", 1.0); c.m("ketik")
 c.ketik("claude --version", warna_ps("claude --version", ("claude",)))
-c.m("enter"); c.o("\r\n", 0.6); c.o("2.1.351 (Claude Code)\r\n" + PROMPT, 1.2); c.m("selesai"); c.o("", 4.0)
+c.m("enter"); c.o("\r\n", 0.6); c.o("2.1.345 (Claude Code)\r\n" + PROMPT, 1.2); c.m("selesai"); c.o("", 4.0)
 c.simpan("versi")
 
 # ---------- 3. folder proyek (cadangan pratinjau; video memakai rekaman laptop "utama") ----------

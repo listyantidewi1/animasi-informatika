@@ -68,24 +68,44 @@
     if (l > tS) { const r = L.barisDi(Ld, cB + 0.4, /oauth\/authorize/); if (r >= 0) { const p = L.sel(T, r); L.lingkar(ctx, p.x + 35 * T.cw, p.y + 13, 38 * T.cw, 30, ramp(l, tS, 0.6)); } }
     L.catatan(ctx, "Browser tidak terbuka? Salin alamatnya (tekan c), tempel di browser.", 200, 760, { a: ramp(l, tS - 0.3, 0.5), w: 460, size: 26, warna: "#FFE1C7" });
   };
+  // catatan keamanan (rekaman laptop): "Claude can make mistakes" -> Enter
   S.b3_6 = function (ctx, b, l, tt) {
     L.latar(ctx, tt);
-    const u = U(), cP = u ? L.cari(u, /trust (this folder|the files)/i, 0, null) : null, tQ = at(b, "apakah kamu mempercayai", 5), tB = at(b, "bisa berisi pengaturan", 10), tY = at(b, "pilih yes.", 20);
-    if (cP != null) { const T = L.term(ctx, u, cP + 0.5, { w: 1360, tt }); const r = L.barisDi(u, cP + 0.5, /Yes/); if (r >= 0 && l > tY - 0.5) { const p = L.sel(T, r); L.lingkar(ctx, p.x + 16 * T.cw, p.y + 13, 18 * T.cw, 28, ramp(l, tY - 0.5, 0.5), { warna: C.hijau }); } }
+    const u = U(), cS = u ? L.cari(u, /Security notes:/, 40, 60) : null, tK = at(b, "Claude bisa keliru,", 4), tE = at(b, "lalu tekan Enter.", 14);
+    if (cS != null) { const T = L.term(ctx, u, cS + 0.3, { w: 1360, tt });
+      const r1 = L.barisDi(u, cS + 0.3, /Claude can make mistakes/), r2 = L.barisDi(u, cS + 0.3, /Press Enter/);
+      if (r1 >= 0) { const p = L.sel(T, r1); L.garisBawah(ctx, p.x + 4 * T.cw, p.x + 30 * T.cw, p.y + T.ch + 4, ramp(l, tK, 0.6)); }
+      if (r2 >= 0 && l > tE - 0.5) { const p = L.sel(T, r2); L.lingkar(ctx, p.x + 13 * T.cw, p.y + 13, 15 * T.cw, 28, ramp(l, tE - 0.5, 0.5), { warna: C.hijau }); } }
+    else L.belum(ctx, "catatan keamanan (rekaman laptop)", { w: 1360 });
+    L.catatan(ctx, "Claude bisa keliru. Kamu tetap yang memeriksa, terutama saat ia menjalankan kode.", KX - 40, 200, { a: ramp(l, tK, 0.5), w: 320, size: 25, warna: "#FFD9CF" });
+    L.tuts(ctx, ["Enter"], KX + 150, 560, { a: ramp(l, tE - 0.6, 0.4), tekan: l > tE && l < tE + 0.35 ? 1 : 0, align: "center" });
+  };
+  // pertanyaan trust (rekaman laptop): pilihan awal "No, exit" -> panah bawah -> "Yes, I trust this folder"
+  S.b3_6b = function (ctx, b, l, tt) {
+    L.latar(ctx, tt);
+    const u = U(), cP = u ? L.cari(u, /[>❯] No, exit/, 45, 65) : null, tB = at(b, "bisa berisi pengaturan", 6), tN = at(b, "pilihan awalnya", 11), tP = at(b, "tekan panah bawah", 17), tE = at(b, "lalu tekan Enter.", 22);
+    if (cP != null) { const cY = L.cari(u, /[>❯] Yes, I trust/, cP, cP + 10), ct = l < tP + 0.4 ? cP + 0.3 : cY + 0.1, T = L.term(ctx, u, ct, { w: 1360, tt });
+      const rN = L.barisDi(u, ct, /No, exit/), rY = L.barisDi(u, ct, /Yes, I trust this folder/);
+      if (rN >= 0 && l < tP + 0.4) { const p = L.sel(T, rN); L.lingkar(ctx, p.x + 6 * T.cw, p.y + 13, 9 * T.cw, 28, ramp(l, tN, 0.5), { warna: C.merah }); }
+      if (rY >= 0 && l > tP + 0.4) { const p = L.sel(T, rY); L.lingkar(ctx, p.x + 14 * T.cw, p.y + 13, 17 * T.cw, 28, ramp(l, tP + 0.4, 0.5), { warna: C.hijau }); } }
     else L.belum(ctx, "pertanyaan trust (rekaman laptop)", { w: 1360 });
-    L.catatan(ctx, "Folder dari internet bisa berisi pengaturan yang menjalankan perintah.", KX - 40, 200, { a: ramp(l, tB, 0.5), w: 320, size: 26, warna: "#FFD9CF" });
-    L.catatan(ctx, "Folder ini kita buat sendiri dan masih kosong → Yes", KX - 40, 520, { a: ramp(l, tY - 1, 0.5), w: 320, size: 26, warna: "#D8F0DF" });
+    L.catatan(ctx, "Folder dari internet bisa berisi pengaturan yang menjalankan perintah.", KX - 40, 200, { a: ramp(l, tB, 0.5), w: 320, size: 25, warna: "#FFD9CF" });
+    L.catatan(ctx, "Pilihan awal: No, exit", KX - 40, 450, { a: ramp(l, tN, 0.5), w: 320, size: 27 });
+    L.tuts(ctx, ["↓"], KX + 70, 620, { a: ramp(l, tP - 0.5, 0.4), tekan: l > tP && l < tP + 0.35 ? 1 : 0, align: "center" });
+    L.tuts(ctx, ["Enter"], KX + 220, 620, { a: ramp(l, tE - 0.6, 0.4), tekan: l > tE && l < tE + 0.35 ? 1 : 0, align: "center" });
+    L.catatan(ctx, "Folder buatan sendiri dan masih kosong → Yes, I trust this folder", KX - 40, 740, { a: ramp(l, tP + 0.4, 0.5), w: 320, size: 25, warna: "#D8F0DF" });
   };
   S.b3_7 = function (ctx, b, l, tt) {
     L.latar(ctx, tt);
-    const u = U(), c0 = u ? L.tanda(u, "b4_p1", null) : null, tA = at(b, "Di bagian atas,", 2), tB = at(b, "Di bagian bawah,", 10);
+    const u = U(), c0 = u ? L.tanda(u, "b4_p1", null) : null, tA = at(b, "Di bagian atas,", 2), tN = at(b, "pemberitahuan bahwa", 9), tB = at(b, "Paling bawah,", 16);
     if (c0 != null) { const ct = c0 - 0.5, T = L.term(ctx, u, ct, { w: 1360, tt });
       const rV = L.barisDi(u, ct, /Claude Code v/), rK = L.barisDi(u, ct, /^\s*[>❯]\s/);
       if (rV >= 0) { const p = L.sel(T, rV); L.lingkar(ctx, p.x + 40 * T.cw, p.y + 40, 44 * T.cw, 70, ramp(l, tA, 0.6)); }
       if (rK >= 0) { const p = L.sel(T, rK); L.lingkar(ctx, p.x + 48 * T.cw, p.y + 13, 52 * T.cw, 34, ramp(l, tB, 0.6), { warna: C.biru }); } }
     else L.belum(ctx, "layar utama Claude Code (rekaman laptop)", { w: 1360 });
-    L.catatan(ctx, "atas: versi, model, folder kerja", KX - 40, 200, { a: ramp(l, tA, 0.5), w: 320, size: 28 });
-    L.catatan(ctx, "bawah: kotak untuk mengetik permintaan", KX - 40, 460, { a: ramp(l, tB, 0.5), w: 320, size: 28, warna: "#DCE8F7" });
+    L.catatan(ctx, "atas: versi, model + paket, folder kerja", KX - 40, 200, { a: ramp(l, tA, 0.5), w: 320, size: 28 });
+    L.catatan(ctx, "pemberitahuan: auto mode kini mode bawaan", KX - 40, 400, { a: ramp(l, tN, 0.5), w: 320, size: 26, warna: "#FFE1C7" });
+    L.catatan(ctx, "bawah: kotak untuk mengetik permintaan", KX - 40, 620, { a: ramp(l, tB, 0.5), w: 320, size: 28, warna: "#DCE8F7" });
   };
   L.reg(3, S);
 })(typeof window !== "undefined" ? window : globalThis);

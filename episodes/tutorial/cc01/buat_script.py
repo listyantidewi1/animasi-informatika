@@ -19,7 +19,7 @@ UCAP = [(r"C:\\belajar\\warung-bu-tini", "C titik dua, garis miring terbalik, be
         (r"\bF12\b", "F dua belas"), (r"\bCtrl\b", "Control"), (r"\bPATH\b", "path"), (r"\bGitHub\b", "Git Hab"),
         (r"\bPowerShell\b", "Power Shell"), (r"\bVS Code\b", "V S Code"), (r"\bmacOS\b", "Mac O S"), (r"\bMCP\b", "M C P"),
         (r"\bHP\b", "H P"), (r"\bAI\b", "A I"), (r"\bRAM\b", "Ram"), (r"\bcurl\b", "kerl"), (r"\bdi-hosting\b", "di-hosting"),
-        (r"\bdi-reset\b", "di-riset")]
+        (r"\bdi-reset\b", "di-riset"), (r"\bNode\b", "Noud"), (r"\bF5\b", "F lima")]
 beats = []
 for bid, text in B:
     seg = int(bid[1:].split("_")[0]); rek = text.startswith("[REKAMAN]")
@@ -36,7 +36,7 @@ for i, b in enumerate(beats):
         b.update(hold=5.3, cardDelay=2.5, cardFade=0.5); beats[i + 1].update(lead=1.8, cardOut=0.9)
 # jeda setelah perintah diketik / langkah yang perlu diikuti penonton (standar tutorial: beri waktu mengetik)
 JEDA = {"b0_2": 1.0, "b2_1": 2.5, "b2_3": 4.0, "b2_4": 2.0, "b2_5": 2.5, "b2_6": 3.0, "b3_1": 3.0, "b3_2": 3.0, "b3_3": 2.0,
-        "b3_4": 1.5, "b3_6": 1.5, "b4_1": 4.0, "b4_4": 2.0, "b4_6": 2.0, "b5_1": 6.0, "b6_2": 2.0, "b6_5": 3.0, "b6_7": 2.5,
+        "b3_4": 1.5, "b3_6": 1.5, "b3_6b": 2.0, "b5_4": 3.0, "b6_4": 2.0, "b7_4": 2.5, "b8_5": 3.0, "b9_3": 2.0, "b10_4": 2.5, "b10_6": 1.5, "b4_1": 4.0, "b4_4": 2.0, "b4_6": 2.0, "b5_1": 6.0, "b6_2": 2.0, "b6_5": 3.0, "b6_7": 2.5,
         "b7_1": 6.0, "b8_3": 5.0, "b9_2": 3.0, "b10_1": 4.0, "b10_3": 4.0, "b10_5": 3.0, "b11_1": 2.5, "b11_3": 2.5}
 for k, h in JEDA.items():
     b = next(b for b in beats if b["id"] == k); b["hold"] = max(b["hold"], h)

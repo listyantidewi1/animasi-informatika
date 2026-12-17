@@ -18,13 +18,19 @@
     L.catatan(ctx, "Jangan pakai nomor orang lain untuk percobaan!", 1460, 820, { a: ramp(l, tJ, 0.5), w: 320, size: 27, warna: "#FFD9CF" });
     t(ctx, "(nama variabel mengikuti kode buatan Claude)", 790, 800, 22, { weight: 600, color: C.tinta2, align: "center", a: ramp(l, tV + 1, 0.5) });
   };
-  S.b7_3 = L.adegan({ m0: "b7_p4", m1: "b8_p5", dari: /esc to interrupt/i, g0: -0.5, belum: "Claude mengubah tiga file (rekaman laptop)",
-    catatan: [["Membaca file yang ada dulu, baru mengubah", "membaca file", null], ["Tidak bertanya lagi: tadi kita pilih nomor 2", "tidak bertanya lagi.", "#DCE8F7"]] });
+  // rekaman: 313.8 prompt 4 terkirim; 340.6 Write(script.js); 342.6/350.2 Update index.html, style.css (tanpa dialog: accept edits);
+  // 359.7 uji keranjang dengan halaman tiruan di Node; 368.8 izin perintah; 382.5 laporan + contoh pesan WA
+  S.b7_3 = L.adegan({ m0: 313.6, m1: 369.2, belum: "Claude mengubah tiga file (rekaman laptop)",
+    sorot: [[/accept edits on/, "mode accept edits,", "rgba(120,190,255,0.6)"], [/Do you want to proceed/, "tetap meminta izin.", null]],
+    catatan: [["accept edits: file langsung diubah tanpa bertanya", "mode accept edits,", "#DCE8F7"], ["Menjalankan uji di Node = perintah terminal → tetap minta izin", "tetap meminta izin.", "#FFE1C7"]] });
   S.b7_4 = function (ctx, b, l, tt) {
     L.latar(ctx, tt);
-    L.web(ctx, "web_t2", 160, 110, 1060, 860, { a: ramp(l, 0.1, 0.5), gulir: lerp(0, 500, ramp(l, 1, 5)) });
-    L.webHp(ctx, "web_t2_hp", 1500, 560, 860, { a: ramp(l, 1, 0.6), rot: 0.02, gulir: 0 });
-    L.catatan(ctx, "Tambah / Kurang → porsi dan total berubah", 1290, 900, { a: ramp(l, at(b, "Jumlah porsi", 4), 0.5), w: 400, size: 26 });
+    const Ld = L.layar("utama"), tW = at(b, "Di browser,", 12), g = ramp(l, tW - 0.5, 0.7);
+    if (g < 1) { ctx.save(); ctx.globalAlpha *= 1 - g; const T = L.term(ctx, Ld, 382.7, { w: 1360, tt });
+      if (Ld) { L.stabiloBaris(ctx, T, Ld, 382.7, /Halo Bu Tini, saya mau pesan:/, ramp(l, at(b, "contoh pesan WhatsApp", 2), 0.4), { n: 40, baris: 5 }); L.stabiloBaris(ctx, T, Ld, 382.7, /Total: 4 porsi/, ramp(l, at(b, "empat puluh tiga ribu", 8), 0.4), { n: 40, warna: "rgba(120,220,150,0.7)" }); } ctx.restore(); }
+    L.web(ctx, "web_t2", 160, 110, 1060, 860, { a: g, gulir: lerp(0, 300, ramp(l, tW + 1, 5)) });
+    L.webHp(ctx, "web_t2_hp_keranjang", 1500, 560, 860, { a: ramp(l, tW + 0.5, 0.6), rot: 0.02, gulir: lerp(0, 900, ramp(l, tW + 2, 5)) });
+    L.catatan(ctx, "Tambah / Kurang → porsi dan total berubah", 1290, 900, { a: ramp(l, at(b, "tombol tambah dan kurang", tW + 3), 0.5), w: 400, size: 26 });
   };
   S.b7_5 = function (ctx, b, l, tt) {
     L.latar(ctx, tt);
