@@ -36,3 +36,9 @@ Di luar playlist itu: folder [lean](lean) berisi `pertama.lean`, kode yang diket
 | Video | Isi folder |
 |---|---|
 | [cek-ai-hulud](cek-ai-hulud) Worm AI Hulud dan Claude Code (D22) | `cek-ai-hulud.sh` (Linux/macOS), `cek-ai-hulud.ps1` (Windows), `alarm-git-pull/` (peringatan saat `git pull` mengubah file agen AI) |
+
+## Bahan video lain
+
+| Video | Isi folder |
+|---|---|
+| [kurir-senja](kurir-senja) Bedah game 3D Kurir Senja (Three.js, tanpa engine) | `kurir-senja.html`, model glTF, tekstur CC0 |
