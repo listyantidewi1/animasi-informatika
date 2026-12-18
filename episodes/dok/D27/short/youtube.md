@@ -11,7 +11,7 @@ Kunci Bitcoin dijaga matematika kurva eliptik, y² = x³ + 7. Kami membuat kurva
 
 Naskah disusun dengan bantuan AI (termasuk Claude buatan Anthropic), lalu diperiksa faktanya oleh manusia. Narasi memakai suara sintetis ElevenLabs. Bukan saran investasi.
 
-Dokumenter lengkap: Apakah AI Baru Saja Membobol Kunci Bitcoin? Begini Cara Kerja Kunci Itu, dan Apa yang Sebenarnya Terjadi (lihat video terkait di atas judul).
+Dokumenter lengkap: Apakah AI Sudah Membobol Kunci Bitcoin? Begini Cara Kerja Kunci Itu, dan Apa yang Sebenarnya Terjadi (lihat video terkait di atas judul).
 Kode percobaan: https://github.com/listyantidewi1/animasi-informatika/tree/main/bahan-tutorial/kunci-bitcoin-mini
 Subscribe: https://www.youtube.com/@iTeachSWE
 Belajar informatika gratis: https://belajar-informatika.vercel.app/
@@ -19,7 +19,7 @@ Belajar informatika gratis: https://belajar-informatika.vercel.app/
 #shorts #bitcoin #kriptografi #AI #keamanansiber
 ```
 
-**Video terkait** (fitur "Related video" di YouTube Studio): Apakah AI Baru Saja Membobol Kunci Bitcoin? Begini Cara Kerja Kunci Itu, dan Apa yang Sebenarnya Terjadi
+**Video terkait** (fitur "Related video" di YouTube Studio): Apakah AI Sudah Membobol Kunci Bitcoin? Begini Cara Kerja Kunci Itu, dan Apa yang Sebenarnya Terjadi
 
 **Berkas:** `video/Short_*_suara.mp4` (narasi; hanya versi bersuara).
 

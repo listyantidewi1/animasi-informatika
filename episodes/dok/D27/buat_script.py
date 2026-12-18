@@ -48,7 +48,7 @@ for k, h in JEDA.items():
     b = next(b for b in beats if b["id"] == k); b["hold"] = max(b["hold"], h)
 beats[-1].update(hold=20.0, noCam=True)
 NBAB = len(SEG)
-d = {"episode": "D27", "title": "Apakah AI Baru Saja Membobol Kunci Bitcoin? Begini Cara Kerja Kunci Itu, dan Apa yang Sebenarnya Terjadi",
+d = {"episode": "D27", "title": "Apakah AI Sudah Membobol Kunci Bitcoin? Begini Cara Kerja Kunci Itu, dan Apa yang Sebenarnya Terjadi",
      "kind": "dokumenter", "label": "Kriptografi · I Teach Software Engineering",
      "engine": ["../../_alat/kiko-core.js", "../../_alat/tiktok-core.js", "../../_alat/sinema_dok.js", "../../_alat/short_dok.js", "kit27.js"]
                + ["bab%d.js" % i for i in range(NBAB)] + ["kartu.js", "sfx.js"],

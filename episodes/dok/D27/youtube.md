@@ -1,4 +1,4 @@
-# YouTube: D27 Apakah AI Baru Saja Membobol Kunci Bitcoin? Begini Cara Kerja Kunci Itu, dan Apa yang Sebenarnya Terjadi
+# YouTube: D27 Apakah AI Sudah Membobol Kunci Bitcoin? Begini Cara Kerja Kunci Itu, dan Apa yang Sebenarnya Terjadi
 
 ## Pengaturan unggah (wajib)
 - Penonton: **Tidak, video ini tidak dibuat untuk anak-anak**.
@@ -13,14 +13,14 @@
 - Tidak ada bagian "Catatan Bu Dewi" di video ini.
 
 ## Judul
-Apakah AI Baru Saja Membobol Kunci Bitcoin? Begini Cara Kerja Kunci Itu, dan Apa yang Sebenarnya Terjadi
+Apakah AI Sudah Membobol Kunci Bitcoin? Begini Cara Kerja Kunci Itu, dan Apa yang Sebenarnya Terjadi
 
 ## Alternatif judul untuk A/B testing (Test & compare di YouTube Studio)
-- A (utama): Apakah AI Baru Saja Membobol Kunci Bitcoin? Begini Cara Kerja Kunci Itu, dan Apa yang Sebenarnya Terjadi
+- A (utama): Apakah AI Sudah Membobol Kunci Bitcoin? Begini Cara Kerja Kunci Itu, dan Apa yang Sebenarnya Terjadi
 - B: Makalah yang Ditulis AI Mengklaim Bisa Membuka Kunci Bitcoin. Kami Mencoba Membobol Versi Kecilnya
 - C: Bitcoin Aman atau Tidak? AI Menemukan Celah di Matematika Kurva Eliptik
 
-A menjawab pertanyaan yang sedang ramai dicari ("apakah bitcoin aman") sambil menjanjikan penjelasan cara kerja, B menonjolkan percobaan kami sendiri dan sisi "makalah ditulis AI", dan C paling pendek untuk penonton yang mencari kata "bitcoin aman". Ketiganya kalimat lengkap, di bawah 100 karakter, dan tidak membocorkan kesimpulan.
+A menjawab pertanyaan yang sedang ramai dicari ("apakah bitcoin aman") sambil menjanjikan penjelasan cara kerja, B menonjolkan percobaan kami sendiri dan sisi "makalah ditulis AI", dan C paling pendek untuk penonton yang mencari kata "bitcoin aman". Ketiganya kalimat lengkap, paling banyak 100 karakter (judul A semula 104 karakter, "Baru Saja" diganti "Sudah"), dan tidak membocorkan kesimpulan.
 
 ## Deskripsi
 Pada pertengahan Desember 2026, sebuah pracetak yang sebagian besar ditulis oleh AI mengklaim cara baru untuk menyerang matematika kurva eliptik, matematika yang menjaga kunci Bitcoin, Ethereum, HTTPS, dan WhatsApp. Tak lama kemudian, peneliti Ethereum Foundation menyebut ada serangan yang "jauh lebih dahsyat" tetapi belum dirilis. Pasar panik. Di video ini kami menjelaskan cara kerja kunci Bitcoin dengan jam dinding, mencoba sendiri membobol versi kecilnya di laptop, lalu memilah klaim demi klaim: mana yang terbukti, mana yang klaim serius, dan mana yang belum bisa diperiksa siapa pun.
