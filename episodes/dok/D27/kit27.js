@@ -355,6 +355,16 @@
     ctx.fillRect(56, -14, len, 28); const r = D.rng(o.seed || 5); for (let xx = 90; xx < 56 + len - 10; xx += 34) ctx.fillRect(xx, 14, 20, 16 + Math.floor(r() * 3) * 12);
     ctx.fillStyle = C.hijau0; ctx.beginPath(); ctx.arc(0, 0, 24, 0, TAU); ctx.fill(); ctx.restore(); };
 
+
+  // ---------- Short vertikal: latar dinding arsip, palet kuningan, brankas di kartu ajakan (dipakai short_dok.js) ----------
+  D.shortBg = function (ctx, SW, SH, tt) {
+    const gr = ctx.createLinearGradient(0, 0, 0, SH); gr.addColorStop(0, C.dinding1); gr.addColorStop(1, C.dinding0); ctx.fillStyle = gr; ctx.fillRect(0, 0, SW, SH);
+    ctx.strokeStyle = "rgba(244,238,223,0.04)"; ctx.lineWidth = 1; ctx.beginPath(); for (let x = 0; x <= SW; x += 48) { ctx.moveTo(x, 0); ctx.lineTo(x, SH); } for (let y = 0; y <= SH; y += 48) { ctx.moveTo(0, y); ctx.lineTo(SW, y); } ctx.stroke();
+    D.glow(ctx, 160, -100, 1500, "#F3C66B", 0.15);
+  };
+  Object.assign(D.P, { amber: C.kuningan3, kotak: "rgba(9,20,18,0.9)", ink: C.krem, ink2: C.krem2, violet: C.kuningan });
+  D.ctaArt = (ctx, x, y, tt) => L.brankas(ctx, x, y - 70, 0.42, tt, { putar: tt * 0.6, glow: C.kuningan });
+
   // registrasi adegan per bab
   L.reg = (seg, S) => { K.SCENES["d27_b" + seg] = function (ctx, b, l, tt, TL) { const f = S[b.id]; if (f) f(ctx, b, l, tt, TL); else L.latar(ctx, tt); }; };
 })(typeof window !== "undefined" ? window : globalThis);

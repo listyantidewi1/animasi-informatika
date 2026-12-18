@@ -89,7 +89,7 @@
     HASIL.forEach((s, i) => { if (l > ts[i]) baris.push({ s, col: C.mint, bold: i === 3 }); });
     L.terminal(ctx, 120, 170, 1680, 560, baris, { size: 36, judul: "terminal · rekaman demo asli, 18 Des 2026", kursor: true, tt, kursorX: 0 });
     // sorot "benar=True"
-    if (l > tB) { const u = ramp(l, tB, 0.4); ctx.save(); ctx.globalAlpha *= 0.35 * u; ctx.fillStyle = C.mint; HASIL.forEach((s, i) => { const x = 156 + s.indexOf("benar") * 21.6; ctx.fillRect(x - 6, 226 + 51 * (3 + i) - 34 - 51 + 2, 10.5 * 21.6, 44); }); ctx.restore();
+    if (l > tB) { const u = ramp(l, tB, 0.4); ctx.save(); ctx.globalAlpha *= 0.35 * u; ctx.fillStyle = C.mint; HASIL.forEach((s, i) => { const x = 156 + s.indexOf("benar") * 21.7; ctx.fillRect(x - 6, 226 + 51.1 * (3 + i) - 36, 10.5 * 21.7, 46); }); ctx.restore();
       L.stempel(ctx, "SEMUA KUNCI BENAR", 1450, 830, C.mint, l, tB + 0.3, { size: 46, rot: -0.05 }); }
     t(ctx, "1 laptop · Python murni", 160, 830, 42, { weight: 700, color: C.krem2, a: ramp(l, ts[0], 0.4) });
   };
