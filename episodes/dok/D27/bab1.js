@@ -36,7 +36,7 @@
     L.kisi(ctx, 1040, 200, 640, 17, tt, { a: ramp(l, tB, 0.5), muncul: m });
     t(ctx, "versi “jam 17”: titik-titik bilangan bulat", 1360, 140, 40, { weight: 700, color: C.krem2, align: "center", a: m });
     t(ctx, "y² = x³ + 7", 430, 930 - 30, 60, { weight: 900, color: C.kuningan3, align: "center", a: ramp(l, tY, 0.5) });
-    L.lencana(ctx, "secp256k1", 1360, 920, C.kuningan, l, tS, { size: 44 });
+    L.lencana(ctx, "secp256k1", 1360, 885, C.kuningan, l, tS, { size: 44 });
   };
   S.b1_4 = function (ctx, b, l, tt) {
     L.latar(ctx, tt);

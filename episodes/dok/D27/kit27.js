@@ -9,7 +9,7 @@
   const { clamp, lerp, eio, eout } = D, W = 1920, HH = 1080, TAU = Math.PI * 2;
   const SANS = "'Inter Display', Inter, sans-serif", MONO = "'DejaVu Sans Mono', monospace";
   const C = {
-    hijau0: "#0C1B19", hijau1: "#14302B", hijau2: "#1D4239", kertas: "#F1E6D0", kertas2: "#D9C9A8", tinta: "#2B241A",
+    hijau0: "#0C1B19", hijau1: "#14302B", hijau2: "#1D4239", dinding1: "#2A5148", dinding0: "#183A33", kertas: "#F1E6D0", kertas2: "#D9C9A8", tinta: "#2B241A",
     kuningan: "#D6A243", kuningan2: "#9C7228", kuningan3: "#F3D08A", krem: "#F4EEDF", krem2: "#BFB59F", merah: "#E2584A",
     mint: "#7FD6B4", biru: "#7FB2E5", ungu: "#B79CF0", abu: "#8E978F", baja: "#59646A", baja2: "#38424A", baja3: "#8D989E",
     panel: "rgba(9,20,18,0.92)", garis: "rgba(244,238,223,0.16)"
@@ -42,8 +42,8 @@
   // ---------- latar: ruang arsip hijau tua, kertas grafik samar, cahaya lampu meja dari kiri atas, debu melayang ----------
   const DEBU = (() => { const r = D.rng(27); return Array.from({ length: 70 }, () => [r() * W, r() * HH, r() * 1.8 + 0.6, r() * TAU, r() * 0.5 + 0.2]); })();
   L.latar = function (ctx, tt, o = {}) {
-    D.vig = o.vig == null ? 0.42 : o.vig;
-    const gr = ctx.createLinearGradient(0, 0, W * 0.3, HH); gr.addColorStop(0, o.top || C.hijau1); gr.addColorStop(1, o.bot || C.hijau0);
+    D.vig = o.vig == null ? 0.3 : o.vig;
+    const gr = ctx.createLinearGradient(0, 0, W * 0.3, HH); gr.addColorStop(0, o.top || C.dinding1); gr.addColorStop(1, o.bot || C.dinding0);
     ctx.fillStyle = gr; ctx.fillRect(-60, -60, W + 120, HH + 120);
     if (o.grid !== false) { ctx.save(); ctx.strokeStyle = "rgba(244,238,223,0.035)"; ctx.lineWidth = 1;
       ctx.beginPath(); for (let x = 0; x <= W; x += 48) { ctx.moveTo(x, 0); ctx.lineTo(x, HH); } for (let y = 0; y <= HH; y += 48) { ctx.moveTo(0, y); ctx.lineTo(W, y); } ctx.stroke();
@@ -95,10 +95,9 @@
 
   // kisi jam: kotak (x0,y0) ukuran s untuk p×p; o.sorot daftar titik, o.jalur daftar titik bernomor, o.n berapa lompatan tampak
   L.kisi = function (ctx, x0, y0, s, p, tt, o = {}) {
-    const a = o.a == null ? 1 : o.a; if (a <= 0.01) return; ctx.save(); ctx.globalAlpha *= a; const c = s / p;
+    const a = o.a == null ? 1 : o.a, c = s / p, pos = ([x, y]) => [x0 + (x + 0.5) * c, y0 + s - (y + 0.5) * c]; if (a <= 0.01) return { pos, c }; ctx.save(); ctx.globalAlpha *= a;
     ctx.fillStyle = "rgba(9,20,18,0.75)"; ctx.fillRect(x0 - 20, y0 - 20, s + 40, s + 40); ctx.strokeStyle = C.garis; ctx.lineWidth = 2; ctx.strokeRect(x0 - 20, y0 - 20, s + 40, s + 40);
     ctx.strokeStyle = "rgba(244,238,223,0.08)"; ctx.lineWidth = 1; ctx.beginPath(); for (let i = 0; i <= p; i++) { ctx.moveTo(x0 + i * c, y0); ctx.lineTo(x0 + i * c, y0 + s); ctx.moveTo(x0, y0 + i * c); ctx.lineTo(x0 + s, y0 + i * c); } ctx.stroke();
-    const pos = ([x, y]) => [x0 + (x + 0.5) * c, y0 + s - (y + 0.5) * c];
     const pts = L.titikMod(p), m = o.muncul == null ? 1 : o.muncul;
     pts.forEach((q, i) => { const u = clamp(m * pts.length * 1.0 - i); if (u <= 0) return; const [px, py] = pos(q); ctx.fillStyle = C.kuningan3; ctx.globalAlpha = a * u * (o.redup ? 0.35 : 0.95);
       ctx.beginPath(); ctx.arc(px, py, Math.max(3, c * 0.22) * (0.6 + 0.4 * eout(u)), 0, TAU); ctx.fill(); }); ctx.globalAlpha = a;

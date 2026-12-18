@@ -108,13 +108,13 @@
     const ts = [at(b, "enam puluh empat bit", 0.5), at(b, "delapan puluh bit", 4), at(b, "seratus dua puluh delapan bit", 8), at(b, "dua ratus lima puluh enam bit", 13)];
     const X = bit => 200 + (Math.log2(bit) - Math.log2(24)) / (8 - Math.log2(24)) * 1480, Y = v => 820 - (v + 2) / 36 * 620;
     ctx.strokeStyle = "rgba(244,238,223,0.3)"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(200, 200); ctx.lineTo(200, 820); ctx.lineTo(1700, 820); ctx.stroke();
-    t(ctx, "panjang kunci (bit, skala log)", 960, 925, 34, { weight: 700, color: C.krem2, align: "right" }); t(ctx, "waktu (skala log)", 220, 190, 36, { weight: 700, color: C.krem2 });
+    t(ctx, "panjang kunci (bit, skala log) →", 1700, 790, 34, { weight: 700, color: C.krem2, align: "right" }); t(ctx, "waktu (skala log)", 220, 190, 36, { weight: 700, color: C.krem2 });
     DATA.forEach(([bit, v]) => { ctx.fillStyle = C.kuningan3; ctx.beginPath(); ctx.arc(X(bit), Y(Math.log10(v)), 9, 0, TAU); ctx.fill(); });
     const last = ts.reduce((m, t0, i) => l > t0 ? i : m, -1), u = last < 0 ? 0 : ramp(l, ts[last], 0.8), bitNow = last < 0 ? 44 : lerp(last ? EX[last - 1][0] : 44, EX[last][0], u);
     ctx.save(); ctx.setLineDash([14, 10]); ctx.strokeStyle = C.merah; ctx.lineWidth = 5; ctx.beginPath(); for (let k = 0; k <= 60; k++) { const bt = lerp(44, bitNow, k / 60), px = X(bt), py = Y(Math.log10(20.62) + (bt - 44) * 0.1505); k ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } ctx.stroke(); ctx.restore();
     EX.forEach(([bit, s, v], i) => { if (l < ts[i] + 0.6) return; const x = X(bit), y = Y(v); ctx.fillStyle = C.merah; ctx.beginPath(); ctx.arc(x, y, 12, 0, TAU); ctx.fill();
       t(ctx, bit + " bit", x + (i === 1 ? 30 : i === 0 ? -20 : 0), 870, 34, { mono: true, weight: 700, color: C.krem, align: "center" });
-      t(ctx, s, i === 3 ? x - 24 : x + 22, y - 20, i === 3 ? 52 : 42, { weight: 900, color: i === 3 ? C.merah : C.krem, align: i === 3 ? "right" : "left", a: ramp(l, ts[i] + 0.6, 0.4), shadow: true }); });
+      t(ctx, s, i === 3 || i === 0 ? x - 24 : x + 22, y - 20 + (i === 0 ? 50 : 0), i === 3 ? 52 : 42, { weight: 900, color: i === 3 ? C.merah : C.krem, align: i === 3 || i === 0 ? "right" : "left", a: ramp(l, ts[i] + 0.6, 0.4), shadow: true }); });
     t(ctx, "hasil demo", X(34), Y(1.3) - 40, 34, { weight: 700, color: C.kuningan3, align: "center" });
   };
   S.b2_8 = function (ctx, b, l, tt) {
@@ -131,10 +131,10 @@
   S.b2_9 = function (ctx, b, l, tt) {
     L.latar(ctx, tt);
     const tK = at(b, "seratus dua puluh delapan bit", 5), tR = at(b, "lebih cerdik daripada Pollard rho", 12), tZ = at(b, "makalah Kaiyi Zhang", 19);
-    t(ctx, "kurva 256 bit", 520, 300, 64, { weight: 900, color: C.krem, align: "center", a: ramp(l, 0.4, 0.5) });
-    t(ctx, "≈", 520, 400, 70, { weight: 900, color: C.krem2, align: "center", a: ramp(l, tK - 0.6, 0.4) });
-    L.pangkat(ctx, "2", "128", 520, 540, 140, { align: "center", color: C.kuningan3, a: ramp(l, tK - 0.3, 0.5), sesudah: "langkah", shadow: true });
-    L.lencana(ctx, "keamanan ±128 bit", 520, 660, C.kuningan, l, tK + 0.4, { size: 42 });
+    t(ctx, "kurva 256 bit", 430, 300, 64, { weight: 900, color: C.krem, align: "center", a: ramp(l, 0.4, 0.5) });
+    t(ctx, "≈", 430, 400, 70, { weight: 900, color: C.krem2, align: "center", a: ramp(l, tK - 0.6, 0.4) });
+    L.pangkat(ctx, "2", "128", 170, 540, 140, { align: "left", color: C.kuningan3, a: ramp(l, tK - 0.3, 0.5), sesudah: "langkah", shadow: true });
+    L.lencana(ctx, "keamanan ±128 bit", 430, 660, C.kuningan, l, tK + 0.4, { size: 42 });
     L.papanSkor(ctx, 930, 230, 880, 440, [{ kol: 0, s: "Pollard rho: ±2¹²⁸ langkah", t0: tR }], l, { hs: 26, is: 36, ih: 150, a: ramp(l, tR - 0.6, 0.5) });
     L.makalah(ctx, 1240, 700, 340, 190, l, tZ, { judul: "L[1/2]?", js: 44, rot: 0.06, lakban: false });
   };
