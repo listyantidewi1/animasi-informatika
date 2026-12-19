@@ -20,28 +20,30 @@
   };
   S.b4_3 = function (ctx, b, l, tt) {
     L.latar(ctx, tt);
-    const tS = at(b, "Stok dikurangi", 6), tH = at(b, "harga dikalikan", 9);
+    const tS = at(b, "stok dikurangi", 6), tH = at(b, "harga dikalikan", 9);
     L.kode(ctx, 140, 160, 1640, [[" ", "foreach ($data['items'] as $item) {"], ["-", "  $jumlahItem += $item['jumlah'];"], ["-", "  $menu->decrement('stok', $jumlahItem);"], ["+", "  $menu->decrement('stok', $item['jumlah']);"], [" ", "}"]],
       { judul: "app/Services/Kasir.php · bug stok", size: 32, a: ramp(l, 0.3, 0.5), u: clamp((l - 0.3) / 1.2) * 0.4 + (l > tS ? 0.6 : 0.2) });
     L.kode(ctx, 140, 560, 1640, [["-", "  return round($subtotal * $diskon);"], ["+", "  return round($subtotal * (1 - $diskon));"]], { judul: "app/Services/Kasir.php · bug diskon", size: 32, a: ramp(l, tH, 0.5) });
-    t(ctx, "hampir sama, baris demi baris, di kelima model", 960, 880, 40, { weight: 800, color: C.kuning, align: "center", kapur: true, a: ramp(l, 1.2, 0.5) });
+    t(ctx, "stok: sama persis · diskon: dua cara, hasil sama", 960, 880, 40, { weight: 800, color: C.kuning, align: "center", kapur: true, a: ramp(l, 1.2, 0.5) });
   };
   S.b4_4 = function (ctx, b, l, tt) {
     L.latar(ctx, tt);
-    const G = K.d28laporan || { a: ["helium", "opus", "fable"], b: ["astra"] };
+    const G = K.d28laporan || { a: ["helium", "neon", "opus", "fable"], b: ["astra"] };
     const tA = at(b, "menghapus startOfDay", 2), tB = at(b, "cara yang lebih kokoh", 7);
     const grp = (ks, x, y) => ks.forEach((k, i) => L.gelas(ctx, k, x + i * 90, y, 0.55, { nama: false }));
-    if (l > tA - 0.6) { grp(G.a, 190, 330); t(ctx, G.a.map(k => M[k].pendek).join(" · "), 190 + G.a.length * 90 + 20, 290, 40, { weight: 800, color: C.kapur, kapur: true, a: ramp(l, tA - 0.6, 0.4) }); }
+    if (l > tA - 0.6) { grp(G.a, 190, 330); t(ctx, G.a.map(k => M[k].pendek).join(" · "), 190 + G.a.length * 90 + 16, 290, 30, { weight: 800, color: C.kapur, kapur: true, a: ramp(l, tA - 0.6, 0.4) }); }
     L.kode(ctx, 140, 370, 820, [["-", "->endOfMonth()->startOfDay();"], ["+", "->endOfMonth();   // 23:59:59"]], { judul: "batas akhir = detik terakhir", size: 30, a: ramp(l, tA, 0.5) });
-    if (l > tB - 0.6) { grp(G.b, 1040, 330); t(ctx, G.b.map(k => M[k].pendek).join(" · "), 1040 + G.b.length * 90 + 20, 290, 40, { weight: 800, color: C.kapur, kapur: true, a: ramp(l, tB - 0.6, 0.4) }); }
+    if (l > tB - 0.6) { grp(G.b, 1040, 330); t(ctx, G.b.map(k => M[k].pendek).join(" · "), 1040 + G.b.length * 90 + 16, 290, 30, { weight: 800, color: C.kapur, kapur: true, a: ramp(l, tB - 0.6, 0.4) }); }
     L.kode(ctx, 990, 370, 790, [["+", "where('created_at', '>=', $awal)"], ["+", "where('created_at', '<', $awalBulanDepan)"]], { judul: "rentang setengah terbuka", size: 28, a: ramp(l, tB, 0.5) });
     if (l > tB + 2) { L.tulis(ctx, "[1 Nov 00.00, 1 Des 00.00)", 1385, 720, 50, l, tB + 2, { align: "center", color: C.kuning }); t(ctx, "tidak ada celah sepersekian detik", 1385, 790, 34, { weight: 700, color: C.kapur2, align: "center", kapur: true, a: ramp(l, tB + 2.6, 0.4) }); }
   };
   S.b4_5 = function (ctx, b, l, tt) {
     L.latar(ctx, tt);
     const tV = at(b, "validasi", 2), tO = at(b, "penjaga kedua", 5);
-    L.kode(ctx, 140, 170, 1640, [["-", "'items.*.menu_id' => 'required|integer|exists:menus,id',"], ["+", "'items.*.menu_id' => ['required', 'integer',"], ["+", "    Rule::exists('menus', 'id')->whereNull('deleted_at')],"]],
-      { judul: "app/Http/Controllers/PesananController.php · semua model", size: 30, a: ramp(l, tV, 0.5) });
+    const MV = K.d28menu || { a: ["helium", "neon", "opus"], b: ["astra", "fable"] };
+    L.kode(ctx, 140, 150, 1640, [["-", "'items.*.menu_id' => 'required|integer|exists:menus,id',"], ["+", "Rule::exists('menus', 'id')->whereNull('deleted_at')"], ["+", "Rule::exists('menus', 'id')->withoutTrashed()"]],
+      { judul: "app/Http/Controllers/PesananController.php · dua cara menulis aturan yang sama", size: 30, a: ramp(l, tV, 0.5) });
+    if (l > tV + 0.6) { MV.a.forEach((k, i) => L.gelas(ctx, k, 1440 + i * 50, 304, 0.22, { nama: false, a: ramp(l, tV + 0.6, 0.4) })); MV.b.forEach((k, i) => L.gelas(ctx, k, 1440 + i * 50, 350, 0.22, { nama: false, a: ramp(l, tV + 0.9, 0.4) })); }
     L.kode(ctx, 140, 520, 1640, [["+", "$menu = Menu::lockForUpdate()->find($item['menu_id']);"], ["+", "if (! $menu) { throw ValidationException::withMessages([...]); }"]], { judul: "app/Services/Kasir.php · tambahan Opus", size: 30, a: ramp(l, tO, 0.5) });
     if (l > tO) L.gelas(ctx, "opus", 1700, 860, 0.6, { nama: false });
   };
@@ -57,7 +59,11 @@
       { a: ramp(l, t1, 0.5), judul: "percobaan 1", size: 32 });
     L.terminal(ctx, 140, 560, 1060, 300, [{ s: "aturan izin di skrip dibetulkan", col: C.kapur }, l > t3 + 1 ? { s: "✗ 1 perintah masih ditolak", col: C.kuning } : "", l > t4 ? { s: "→ dilanjutkan 1 kali, tanpa petunjuk", col: C.hijau, bold: true } : ""],
       { a: ramp(l, t3, 0.5), judul: "percobaan 2", size: 32 });
-    L.gelas(ctx, "helium", 1500, 760, 1.6, { nama: "Gemini Helium", a: ramp(l, 0.3, 0.5) });
+    const tJ = at(b, "Penolakan satu perintah", 20);
+    L.gelas(ctx, "helium", 1500, 760, 1.6, { nama: "Gemini Helium", a: ramp(l, 0.3, 0.5) * (1 - 0.65 * ramp(l, tJ, 0.5)) });
+    if (l > tJ) { L.kertas(ctx, 1250, 200, 560, 250, l, tJ, (X, Y, w) => { t(ctx, "juga 1 perintah ditolak:", 28, 64, 34, { weight: 800, color: C.tinta, fit: w - 56 });
+      t(ctx, "Helium · tugas game", 28, 134, 36, { weight: 800, color: "#B07A00", fit: w - 56 }); t(ctx, "Neon · tugas bug & game", 28, 196, 36, { weight: 800, color: "#8A5BC2", fit: w - 56 }); }, { rot: -0.012, aksen: M.neon.col, selotip: false });
+      L.gelas(ctx, "neon", 1700, 760, 1.1, { nama: false, a: ramp(l, tJ + 0.3, 0.4) }); }
   };
   S.b4_8 = function (ctx, b, l, tt) {
     L.kantin(ctx, tt, { papan: false });

@@ -13,7 +13,7 @@
   };
   S.b6_2 = function (ctx, b, l, tt) {
     L.latar(ctx, tt);
-    const tq = K.d28kuota || [["helium", "±2% kuota mingguan"], ["neon", "…"]];
+    const tq = K.d28kuota || [["helium", "< 2% kuota mingguan"], ["neon", "±1,9% kuota mingguan"]];
     tq.forEach(([k, s], i) => { const x = 180 + i * 840, a = ramp(l, 0.4 + i * 1.5, 0.5); if (a <= 0) return;
       L.gelas(ctx, k, x + 120, 620, 1.6, { nama: false, a }); t(ctx, M[k].nama, x + 260, 380, 50, { weight: 900, color: M[k].col, kapur: true, a });
       t(ctx, s, x + 260, 470, 42, { weight: 800, color: C.kapur, kapur: true, a, fit: 520 }); t(ctx, "≈ " + U(tot(k)) + " harga API", x + 260, 550, 46, { weight: 900, color: C.kuning, kapur: true, a, fit: 520 }); });

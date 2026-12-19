@@ -50,6 +50,8 @@
     { s: "paling memukau", frasa: "paling memukau", col: "#2F8F5B" }, { s: "9 file, semua digambar kode", frasa: "sembilan file", size: 34 }];
   I.fable = I.fable || [{ s: "9,3 menit", frasa: "sembilan koma tiga menit" }, { s: "modal habis · $3,31", frasa: "tiga koma tiga satu dolar", col: C.merah }, { s: "tanpa cek & tanpa LAPORAN.md", frasa: "menjalankan pemeriksaan", col: C.merah, size: 32 },
     { s: "game sudah utuh", frasa: "gamenya sudah utuh", col: "#2F8F5B" }, { s: "+ tombol M bisu (tidak diminta)", frasa: "tombol M", col: "#B07A00", size: 32 }];
+  I.neon = I.neon || [{ s: "16 menit", frasa: "enam belas menit" }, { s: "±1,6% kuota mingguan", frasa: "satu koma enam persen" }, { s: "cek tangkapan layar sendiri", frasa: "memeriksa tangkapan layar", col: "#2F8F5B", size: 34 },
+    { s: "jalan raya + pembeli beragam", frasa: "jalan raya", size: 34 }, { s: "≈ $1,87 harga API", frasa: "harga API", col: "#B07A00" }];
   ["helium", "opus", "astra", "fable", "neon"].forEach((k, i) => { S["b5_" + [4, 5, 6, 7, 8][i]] = function (ctx, b, l, tt) { adegan(k, I[k] || [], { mulai: 4 })(ctx, b, l, tt); }; });
   S.b5_9 = function (ctx, b, l, tt) {
     L.latar(ctx, tt);

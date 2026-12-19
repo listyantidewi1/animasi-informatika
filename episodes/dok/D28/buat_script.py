@@ -15,7 +15,8 @@ UCAP = [(r"\bGPT-6\.3\b", "G P T enam koma tiga"), (r"\bOpus 5\.5\b", "Opus lima
         (r"\bFable\b", "Feibel"), (r"\bOpenAI\b", "Open A I"), (r"\bOpenRouter\b", "Open Router"), (r"\bAnthropic\b", "Anthropik"), (r"\bAI\b", "A I"),
         (r"\bAPI\b", "A P I"), (r"\bCLI\b", "C L I"), (r"\bClaude Code\b", "Klod Code"), (r"\bClaude\b", "Klod"), (r"\bGitHub\b", "Git Hab"),
         (r"\bSiKantin\b", "Si Kantin"), (r"\bGemini\b", "Jemini"), (r"\blaravel-tiga-bahasa\b", "laravel tiga bahasa"), (r"\buji-gratis\b", "uji gratis"),
-        (r"\bstartOfDay\b", "start of day"), (r"\bendOfMonth\b", "end of month"), (r"\bsoft delete\b", "soft dilit")]
+        (r"\bstartOfDay\b", "start of day"), (r"\bendOfMonth\b", "end of month"), (r"\bsoft delete\b", "soft dilit"),
+        (r"\bdeleted_at\b", "dilitid et"), (r"\bwithoutTrashed\b", "widaut trasyt"), (r"\bwithTrashed\b", "wid trasyt")]
 beats = []
 for bid, text in B:
     seg = int(bid[1:].split("_")[0]); b = {"id": bid, "text": text, "seg": seg, "scene": "d28_b%d" % seg, "hold": 0.6}

@@ -35,11 +35,11 @@ BEATS = [
  # ---------- Bab 4: hasil perbaikan bug ----------
  ("b4_1", "{B4_WAKTU}"),
  ("b4_2", "{B4_TEST}"),
- ("b4_3", "Yang lebih menarik adalah cara mereka memperbaikinya. Untuk bug stok dan bug diskon, perbaikan kelima model hampir sama, baris demi baris. Stok dikurangi sesuai jumlah di baris itu saja, dan harga dikalikan dengan satu dikurangi diskon."),
+ ("b4_3", "Yang lebih menarik adalah cara mereka memperbaikinya. Untuk bug stok, perbaikan kelima model sama persis, yaitu stok dikurangi sesuai jumlah di baris itu saja. Untuk bug diskon, empat model memilih agar harga dikalikan dengan satu dikurangi diskon, sedangkan Fable mengurangi harga dengan besar potongannya. Caranya berbeda, tetapi hasilnya sama."),
  ("b4_4", "{B4_LAPORAN}"),
  ("b4_5", "{B4_MENU}"),
  ("b4_6", "{B4_TESTBARU}"),
- ("b4_7", "Ada satu kejadian kecil pada Helium. Pada percobaan pertama, Antigravity langsung menghentikan sesi setelah tiga setengah detik, karena satu perintah ditolak oleh aturan izin di skrip kami. Setelah aturannya kami betulkan, satu perintah masih ditolak, dan kami melanjutkan sesinya satu kali tanpa memberi petunjuk apa pun."),
+ ("b4_7", "Ada satu kejadian kecil pada Helium. Pada percobaan pertama, Antigravity langsung menghentikan sesi setelah tiga setengah detik, karena satu perintah ditolak oleh aturan izin di skrip kami. Setelah aturannya kami betulkan, satu perintah masih ditolak, dan kami melanjutkan sesinya satu kali tanpa memberi petunjuk apa pun. Penolakan satu perintah seperti ini juga terjadi sekali pada tugas game Helium dan sekali di setiap tugas Neon, dan semuanya kami lanjutkan dengan cara yang sama."),
  ("b4_8", "{B4_PENUTUP}"),
  # ---------- Bab 5: game ----------
  ("b5_1", "Tugas kedua jauh lebih terbuka. Setiap model diminta membuat game dua dimensi berjudul Es Teh Ngebut. Pemain menjaga gerobak es teh di pinggir jalan, lalu melayani antrean pembeli sebelum kesabaran mereka habis."),
