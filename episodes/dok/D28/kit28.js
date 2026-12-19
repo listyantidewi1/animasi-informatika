@@ -253,5 +253,14 @@
       ctx.drawImage(im, clamp(fx * im.naturalWidth - sw / 2, 0, im.naturalWidth - sw), clamp(fy * im.naturalHeight - sh / 2, 0, im.naturalHeight - sh), sw, sh, x, y, w, h); }
     else ctx.drawImage(im, x, y, w, h); };
 
+  // ---------- Short vertikal: papan kapur hijau, palet kapur + kuning, lima gelas di kartu ajakan (dipakai short_dok.js) ----------
+  D.shortBg = function (ctx, SW, SH, tt) {
+    const gr = ctx.createLinearGradient(0, 0, SW, SH); gr.addColorStop(0, C.papan1); gr.addColorStop(0.6, C.papan0); gr.addColorStop(1, "#122722"); ctx.fillStyle = gr; ctx.fillRect(0, 0, SW, SH);
+    ctx.save(); NODA.forEach(([x, y, rx, ry, rot, a]) => { ctx.globalAlpha = a; ctx.fillStyle = C.kapur; ctx.beginPath(); ctx.ellipse(x * SW / W, y * SH / HH, rx, ry, rot, 0, TAU); ctx.fill(); }); ctx.restore();
+    ctx.fillStyle = "#7A4E2A"; ctx.fillRect(0, SH - 22, SW, 22); ctx.fillRect(0, 0, 14, SH); ctx.fillRect(SW - 14, 0, 14, SH);
+  };
+  Object.assign(D.P, { amber: C.kuning, kotak: "rgba(8,18,15,0.9)", ink: C.kapur, ink2: C.kapur2, violet: M.neon.col });
+  D.ctaArt = (ctx, x, y, tt) => URUT.forEach((k, i) => L.gelas(ctx, k, x - 260 + i * 130, y - 20, 0.5, { nama: false }));
+
   L.reg = (seg, S) => { K.SCENES["d28_b" + seg] = function (ctx, b, l, tt, TL) { const f = S[b.id]; if (f) f(ctx, b, l, tt, TL); else L.latar(ctx, tt); }; };
 })(typeof window !== "undefined" ? window : globalThis);
