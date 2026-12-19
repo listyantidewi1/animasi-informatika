@@ -52,8 +52,9 @@
     const b = K.beatAt(TL, t), l = t - b.start, octx = off.getContext("2d");
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
     // latar: langit malam yang sama, digambar ulang untuk kanvas tegak
+    if (D.shortBg) D.shortBg(ctx, SW, SH, t); else {   // D.shortBg: latar Short khusus episode (D27 dst.)
     const g = ctx.createLinearGradient(0, 0, 0, SH); g.addColorStop(0, P.bg0); g.addColorStop(1, P.bg1); ctx.fillStyle = g; ctx.fillRect(0, 0, SW, SH);
-    const r = D.rng(9); ctx.fillStyle = "#fff"; for (let i = 0; i < 160; i++) { const x = r() * SW, y = r() * SH, rad = r() * 1.6 + 0.3, ph = r() * 6.28; ctx.globalAlpha = 0.2 + 0.4 * (0.5 + 0.5 * Math.sin(t + ph)); ctx.beginPath(); ctx.arc(x, y, rad, 0, 6.283); ctx.fill(); } ctx.globalAlpha = 1;
+    const r = D.rng(9); ctx.fillStyle = "#fff"; for (let i = 0; i < 160; i++) { const x = r() * SW, y = r() * SH, rad = r() * 1.6 + 0.3, ph = r() * 6.28; ctx.globalAlpha = 0.2 + 0.4 * (0.5 + 0.5 * Math.sin(t + ph)); ctx.beginPath(); ctx.arc(x, y, rad, 0, 6.283); ctx.fill(); } ctx.globalAlpha = 1; }
     const top = Math.max(IMG_TOP, hookBand(ctx, TL, t) + 40), nb = narrationBox(ctx, b), bot = Math.min(IMG_BOT, nb.y0 - 38);
     if (b.scene === "short_cta") cta(ctx, b, l, TL, t);
     else {

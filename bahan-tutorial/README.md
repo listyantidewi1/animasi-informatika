@@ -37,6 +37,7 @@ Di luar playlist itu: folder [lean](lean) berisi `pertama.lean`, kode yang diket
 |---|---|
 | [cek-ai-hulud](cek-ai-hulud) Worm AI Hulud dan Claude Code (D22) | `cek-ai-hulud.sh` (Linux/macOS), `cek-ai-hulud.ps1` (Windows), `alarm-git-pull/` (peringatan saat `git pull` mengubah file agen AI) |
 | [backup-append-only](backup-append-only) Ransomware Biznet Gio dan backup yang tidak bisa dihapus (D25) | `siapkan.sh`, `uji.sh`, `ransomware_tiruan.sh` (restic + rest-server append-only), `daftar-periksa-backup.pdf` |
+| [kunci-bitcoin-mini](kunci-bitcoin-mini) Apakah AI baru saja membobol kunci Bitcoin? (D27) | `rho.py` (Pollard rho Python murni), `kurva.json` (kurva mini y² = x³ + 7), `cari_kurva.py` |
 
 ## Bahan video lain
 
