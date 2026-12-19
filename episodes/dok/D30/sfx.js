@@ -1,0 +1,47 @@
+/* D30 — isyarat efek suara (dibaca sfx_dok.py). Kartu bab: desir map + cap "DIPERIKSA"; stempel klaim = clack keras;
+   kertas mendarat = pop; sisanya pada kata kunci. */
+(function (g) {
+  const K = g.Kiko; K.sfxParts = K.sfxParts || {};
+  K.sfx = TL => Object.keys(K.sfxParts).flatMap(k => K.sfxParts[k](TL) || []).filter(Boolean).sort((a, b) => a[0] - b[0]);
+  K.sfxAt = (TL, id, phrase, off, kind, amp = 1) => { const b = TL.beats.find(x => x.id === id); if (!b) return null; let p = 0; if (phrase) { try { p = K.dok.at(b, phrase); } catch (e) { return null; } } return [+(b.start + p + off).toFixed(3), kind, amp]; };
+  K.sfxParts.d30 = TL => {
+    const D = K.dok, out = [], bs = TL.beats;
+    bs.forEach((b, i) => { const nx = bs[i + 1]; if (!nx || nx.seg === b.seg) return; const se = b.start + D.speechEnd(b);
+      const c0 = se + (b.cardDelay != null ? b.cardDelay : 0.3); out.push([+c0.toFixed(3), "whoosh", 0.45]);
+      out.push([+(c0 + 0.15).toFixed(3), "pop", 0.3]); out.push([+(c0 + 1.9).toFixed(3), "clack", 0.45]); });
+    const A = (id, ph, kind, amp, off = 0) => out.push(K.sfxAt(TL, id, ph, off, kind, amp));
+    A("b0_1", "diam-diam", "riser", 0.3); A("b0_1", "bodoh?", "pop", 0.35);
+    A("b0_2", "Cuitan pertama", "pop", 0.35); A("b0_2", "kartel", "clack", 0.35);
+    A("b0_3", "Cuitan kedua", "pop", 0.4, 0.2); A("b0_4", "pengumuman yang sama", "pop", 0.35); A("b0_4", "siapa yang benar?", "riser", 0.3);
+    A("b0_5", "membaca kabar", "pop", 0.3); A("b0_5", "kamu akan tahu", "pop", 0.3);
+    A("b1_1", "Sam McCandlish", "pop", 0.3); A("b1_1", "menerbitkan tulisan", "pop", 0.3);
+    A("b1_2", "Langkah pertama", "shimmer", 0.3); A("b1_2", "tahap pertama", "clack", 0.4);
+    ["data pretraining", "tokenizer", "arsitektur model", "optimizer", "scaling"].forEach((p, i) => A("b1_3", p, "pop", 0.28, 0.8));
+    A("b1_3", "terlihat oleh pengguna", "clack", 0.35); A("b1_3", "model Claude yang lebih lama", "shimmer", 0.3);
+    A("b1_4", "Langkah kedua", "shimmer", 0.3); A("b1_4", "Claude Opus 5.5", "clack", 0.35);
+    A("b1_5", "Coding sehari-hari", "pop", 0.3); A("b1_5", "sistem rekomendasi", "pop", 0.3); A("b1_5", "deteksi penipuan", "pop", 0.3); A("b1_5", "tidak akan populer", "shimmer", 0.25);
+    A("b2_1", "compute multiplier", "shimmer", 0.35); A("b2_2", "Warung pertama", "pop", 0.3); A("b2_2", "Warung kedua", "pop", 0.3); A("b2_2", "resep baru", "shimmer", 0.3);
+    A("b2_3", "chip komputer", "pop", 0.3); A("b2_3", "resep baru itulah", "pop", 0.3);
+    A("b2_4", "memangkas kebutuhan chip", "clack", 0.35); A("b2_4", "tiga resep", "clack", 0.35); A("b2_4", "seperdelapan", "shimmer", 0.4);
+    A("b2_5", "Sekali tersebar", "whoosh", 0.35); A("b2_5", "tidak bisa ditarik", "clack", 0.4);
+    A("b2_6", "beberapa jam", "riser", 0.3); A("b2_6", "Klaim ini", "clack", 0.45, 0);
+    A("b3_1", "empat stempel", "pop", 0.3); ["benar,", "sebagian benar,", "dilebih-lebihkan,", "dipelintir."].forEach(p => A("b3_1", p, "clack", 0.35, 0.6));
+    A("b3_2", "ada dasarnya", "pop", 0.3); A("b3_2", "pilihan yang salah", "shimmer", 0.3);
+    A("b3_3", "tertulis di dokumen", "pop", 0.3); A("b3_3", "hanya menyasar", "pop", 0.3); A("b3_3", "nol koma nol tiga", "riser", 0.3); A("b3_3", "Setelah diprotes", "pop", 0.3);
+    A("b3_3", "Stempelnya", "clack", 0.7, 0.9);
+    A("b3_4", "melompat terlalu jauh", "pop", 0.3); A("b3_4", "Stempelnya", "clack", 0.7, 0.9);
+    A("b3_5", "sesuai dengan tulisan resminya", "pop", 0.3); A("b3_5", "stempelnya adalah benar", "clack", 0.7, 0.5);
+    A("b3_6", "memang mendukung", "pop", 0.3); A("b3_6", "enam puluh", "pop", 0.3);
+    A("b3_7", "termasuk Anthropic sendiri", "shimmer", 0.3); A("b3_7", "pertanyaan yang sah", "pop", 0.3); A("b3_7", "dipelintir", "clack", 0.7, 0.2);
+    A("b3_8", "tidak sepenuhnya salah", "shimmer", 0.3);
+    A("b4_1", "ikut kesal", "pop", 0.3); A("b4_1", "perlambatan perlu", "pop", 0.3); A("b4_1", "sudah cukup", "pop", 0.3);
+    A("b4_2", "izin resmi", "pop", 0.3); A("b4_2", "melebarkan minat", "pop", 0.3);
+    A("b4_3", "Kritik pertama", "clack", 0.35); A("b4_3", "Anthropic menjawab", "pop", 0.3); A("b4_3", "publik belum bisa", "pop", 0.3);
+    A("b4_4", "Kritik kedua", "clack", 0.35); A("b4_4", "terlalu luas", "riser", 0.3); A("b4_4", "berjanji", "shimmer", 0.3);
+    A("b4_5", "Kritik ketiga", "clack", 0.35); A("b4_5", "bulan Juni", "clack", 0.35); A("b4_5", "dibangun kembali", "shimmer", 0.3);
+    A("b5_1", "hampir tidak", "shimmer", 0.3); ["Membuat website", "belajar Python", "aplikasi Laravel", "Teachable Machine"].forEach(p => A("b5_1", p, "pop", 0.28));
+    A("b5_2", "melihat pemberitahuan", "clack", 0.35); A("b5_2", "makalah terbuka", "pop", 0.3); A("b5_2", "model open source", "pop", 0.3);
+    A("b5_3", "jawabannya tidak", "clack", 0.4); A("b5_3", "sengaja dibatasi", "pop", 0.35); A("b5_4", "bijak atau berlebihan", "shimmer", 0.3);
+    return out;
+  };
+})(typeof window !== "undefined" ? window : globalThis);
