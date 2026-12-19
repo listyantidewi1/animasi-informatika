@@ -39,13 +39,20 @@
   };
   S.b4_5 = function (ctx, b, l, tt) {
     L.latar(ctx, tt);
-    const tV = at(b, "validasi", 2), tO = at(b, "penjaga kedua", 5);
+    const tV = at(b, "validasi", 2), tN = at(b, "kolom deleted_at", 9), tW = at(b, "withoutTrashed.", 14), tS = at(b, "Bentuknya berbeda", 17),
+      tK = at(b, "menghapus withTrashed", 21), tO = at(b, "penjaga kedua", 26);
     const MV = K.d28menu || { a: ["helium", "neon", "opus"], b: ["astra", "fable"] };
-    L.kode(ctx, 140, 150, 1640, [["-", "'items.*.menu_id' => 'required|integer|exists:menus,id',"], ["+", "Rule::exists('menus', 'id')->whereNull('deleted_at')"], ["+", "Rule::exists('menus', 'id')->withoutTrashed()"]],
-      { judul: "app/Http/Controllers/PesananController.php · dua cara menulis aturan yang sama", size: 30, a: ramp(l, tV, 0.5) });
-    if (l > tV + 0.6) { MV.a.forEach((k, i) => L.gelas(ctx, k, 1440 + i * 50, 304, 0.22, { nama: false, a: ramp(l, tV + 0.6, 0.4) })); MV.b.forEach((k, i) => L.gelas(ctx, k, 1440 + i * 50, 350, 0.22, { nama: false, a: ramp(l, tV + 0.9, 0.4) })); }
-    L.kode(ctx, 140, 520, 1640, [["+", "$menu = Menu::lockForUpdate()->find($item['menu_id']);"], ["+", "if (! $menu) { throw ValidationException::withMessages([...]); }"]], { judul: "app/Services/Kasir.php · tambahan Opus", size: 30, a: ramp(l, tO, 0.5) });
-    if (l > tO) L.gelas(ctx, "opus", 1700, 860, 0.6, { nama: false });
+    L.kode(ctx, 140, 130, 1640, [["-", "'items.*.menu_id' => 'required|integer|exists:menus,id',"], ["+", "Rule::exists('menus', 'id')->whereNull('deleted_at')"], ["+", "Rule::exists('menus', 'id')->withoutTrashed()"]],
+      { judul: "app/Http/Controllers/PesananController.php · validasi pesanan", size: 30, a: ramp(l, tV, 0.5) });
+    if (l > tN - 0.3) MV.a.forEach((k, i) => L.gelas(ctx, k, 1240 + i * 56, 284, 0.24, { nama: false, a: ramp(l, tN - 0.3, 0.4) }));
+    if (l > tW - 0.3) MV.b.forEach((k, i) => L.gelas(ctx, k, 1240 + i * 56, 330, 0.24, { nama: false, a: ramp(l, tW - 0.3, 0.4) }));
+    const kotak = (y, w, t0, col) => { const u = eio((l - t0) / 0.5); if (u <= 0) return; ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = 4; ctx.beginPath(); ctx.roundRect(150, y, w * u, 40, 8); ctx.stroke(); ctx.restore(); };
+    kotak(255, 1060, tN, C.kuning); kotak(301, 1060, tW, C.pink);
+    if (l > tS) L.lencana(ctx, "bentuk beda, arti sama", 1560, 300, "#2F8F5B", l, tS, { size: 30, rot: -0.04 });
+    L.kode(ctx, 140, 440, 1640, [["-", "$menu = Menu::withTrashed()->lockForUpdate()->findOrFail($item['menu_id']);"], ["+", "$menu = Menu::lockForUpdate()->findOrFail($item['menu_id']);"]],
+      { judul: "app/Services/Kasir.php · kelima model", size: 30, a: ramp(l, tK, 0.5) });
+    L.kode(ctx, 140, 680, 1640, [["+", "$menu = Menu::lockForUpdate()->find($item['menu_id']);"], ["+", "if (! $menu) { throw ValidationException::withMessages([...]); }  // 'Menu tidak tersedia.'"]], { judul: "app/Services/Kasir.php · tambahan Opus", size: 30, a: ramp(l, tO, 0.5) });
+    if (l > tO) L.gelas(ctx, "opus", 1720, 640, 0.5, { nama: false, a: ramp(l, tO, 0.4) });
   };
   S.b4_6 = function (ctx, b, l, tt) {
     L.latar(ctx, tt);

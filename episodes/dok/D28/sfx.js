@@ -9,7 +9,11 @@
       out.push([+(c0 + 0.1).toFixed(3), "whoosh", 0.35]); out.push([+(c0 + 0.55).toFixed(3), "whoosh", 0.25]);
       for (let k = 0; k < 4; k++) out.push([+(c0 + 1.2 + k * 0.16).toFixed(3), "pop", 0.10 + k * 0.03]); out.push([+(c0 + 2.0).toFixed(3), "shimmer", 0.22]); });
     const A = (id, ph, kind, amp, off = 0) => out.push(K.sfxAt(TL, id, ph, off, kind, amp));
-    (K.d28sfx || []).forEach(x => A(...x));
+    const CUE = K.d28sfx || [["b0_1", "berkurang empat", "clack", 0.3], ["b0_3", "satu setengah dolar", "pop", 0.3], ["b0_5", "test tersembunyi", "shimmer", 0.2],
+      ["b3_6", "test yang hijau", "pop", 0.25], ["b3_7", "tujuh dari delapan", "boom", 0.3], ["b4_2", "lulus delapan dari delapan", "levelup", 0.22], ["b4_7", "tiga setengah detik", "kalah", 0.18],
+      ["b5_3", "sengaja salah", "clack", 0.3], ["b5_6", "modal tiga dolarnya habis", "boom", 0.25], ["b5_7", "modal tiga dolarnya habis", "boom", 0.25],
+      ["b5_9", "benar-benar bisa dimainkan", "levelup", 0.22], ["b6_1", "Fable paling mahal", "clack", 0.3], ["b6_1", "sembilan puluh satu sen", "pop", 0.3], ["b7_4", "membuktikannya sendiri", "shimmer", 0.2]];
+    CUE.forEach(x => A(...x));
     return out;
   };
 })(typeof window !== "undefined" ? window : globalThis);

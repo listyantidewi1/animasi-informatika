@@ -16,7 +16,9 @@
     const t3 = at(b, "tiga pelajaran", 4); papanPelajaran(ctx, l, -1, [t3, t3 + 0.5, t3 + 1.0]);
   };
   S.b7_2 = function (ctx, b, l, tt) { L.latar(ctx, tt); L.judul(ctx, "Tiga pelajaran", l, -9, { y: 190, size: 60 }); papanPelajaran(ctx, l, 0, [-9, -9, -9]); L.lingkari(ctx, 960, 330 - 18, 900, 80, l, 1.0, { col: C.pink }); };
-  S.b7_3 = function (ctx, b, l, tt) { L.latar(ctx, tt); L.judul(ctx, "Tiga pelajaran", l, -9, { y: 190, size: 60 }); papanPelajaran(ctx, l, 1, [-9, -9, -9]); L.lingkari(ctx, 960, 500 - 18, 900, 80, l, 1.0, { col: C.pink }); };
+  S.b7_3 = function (ctx, b, l, tt) { L.latar(ctx, tt); L.judul(ctx, "Tiga pelajaran", l, -9, { y: 190, size: 60 }); papanPelajaran(ctx, l, 1, [-9, -9, -9]); L.lingkari(ctx, 960, 500 - 18, 900, 80, l, 1.0, { col: C.pink });
+    const ns = [["lupa hapus file sementara", "opus", at(b, "lupa menghapus", 9)], ["fitur yang tidak diminta", "helium", at(b, "tidak diminta", 11)], ["modal habis sebelum memeriksa", "astra", at(b, "kehabisan modal", 13)]];
+    ns.forEach(([s, k, t0], i) => { if (l < t0) return; L.kertas(ctx, 170 + i * 540, 700, 500, 120, l, t0, (X, Y, w) => t(ctx, s, 30, 74, 34, { weight: 800, color: C.tinta, fit: w - 60 }), { rot: [-0.02, 0.012, -0.01][i], aksen: M[k].col, selotip: true }); }); };
   S.b7_4 = function (ctx, b, l, tt) {
     L.latar(ctx, tt);
     const tK = at(b, "semua fiturnya sudah berjalan", 3), tB = at(b, "membuktikannya sendiri", 7);
