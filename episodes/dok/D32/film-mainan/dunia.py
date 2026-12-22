@@ -280,10 +280,10 @@ def atur_pipa(o, titik, jari=None):
         p.radius = jari[k] if jari else 1
 
 
-def tulisan(teks, loc, ukuran, mat, induk=None, tebal=0.02, rot=(math.pi / 2, 0, 0), renggang=1.0):
+def tulisan(teks, loc, ukuran, mat, induk=None, tebal=0.02, rot=(math.pi / 2, 0, 0), renggang=1.0, huruf=FONT):
     cu = bpy.data.curves.new("teks", "FONT")
     cu.body = teks
-    cu.font = bpy.data.fonts.load(FONT, check_existing=True)
+    cu.font = bpy.data.fonts.load(huruf, check_existing=True)
     cu.size = ukuran
     cu.extrude = tebal
     cu.bevel_depth = min(tebal * 0.5, 0.012)
@@ -528,7 +528,8 @@ def bangun():
     pj = kosong("papan_judul", None, (0, -1.6, 12))
     kotak("papan_j", (0, 0, 0), (3.7, 0.16, 1.25), k_tua, pj, 0.07)
     kotak("bingkai_j", (0, 0.04, 0), (3.9, 0.12, 1.45), k_muda, pj, 0.08)
-    tulisan("Maling Tempe", (0, -0.1, 0.02), 0.52, cahaya("judul", "#FFF4DA", 0.35), pj, 0.04, renggang=1.06)
+    tulisan("Maling Tempe", (0, -0.1, 0.02), 0.6, cahaya("judul", "#FFF4DA", 0.35), pj, 0.012, renggang=1.05,
+            huruf=FONT.replace("Black", "Bold"))
     for x in (-1.5, 1.5):
         pipa("tali", [(x, 0, 0.7), (x * 1.02, 0, 3), (x, 0, 9)], 0.03, tanah_liat("tali", "#D9B77A", 0.9, 0.5, 14, 0), pj)
     g["judul"] = pj

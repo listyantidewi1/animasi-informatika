@@ -23,8 +23,8 @@
     if (u > 0) L.layar(ctx, x, y, lw, lh, tt, (cx, cy, cw, ch) => L.film(ctx, "mnk", cuplik, cx, cy, cw, ch));
     else L.film(ctx, "mnk", cuplik, 0, 0, 1920, 1080);
     ctx.save(); ctx.globalAlpha *= 1 - clamp(u * 2);
-    L.pil(ctx, "bukan rekaman kamera", 700, 985, C.krem, l, tK, { size: 38 });
-    L.pil(ctx, "semuanya kode dari AI", 1240, 985, C.bohlam, l, tC, { size: 38 }); ctx.restore();
+    L.pil(ctx, "bukan rekaman kamera", 700, 890, C.krem, l, tK, { size: 38 });
+    L.pil(ctx, "semuanya kode dari AI", 1240, 890, C.bohlam, l, tC, { size: 38 }); ctx.restore();
   };
   S.b0_0.noCam = true;
   S.b0_1 = function (ctx, b, l, tt) {

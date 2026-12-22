@@ -34,10 +34,11 @@
       t(ctx, "film.py", x + 36, y + 58, 30, { mono: true, weight: 800, color: C.bohlam });
       ["def gerak_kucing(k, t):", "    if t < 19.6:", "        # membeku seperti patung", "        # keberuntungan", "        lepas = t >= 15.6", "        ayun = 0.28 * math.sin(", "            (t - 14.0) * 5.0)"].forEach((s, i) =>
         t(ctx, s.slice(0, Math.floor(s.length * clamp((l - tP - i * 0.45) / 0.6))), x + 36, y + 124 + i * 54, 33, { mono: true, weight: 600, color: s.includes("#") ? "#8FB89A" : C.krem })); } });
-    const u = ramp(l, tB, 0.7);
+    const u = ramp(l, 0.5, 0.6);
     L.layar(ctx, 960, 250, 840, 472, tt, (cx, cy, cw, ch) => {
       // gambar terisi kotak demi kotak, seperti proses render
       const n = Math.floor(96 * clamp((l - tB - 0.2) / 2.2)); ctx.fillStyle = "#1A1F2E"; ctx.fillRect(cx, cy, cw, ch);
+      if (n < 96) { L.film(ctx, "o56", 9 + l * 0.8, cx, cy, cw, ch); if (n < 30) tanda(ctx, "film uji Opus 5.6", cx + 20, cy + 20, C.o56); }
       ctx.save(); ctx.beginPath(); for (let i = 0; i < 96; i++) { const j = (i * 37) % 96; if (i < n) ctx.rect(cx + (j % 12) * cw / 12, cy + Math.floor(j / 12) * ch / 8, cw / 12 + 0.6, ch / 8 + 0.6); } ctx.clip();
       L.film(ctx, "mnk", l < tS ? 7.6 : 7.6 + (l - tS) * 0.6, cx, cy, cw, ch); ctx.restore(); }, { a: u });
     L.pil(ctx, "Python + Blender (gratis)", 510, 850, C.bohlam, l, tB + 0.3, { size: 36 });
