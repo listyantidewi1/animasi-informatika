@@ -1,10 +1,10 @@
-# YouTube: D32 Claude Opus 5.6 Sudah Rilis: Benarkah Lebih Pintar dari Opus 5.5? Kami Uji dengan Film Kucing Maling Tempe
+# YouTube: D32 Claude Opus 5.6 Sudah Rilis: Benarkah Lebih Pintar dari Opus 5.5? Kami Uji dengan Film Maling Tempe
 
 ## Pengaturan unggah (wajib)
 - Penonton: **Tidak, video ini tidak dibuat untuk anak-anak**.
 - Konten diubah atau sintetis (AI use): **Tidak** (animasi digambar dengan kode; cuplikan film adalah animasi 3D buatan model yang diuji, jelas bukan rekaman nyata; narasi ElevenLabs tidak membuat video ini wajib berlabel, sesuai pedoman 17 Des).
 - Kategori: Sains & Teknologi (28).
-- Jadwal: **belum ada**, menunggu persetujuan Bu Dewi. Short diunggah manual oleh Bu Dewi.
+- Jadwal: disetujui Bu Dewi 22 Des 18.16 WIB; draf vidIQ 30b0843d-63c9-48d0-ba14-7701fe920107 (upload 196ee48a, thumbnail a873f643, kategori 28, AI use Tidak, Publik). Short diunggah manual oleh Bu Dewi.
 - Gaya visual baru "layar tancap malam" (lapangan kampung, layar kain bertiang bambu, bohlam, karcis untuk kartu bab), tanpa logo merek. Pembuka bergilir: "versi kecil dulu" (tiga cuplikan film tanpa nama pembuat, penonton diajak menebak; jawaban baru dibuka di bab 5).
 - Layar akhir: 20 detik terakhir (mulai sekitar 12:16, durasi total 12:36). Saran: D28 (Gemini Helium vs model frontier) dan D23 (AI bikin GTA 6), plus tombol subscribe.
 - Thumbnail: `thumbnail.jpg` ("OPUS 5.6 vs 5.5 vs GEMINI · Film kucing mana buatan AI terbaru?", tiga layar A/B/C tanpa nama, tidak membocorkan hasil).
@@ -12,11 +12,11 @@
 - Tidak ada bagian "Catatan Bu Dewi" di video ini.
 
 ## Judul
-Claude Opus 5.6 Sudah Rilis: Benarkah Lebih Pintar dari Opus 5.5? Kami Uji dengan Film Kucing Maling Tempe
+Claude Opus 5.6 Sudah Rilis: Benarkah Lebih Pintar dari Opus 5.5? Kami Uji dengan Film Maling Tempe
 
 ## Alternatif judul untuk A/B testing (Test & compare di YouTube Studio)
-- A (utama): Claude Opus 5.6 Sudah Rilis: Benarkah Lebih Pintar dari Opus 5.5? Kami Uji dengan Film Kucing Maling Tempe
-- B: Claude Opus 5.6 vs Opus 5.5 vs Gemini Helium: Tiga AI Membuat Film Animasi 3D dari Perintah yang Sama
+- A (utama): Claude Opus 5.6 Sudah Rilis: Benarkah Lebih Pintar dari Opus 5.5? Kami Uji dengan Film Maling Tempe
+- B: Claude Opus 5.6 vs Opus 5.5 vs Gemini Helium: Tiga AI Membuat Film Animasi 3D dari Satu Perintah
 - C: Apa yang Baru di Claude Opus 5.6, dan Apakah Kamu Perlu Pindah dari Opus 5.5?
 
 A memakai frasa yang sedang dicari ("Claude Opus 5.6") dan janji uji yang unik, B menonjolkan tiga nama model, C menjawab pertanyaan praktis. Ketiganya kalimat lengkap, paling banyak 100 karakter, dan tidak membocorkan hasil.
