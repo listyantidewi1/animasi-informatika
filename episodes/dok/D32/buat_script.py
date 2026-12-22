@@ -23,7 +23,8 @@ for i, b in enumerate(beats):
     if i == 0: b["lead"] = 0.3
     if i + 1 < len(beats) and beats[i + 1]["seg"] != b["seg"]:
         b.update(hold=5.3, cardDelay=2.5, cardFade=0.5); beats[i + 1].update(lead=1.8, cardOut=0.9)
-JEDA = {"b0_1": 1.4, "b0_3": 1.6, "b1_3": 1.4, "b1_4": 1.4, "b2_2": 1.4, "b4_2": 1.6, "b4_3": 2.0, "b4_4": 1.4}
+JEDA = {"b0_1": 1.4, "b0_3": 1.6, "b1_3": 1.4, "b1_4": 1.4, "b2_2": 1.4, "b4_2": 1.6, "b4_3": 2.0, "b4_4": 1.4,
+        "b5_3": 1.4, "b5_5": 3.0, "b5_7": 3.0, "b5_9": 2.5, "b5_10": 2.5, "b5_11": 1.6, "b5_14": 1.4, "b6_1": 1.4}
 for k, h in JEDA.items():
     b = next((b for b in beats if b["id"] == k), None)
     if b: b["hold"] = max(b["hold"], h)

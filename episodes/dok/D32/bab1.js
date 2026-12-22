@@ -45,19 +45,19 @@
   };
   function batang(ctx, x, y, w, judul, a5, a6, l, t0, t1, o = {}) {
     t(ctx, judul, x, y, 40, { weight: 900, color: C.tinta }); if (o.ket) t(ctx, o.ket, x, y + 44, 28, { weight: 600, color: C.tinta2 });
-    const mx = o.mx || 100, bw = w - 220;
+    const mx = o.mx || 100, bw = w - 170;
     [[a5, "Opus 5.5", "#A0823F", t0], [a6, "Opus 5.6", "#B4541C", t1]].forEach(([v, lab, col, tq], i) => { const yy = y + 90 + i * 84, u = eio(clamp((l - tq) / 0.9));
-      t(ctx, lab, x, yy + 40, 32, { weight: 800, color: C.tinta2 }); ctx.fillStyle = "rgba(30,34,48,0.1)"; ctx.fillRect(x + 160, yy + 8, bw, 46);
-      ctx.fillStyle = col; ctx.fillRect(x + 160, yy + 8, bw * v / mx * u, 46);
-      if (u > 0.05) t(ctx, (v * u).toFixed(1).replace(".", ",") + (o.persen === false ? "" : "%"), x + 170 + bw * v / mx * u, yy + 44, 34, { weight: 900, color: C.tinta }); });
+      t(ctx, lab, x, yy + 40, 32, { weight: 800, color: C.tinta2 }); ctx.fillStyle = "rgba(30,34,48,0.1)"; ctx.fillRect(x + 150, yy + 8, bw - 60, 46);
+      ctx.fillStyle = col; ctx.fillRect(x + 150, yy + 8, (bw - 60) * v / mx * u, 46);
+      if (u > 0.05) t(ctx, (v * u).toFixed(1).replace(".", ",") + (o.persen === false ? "" : "%"), x + 158 + (bw - 60) * v / mx * u, yy + 44, 30, { weight: 900, color: C.tinta }); });
   }
   S.b1_3 = function (ctx, b, l, tt) {
     L.latar(ctx, tt);
     const tF = at(b, "FrontierCode", 2), tF6 = at(b, "lima puluh tujuh", 7), tT = at(b, "Terminal-Bench", 10), tT6 = at(b, "tujuh puluh tiga", 15);
     layarBesar(ctx, tt, (x, y, w, h) => {
       t(ctx, "SKOR RESMI DARI ANTHROPIC", x + w / 2, y + 60, 30, { mono: true, weight: 700, color: C.tinta2, align: "center", ls: 3 });
-      if (l > tF - 0.3) batang(ctx, x + 70, y + 130, w - 140, "FrontierCode 2.0", 47.3, 57.6, l, tF + 0.5, tF6, { ket: "tes coding untuk agen AI" });
-      if (l > tT - 0.3) batang(ctx, x + 70, y + 360, w - 140, "Terminal-Bench 4.1", 69.2, 73.0, l, tT + 0.5, tT6, { ket: "tes bekerja di terminal" }); });
+      if (l > tF - 0.3) batang(ctx, x + 50, y + 130, w / 2 - 70, "FrontierCode 2.0", 47.3, 57.6, l, tF + 0.5, tF6, { ket: "tes coding untuk agen AI" });
+      if (l > tT - 0.3) batang(ctx, x + w / 2 + 20, y + 130, w / 2 - 70, "Terminal-Bench 4.1", 69.2, 73.0, l, tT + 0.5, tT6, { ket: "tes bekerja di terminal" }); });
     L.sumber(ctx, "anthropic.com/news/claude-opus-5-6", ramp(l, tF, 0.5));
   };
   S.b1_4 = function (ctx, b, l, tt) {

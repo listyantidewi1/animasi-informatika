@@ -9,7 +9,7 @@
     const lw = 520, lh = 292, gap = 60, x0 = 960 - (lw * 3 + gap * 2) / 2, y = o.y || 300;
     ACAK.forEach((k, i) => { const x = x0 + i * (lw + gap), u = ramp(l, (o.t0 || 0.2) + i * 0.35, 0.5);
       L.layar(ctx, x, y, lw, lh, tt, (cx, cy, cw, ch) => L.film(ctx, k, (o.detik || 8) + ((tt * 0.8) % 6), cx, cy, cw, ch), { a: u });
-      t(ctx, "ABC"[i], x + lw / 2, y + lh + 90, 72, { weight: 900, color: C.bohlam, align: "center", a: u });
+      if (o.huruf !== false) t(ctx, "ABC"[i], x + lw / 2, y + lh + 90, 72, { weight: 900, color: C.bohlam, align: "center", a: u });
       if (o.tanya) t(ctx, "?", x + lw / 2, y + lh + 170, 64, { weight: 900, color: C.krem, align: "center", a: ramp(l, o.tanya + i * 0.25, 0.4) }); });
   }
   S.b0_1 = function (ctx, b, l, tt) {
@@ -22,7 +22,7 @@
   };
   S.b0_2 = function (ctx, b, l, tt) {
     L.latar(ctx, tt, { gelap: 0.15 });
-    ctx.save(); ctx.globalAlpha *= 0.45; tigaLayar(ctx, tt, 99, { y: 200 }); ctx.restore();
+    ctx.save(); ctx.globalAlpha *= 0.45; tigaLayar(ctx, tt, 99, { y: 200, huruf: false }); ctx.restore();
     const t1 = at(b, "Claude Opus 5.6", 0.8), t2 = at(b, "Opus 5.5", 5), t3 = at(b, "Gemini Helium", 8.5);
     [["o56", t1], ["o55", t2], ["hel", t3]].forEach(([k, t0], i) => L.peserta(ctx, k, 480 + i * 480, 660, 1.05, l, t0, { glow: true }));
     t(ctx, "terbaru, baru dirilis", 480, 880, 30, { weight: 700, color: C.o56, align: "center", a: ramp(l, t1 + 1.5, 0.4) });

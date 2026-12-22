@@ -12,3 +12,9 @@
     return out;
   };
 })(typeof window !== "undefined" ? window : globalThis);
+(function (g) { const K = g.Kiko;
+  K.d32sfx = [["b0_3", "Simpan dulu", "pop", 0.5], ["b4_3", "ketiga model menjawab", "shimmer", 0.5], ["b4_5", "jauh lebih sulit", "pop", 0.45],
+    ["b5_10", "Film A dibuat", "pop", 0.55, 1.0], ["b5_10", "Film B dibuat", "pop", 0.55, 1.0], ["b5_10", "Film C dibuat", "pop", 0.55, 1.0],
+    ["b5_11", "nilai delapan", "clack", 0.5], ["b5_11", "tujuh setengah", "clack", 0.5], ["b5_11", "enam setengah", "clack", 0.5],
+    ["b5_14", "tidak membayar", "boom", 0.35], ["b6_1", "hampir pasti ya", "levelup", 0.4]];
+})(typeof window !== "undefined" ? window : globalThis);
