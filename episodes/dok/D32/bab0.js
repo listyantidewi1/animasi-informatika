@@ -1,4 +1,4 @@
-/* D32 bab 0 — Kait (pembuka "versi kecil dulu"): layar tancap memutar tiga cuplikan film Maling Tempe berlabel A, B, C tanpa nama
+/* D32 bab 0 — Kait: cuplikan film boneka satu layar penuh (pembuatnya disebut "AI yang baru dirilis"), lalu layar tancap memutar tiga cuplikan film Maling Tempe berlabel A, B, C tanpa nama
    pembuatnya, lalu tiga keping peserta muncul dengan tanda tanya, ajakan menebak, dan dua janji keterampilan. Jawaban belum dibuka. */
 (function (g) {
   const K = g.Kiko, D = K.dok, L = K.d32, C = L.C;
@@ -12,6 +12,21 @@
       if (o.huruf !== false) t(ctx, "ABC"[i], x + lw / 2, y + lh + 90, 72, { weight: 900, color: C.bohlam, align: "center", a: u });
       if (o.tanya) t(ctx, "?", x + lw / 2, y + lh + 170, 64, { weight: 900, color: C.krem, align: "center", a: ramp(l, o.tanya + i * 0.25, 0.4) }); });
   }
+  // film boneka satu layar penuh, lalu mengecil ke layar tancap menjelang akhir beat
+  S.b0_0 = function (ctx, b, l, tt) {
+    const tK = at(b, "tidak direkam", 1), tC = at(b, "adalah kode", 7), tN = at(b, "Namun", 11), u = eio(clamp((l - tN) / 1.1));
+    // potongan cepat: mengintip, berjingkat, menyambar tempe, ibu menoleh, lalu membeku (akhir cerita tidak dibocorkan)
+    const P = [[0, 5.2, 1], [1.75, 8.0, 1], [3.6, 10.4, 1], [5.4, 13.0, 1], [6.4, 14.05, 0.45]]; let d = P[0]; for (const q of P) if (l >= q[0]) d = q;
+    const cuplik = Math.min(17.9, d[1] + (l - d[0]) * d[2]);
+    L.latar(ctx, tt, { gelap: 0.2 });
+    const lw = lerp(1920, 1180, u), lh = lw * 9 / 16, x = 960 - lw / 2, y = lerp(0, 170, u);
+    if (u > 0) L.layar(ctx, x, y, lw, lh, tt, (cx, cy, cw, ch) => L.film(ctx, "mnk", cuplik, cx, cy, cw, ch));
+    else L.film(ctx, "mnk", cuplik, 0, 0, 1920, 1080);
+    ctx.save(); ctx.globalAlpha *= 1 - clamp(u * 2);
+    L.pil(ctx, "bukan rekaman kamera", 700, 985, C.krem, l, tK, { size: 38 });
+    L.pil(ctx, "semuanya kode dari AI", 1240, 985, C.bohlam, l, tC, { size: 38 }); ctx.restore();
+  };
+  S.b0_0.noCam = true;
   S.b0_1 = function (ctx, b, l, tt) {
     L.latar(ctx, tt);
     tigaLayar(ctx, tt, l, { t0: 0.2 });

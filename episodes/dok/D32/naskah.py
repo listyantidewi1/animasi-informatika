@@ -1,8 +1,11 @@
 # D32 naskah per beat. Bab 0-4 final (22 Des 2026); bab 5-6 diisi setelah hasil film Maling Tempe masuk.
+# Versi 2 (Bu Dewi 22 Des 20.44 WIB): b0_0 dan bab 6 baru memakai film "Maling Tempe versi boneka" (film-mainan/, Blender tanpa GPU, ditulis Opus 5.6).
 # Gaya: kalimat lengkap dengan kata sambung (suntingan Bu Dewi), pembuka "versi kecil dulu", misteri A/B/C dijaga sampai bab 5.
 SEG = ["Kait", "Apa yang baru di Opus 5.6", "Pertanyaan yang dialihkan ke model lama", "Aturan main uji kita",
-       "Ronde 1: membaca grafik dan denah", "Ronde 2: film Maling Tempe", "Jadi, perlu pindah ke Opus 5.6?"]
+       "Ronde 1: membaca grafik dan denah", "Ronde 2: film Maling Tempe", "Kalau Opus 5.6 diberi alat yang lebih kuat",
+       "Jadi, perlu pindah ke Opus 5.6?"]
 BEATS = [
+ ("b0_0", "Kucing berbulu ini tidak direkam dengan kamera, dan tidak digambar satu per satu oleh animator. Seluruh adegannya adalah kode, yang ditulis oleh AI yang baru saja dirilis. Namun, sebelum kita menonton film ini sampai selesai, ada ujian yang lebih adil."),
  ("b0_1", "Tiga film pendek ini dibuat oleh tiga AI yang berbeda, dari perintah yang sama persis, dan masing-masing hanya diberi waktu empat puluh lima menit."),
  ("b0_2", "Satu film dibuat oleh Claude Opus 5.6, model terbaru Anthropic yang baru saja dirilis. Satu lagi dibuat oleh pendahulunya, Opus 5.5. Film yang ketiga dibuat oleh Gemini Helium, model murah dari Google."),
  ("b0_3", "Bisakah kamu menebak, film mana buatan model yang mana? Simpan dulu tebakanmu, karena jawabannya baru kita buka di ronde kedua."),
@@ -39,9 +42,15 @@ BEATS = [
  ("b5_12", "Perlu kami sampaikan juga bahwa kanal ini memakai Claude untuk produksi. Karena itu, kode dan rekaman ketiga film kami unggah ke GitHub, supaya kamu bisa menilainya sendiri. Tautannya ada di deskripsi."),
  ("b5_13", "Sekarang, lihat ongkosnya. Helium selesai paling cepat, hanya delapan menit, dan memakai sekitar dua persen kuota mingguan Gemini. Opus 5.6 bekerja selama empat puluh satu menit, sedangkan Opus 5.5 bekerja selama tiga puluh delapan menit."),
  ("b5_14", "Menariknya, Opus 5.6 hanya membutuhkan seratus empat puluh tiga giliran, jauh lebih sedikit daripada Opus 5.5 yang membutuhkan seratus delapan puluh sembilan giliran. Biaya setaranya pun lebih murah, yaitu sembilan dolar tujuh puluh sen, dibandingkan sebelas dolar enam puluh tujuh sen. Kami tidak membayar biaya itu, karena semuanya memakai langganan. Angka itu hanya perkiraan Claude Code seandainya pekerjaan yang sama dibayar lewat API."),
- ("b6_1", "Jadi, perlukah kamu pindah ke Opus 5.6? Kalau kamu sudah berlangganan Claude, jawabannya hampir pasti ya, karena harganya sama, hasilnya lebih rapi, dan pekerjaannya selesai dengan langkah yang lebih sedikit."),
- ("b6_2", "Untuk tugas ringan, seperti membaca grafik atau menjawab soal, perbedaannya kecil. Di uji kita, ketiga model sama-sama menjawab dua belas soal dengan benar, jadi model yang lebih murah pun sudah cukup."),
- ("b6_3", "Helium tetap pilihan yang menarik. Dalam delapan menit, ia menghasilkan film utuh dengan lelucon yang cerdas. Kalau kamu butuh draf yang cepat dan murah, Helium layak dicoba, lalu hasilnya kamu rapikan sendiri."),
- ("b6_4", "Yang perlu kamu waspadai adalah aturan pengalihan. Kalau pekerjaanmu menyentuh biologi, kriptografi, atau riset pelatihan model, sebagian jawabanmu akan datang dari model yang lebih lama, jadi perhatikan pemberitahuannya."),
- ("b6_5", "Ini hanya satu uji dengan satu cerita, jadi hasilnya bisa berbeda pada tugasmu. Menurutmu, film mana yang paling lucu? Tulis A, B, atau C di kolom komentar, dan ceritakan tugas apa yang ingin kamu ujikan ke Opus 5.6 berikutnya."),
+ ("b6_1", "Setelah ujinya selesai, kami masih penasaran. Ketiga film tadi dibuat dalam empat puluh lima menit, dan semuanya harus bisa berjalan langsung di browser. Bagaimana hasilnya kalau Opus 5.6 memakai alat yang lebih kuat, dan boleh memperbaiki filmnya berkali-kali?"),
+ ("b6_2", "Kami memberinya cerita yang sama, yaitu Maling Tempe. Kali ini, Opus 5.6 menulis kode Python untuk Blender, aplikasi animasi tiga dimensi yang gratis, dengan gaya film boneka. Setiap gambar dihitung satu per satu, sehingga bulu, cahaya, dan bayangannya bisa jauh lebih halus."),
+ ("b6_3", "Inilah hasilnya. Selamat menonton, Maling Tempe versi boneka."),
+ ("b6_4", "Film ini tidak langsung jadi sebagus itu. Pada gambar uji pertama, warnanya terlalu jingga, kelopak mata kucing setengah tertutup, dan ekornya gundul. Opus 5.6 melihat hasil gambarnya sendiri, mencari kekurangannya, lalu memperbaiki kodenya sampai enam putaran."),
+ ("b6_5", "Semuanya dirender di komputer cloud biasa, tanpa kartu grafis. Setiap gambar membutuhkan waktu sekitar setengah menit, dan film ini terdiri atas dua ratus delapan puluh delapan gambar. Jadi, waktu untuk merendernya saja sekitar dua setengah jam."),
+ ("b6_6", "Namun, film boneka ini tidak ikut dinilai, karena aturannya berbeda, dan Opus 5.5 maupun Helium belum mendapat kesempatan yang sama. Pelajarannya, hasil akhir AI tidak hanya ditentukan oleh modelnya, tetapi juga oleh alat, waktu, dan kesempatan untuk memeriksa pekerjaannya sendiri."),
+ ("b7_1", "Jadi, perlukah kamu pindah ke Opus 5.6? Kalau kamu sudah berlangganan Claude, jawabannya hampir pasti ya, karena harganya sama, hasilnya lebih rapi, dan pekerjaannya selesai dengan langkah yang lebih sedikit."),
+ ("b7_2", "Untuk tugas ringan, seperti membaca grafik atau menjawab soal, perbedaannya kecil. Di uji kita, ketiga model sama-sama menjawab dua belas soal dengan benar, jadi model yang lebih murah pun sudah cukup."),
+ ("b7_3", "Helium tetap pilihan yang menarik. Dalam delapan menit, ia menghasilkan film utuh dengan lelucon yang cerdas. Kalau kamu butuh draf yang cepat dan murah, Helium layak dicoba, lalu hasilnya kamu rapikan sendiri."),
+ ("b7_4", "Yang perlu kamu waspadai adalah aturan pengalihan. Kalau pekerjaanmu menyentuh biologi, kriptografi, atau riset pelatihan model, sebagian jawabanmu akan datang dari model yang lebih lama, jadi perhatikan pemberitahuannya."),
+ ("b7_5", "Ini hanya satu uji dengan satu cerita, jadi hasilnya bisa berbeda pada tugasmu. Menurutmu, film mana yang paling lucu? Tulis A, B, atau C di kolom komentar, dan ceritakan tugas apa yang ingin kamu ujikan ke Opus 5.6 berikutnya."),
 ]

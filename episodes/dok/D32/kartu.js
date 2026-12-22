@@ -27,7 +27,7 @@
       cap(ctx, "MASUK", x0 + w - 420, y0 + h - 70, ct - 1.8, C.merah, 34); } });
     ctx.restore();
   };
-  function hud(ctx, b, l) { if (!b.seg) return; const bs = beats(), i = bs.findIndex(x => x.id === b.id), pv = bs[i - 1]; if (i < 0) return; let a = 1;
+  function hud(ctx, b, l) { if (!b.seg || (K.d32tanpaHud && K.d32tanpaHud(b, l))) return; const bs = beats(), i = bs.findIndex(x => x.id === b.id), pv = bs[i - 1]; if (i < 0) return; let a = 1;
     if (pv && pv.seg !== b.seg) a = clamp((l - (b.cardOut || 0.9) - 0.2) / 0.4); if (a <= 0) return;
     const s = `bab ${b.seg}/${NB()}`; ctx.save(); ctx.globalAlpha *= a * 0.95; ctx.font = `800 26px ${L19.MONO}`; const w = ctx.measureText(s).width + 50;
     ctx.fillStyle = "#F4D9A0"; ctx.beginPath(); ctx.roundRect(1810 - w, 42, w, 46, 6); ctx.fill(); ctx.fillStyle = "rgba(160,40,30,0.6)"; ctx.fillRect(1810 - w, 42, 6, 46);

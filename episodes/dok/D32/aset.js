@@ -7,6 +7,7 @@
   const muat = f => { A.n++; const im = new Image(); im.onload = () => { A.ok++; }; im.onerror = () => { A.ok++; (g.__missing = g.__missing || []).push("ASET:" + f); }; im.src = base + f + ".jpg"; A.img[f] = im; };
   Object.keys(R).forEach(k => R[k].forEach(i => muat(`film_${k}_${String(i).padStart(4, "0")}`)));
   [1, 2, 3, 4].forEach(i => muat("grafik_" + i));
+  ["boneka_lembar", "boneka_uji_68", "boneka_uji_186"].forEach(muat);
   let r = false;
   Object.defineProperty(g, "__ready", { configurable: true, get() { return r && A.ok >= A.n && (!g.document.fonts || g.document.fonts.status === "loaded"); }, set(v) { r = v; } });
 })(typeof window !== "undefined" ? window : globalThis);

@@ -1,20 +1,16 @@
-// Thumbnail D32: layar tancap malam, tiga cuplikan film Maling Tempe berlabel A/B/C tanpa nama pembuat. Tidak membocorkan hasil.
+// Thumbnail D32 versi A: kucing film boneka membeku dengan tempe di mulut (film-mainan/sampul.py). Hanya bertanya, tidak membocorkan hasil uji.
+// Versi B (tiga cuplikan A/B/C) ada di thumbnail_b.js.
 let selesai = false; Object.defineProperty(window, "__ok", { configurable: true, get: () => selesai, set: () => {} });
 const K = Kiko, L = K.d32, C = L.C, t = L.t;
-const pilih = [["hel", 15.0], ["o56", 13.8], ["o55", 19.4]];
-const muat = ([k, s]) => new Promise(ok => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); im.src = `aset/film_${k}_${String(Math.round(s * 30)).padStart(4, "0")}.jpg`; });
-Promise.all(pilih.map(muat)).then(ims => {
-  L.latar(ctx, 3, { gelap: 0.1, bulan: false });
-  const lw = 590, lh = 332, gap = 40, x0 = 960 - (lw * 3 + gap * 2) / 2, y = 470;
-  ims.forEach((im, i) => { const x = x0 + i * (lw + gap);
-    L.layar(ctx, x, y, lw, lh, 3, (cx, cy, cw, ch) => { if (im) ctx.drawImage(im, cx, cy, cw, ch); });
-    ctx.fillStyle = "rgba(5,8,18,0.85)"; ctx.beginPath(); ctx.arc(x + lw / 2, y + lh + 30, 62, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = C.bohlam; ctx.lineWidth = 6; ctx.stroke();
-    t(ctx, "ABC"[i] + "?", x + lw / 2, y + lh + 56, 70, { weight: 900, color: C.bohlam, align: "center" }); });
-  t(ctx, "OPUS 5.6", 110, 190, 150, { weight: 900, color: C.o56 });
-  t(ctx, "vs 5.5", 830, 190, 110, { weight: 900, color: C.o55 });
-  t(ctx, "vs GEMINI", 1255, 190, 110, { weight: 900, color: C.hel });
-  ctx.fillStyle = "#F4EFE2"; ctx.beginPath(); ctx.roundRect(110, 250, 1700, 120, 18); ctx.fill();
-  t(ctx, "Film kucing mana buatan AI terbaru?", 960, 335, 76, { weight: 900, color: "#1E2230", align: "center", fit: 1640 });
-  selesai = true;
-});
+const im = new Image(); im.onload = () => {
+  ctx.drawImage(im, 0, 0, 1920, 1080);
+  const g = ctx.createLinearGradient(0, 0, 1050, 0); g.addColorStop(0, "rgba(6,20,22,0.82)"); g.addColorStop(0.55, "rgba(6,20,22,0.55)"); g.addColorStop(1, "rgba(6,20,22,0)");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, 1050, 1080);
+  const tebal = (s, x, y, sz, col) => { ctx.save(); ctx.font = `900 ${sz}px ${L.SANS}`; ctx.lineJoin = "round"; ctx.lineWidth = sz * 0.16; ctx.strokeStyle = "rgba(8,14,18,0.95)"; ctx.strokeText(s, x, y); ctx.fillStyle = col; ctx.fillText(s, x, y); ctx.restore(); };
+  tebal("SEMUA INI", 70, 290, 168, "#FFFFFF");
+  tebal("CUMA", 70, 480, 200, "#FFD23F");
+  tebal("KODE?", 70, 680, 200, "#FFD23F");
+  ctx.fillStyle = C.o56; ctx.beginPath(); ctx.roundRect(70, 760, 640, 124, 20); ctx.fill();
+  t(ctx, "Claude Opus 5.6", 390, 845, 74, { weight: 900, color: "#1A1008", align: "center", fit: 590 });
+  selesai = true; };
+im.src = "aset/boneka_sampul.jpg";
