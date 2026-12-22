@@ -30,7 +30,7 @@ def _bulu(nama, polos=None, dada=False, kepala=False, skema="oranye"):
         b.inputs["Base Color"].default_value = _hex(polos)
         if min(_hex(polos)[:3]) > 0.6:  # bulu terang: cahaya di antara helai supaya tidak tampak kelabu
             b.inputs["Emission Color"].default_value = _hex(polos)
-            b.inputs["Emission Strength"].default_value = 0.16
+            b.inputs["Emission Strength"].default_value = 0.24
         _mat[nama] = m
         return m
     tc = n.new("ShaderNodeTexCoord")
@@ -50,7 +50,7 @@ def _bulu(nama, polos=None, dada=False, kepala=False, skema="oranye"):
 
     if skema == "putih":
         b.inputs["Emission Color"].default_value = _hex(terang)
-        b.inputs["Emission Strength"].default_value = 0.16
+        b.inputs["Emission Strength"].default_value = 0.24
     if dada or kepala:
         # bercak krem: jarak ke titik di depan badan / moncong
         vd = n.new("ShaderNodeVectorMath")
@@ -147,7 +147,7 @@ class Kucing:
         # mata: bola putih mengilap, iris, pupil, dan kelopak
         putih = tanah_liat("putih_mata", "#FFFDF5", 0.08, 0, 3, 0, None, 1.0)
         iris = tanah_liat("iris" + bola_mata, bola_mata, 0.08, 0, 3, 0, None, 1.0)
-        hitam = tanah_liat("pupil", "#0A0808", 0.04, 0, 3, 0, None, 1.0)
+        hitam = tanah_liat("pupil", "#0A0808", 0.45, 0, 3, 0, None, 0.0)
         kilau = _kilau()
         self.mata, self.kelopak, self.pupil, self.kilau = [], [], [], []
         for s in (-1, 1):
@@ -285,7 +285,7 @@ class Ibu:
         bola("hijab", (0, 0.05, 0.55), (0.62, 0.6, 0.63), hijab, K, 48, lambda v: Vector((v.x, v.y * (1.08 if v.y > 0 else 1), v.z)))
         bola("wajah", (0, -0.17, 0.52), (0.48, 0.46, 0.47), kulit, K, 48)
         self.mata, self.alis = [], []
-        hitam = tanah_liat("pupil", "#0A0808", 0.04, 0, 3, 0, None, 1.0)
+        hitam = tanah_liat("pupil", "#0A0808", 0.45, 0, 3, 0, None, 0.0)
         alis = tanah_liat("alis", "#4A2716", 0.7, 0, 3, 0)
         for s in (-1, 1):
             m = bola("mata_ibu", (s * 0.17, -0.595, 0.56), (0.055, 0.035, 0.075), hitam, K, 24)

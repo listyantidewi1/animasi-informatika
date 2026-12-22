@@ -372,13 +372,13 @@ def bangun():
     rangka = logam("rangka", "#D9DEE2", 0.28)
     for x in (-1.06, 1.06):
         for y in (-0.53, 0.53):
-            kotak("tiang", (x, y, 0.8), (0.06, 0.06, 1.6), rangka, et, 0.015)
+            kotak("tiang", (x, y, 0.8), (0.074, 0.074, 1.64), rangka, et, 0.012)
     for y in (-0.53, 0.53):
         for z in (0.03, 1.58):
-            kotak("rel", (0, y, z), (2.16, 0.06, 0.06), rangka, et, 0.015)
+            kotak("rel", (0, y, z), (2.08, 0.06, 0.06), rangka, et, 0.015)
     for x in (-1.06, 1.06):
         for z in (0.03, 1.58):
-            kotak("rel", (x, 0, z), (0.06, 1.06, 0.06), rangka, et, 0.015)
+            kotak("rel", (x, 0, z), (0.052, 1.02, 0.052), rangka, et, 0.015)
     kc = kaca()
     kotak("kaca_dpn", (0, -0.53, 0.8), (2.06, 0.012, 1.5), kc, et, 0)
     kotak("kaca_knn", (1.06, 0, 0.8), (0.012, 1.0, 1.5), kc, et, 0)
