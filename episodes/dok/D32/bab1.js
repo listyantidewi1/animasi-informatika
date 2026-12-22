@@ -15,13 +15,13 @@
       t(ctx, "Claude Opus 5.6", x + w / 2, y + 250, 110, { weight: 900, color: "#B4541C", align: "center", a: ramp(l, 0.3, 0.6) });
       t(ctx, "+ Sonnet 5.6", x + w / 2, y + 370, 72, { weight: 800, color: C.tinta, align: "center", a: ramp(l, tS, 0.4) });
     });
+    L.penonton(ctx, tt); // digambar sebelum papan harga supaya label harga tidak tertutup
     // papan harga di gerobak
-    const u = ramp(l, tH, 0.5); if (u > 0) { L.panel(ctx, 1230, 560, 560, 300, { a: u, dy: (1 - u) * 40, col: C.bohlam, isi: (x, y, w) => {
+    const u = ramp(l, tH, 0.5); if (u > 0) { L.panel(ctx, 1230, 520, 560, 300, { a: u, dy: (1 - u) * 40, col: C.bohlam, isi: (x, y, w) => {
       t(ctx, "HARGA PER 1 JUTA TOKEN", x + w / 2, y + 56, 28, { mono: true, weight: 700, color: C.bohlam, align: "center", ls: 2 });
       t(ctx, "masukan", x + 50, y + 135, 36, { weight: 700, color: C.krem2 }); t(ctx, "$4", x + w - 50, y + 140, 64, { weight: 900, color: C.krem, align: "right", a: ramp(l, t4, 0.3) });
       t(ctx, "keluaran", x + 50, y + 225, 36, { weight: 700, color: C.krem2 }); t(ctx, "$20", x + w - 50, y + 230, 64, { weight: 900, color: C.krem, align: "right", a: ramp(l, t20, 0.3) }); } });
-      L.pil(ctx, "sama dengan Opus 5.5", 1510, 900, C.benar, l, t20 + 1.2, { size: 32 }); }
-    L.penonton(ctx, tt);
+      L.pil(ctx, "sama dengan Opus 5.5", 1510, 868, C.benar, l, t20 + 1.2, { size: 32 }); }
   };
   const IKON = {
     mata: (ctx, s) => { ctx.strokeStyle = C.tinta; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(-60 * s, 0); ctx.quadraticCurveTo(0, -55 * s, 60 * s, 0); ctx.quadraticCurveTo(0, 55 * s, -60 * s, 0); ctx.stroke();
