@@ -1,0 +1,30 @@
+# D32 naskah per beat. Bab 0-4 final (22 Des 2026); bab 5-6 diisi setelah hasil film Maling Tempe masuk.
+# Gaya: kalimat lengkap dengan kata sambung (suntingan Bu Dewi), pembuka "versi kecil dulu", misteri A/B/C dijaga sampai bab 5.
+SEG = ["Kait", "Apa yang baru di Opus 5.6", "Pertanyaan yang dialihkan ke model lama", "Aturan main uji kita",
+       "Ronde 1: membaca grafik dan denah", "Ronde 2: film Maling Tempe", "Jadi, perlu pindah ke Opus 5.6?"]
+BEATS = [
+ ("b0_1", "Tiga film pendek ini dibuat oleh tiga AI yang berbeda, dari perintah yang sama persis, dan masing-masing hanya diberi waktu empat puluh lima menit."),
+ ("b0_2", "Satu film dibuat oleh Claude Opus 5.6, model terbaru Anthropic yang baru saja dirilis. Satu lagi dibuat oleh pendahulunya, Opus 5.5. Film yang ketiga dibuat oleh Gemini Helium, model murah dari Google."),
+ ("b0_3", "Bisakah kamu menebak, film mana buatan model yang mana? Simpan dulu tebakanmu, karena jawabannya baru kita buka di ronde kedua."),
+ ("b0_4", "Setelah menonton, kamu akan tahu apa saja yang benar-benar baru di Opus 5.6, dan apakah kamu perlu pindah ke model ini untuk pekerjaanmu."),
+ ("b1_1", "Claude Opus 5.6 dirilis pada tanggal dua puluh satu Desember 2026, bersamaan dengan Sonnet 5.6. Harganya tidak naik, yaitu empat dolar untuk setiap satu juta token masukan dan dua puluh dolar untuk setiap satu juta token keluaran, sama seperti Opus 5.5."),
+ ("b1_2", "Menurut Anthropic, peningkatan terbesarnya ada pada penglihatan dan pemahaman ruang. Opus 5.6 diklaim lebih teliti membaca grafik yang padat, lebih jago membuat tampilan web, dan bisa membuat gambar maupun video dengan cara menulis kode, walaupun ia tidak dilatih sebagai model gambar."),
+ ("b1_3", "Angka resminya juga naik. Pada FrontierCode, tes coding untuk agen AI, skornya naik dari empat puluh tujuh koma tiga persen menjadi lima puluh tujuh koma enam persen. Pada Terminal-Bench, tes bekerja di terminal, skornya naik dari enam puluh sembilan koma dua persen menjadi tujuh puluh tiga persen."),
+ ("b1_4", "Tetapi, ingat bahwa angka itu berasal dari Anthropic sendiri. Lembaga penguji independen Artificial Analysis menempatkan Opus 5.6 di peringkat pertama indeks kecerdasannya, sepuluh poin di atas Opus 5.5. Namun, mereka juga menemukan bahwa pada satu tes pekerjaan kantor, kedua model baru justru sedikit lebih buruk daripada pendahulunya."),
+ ("b1_5", "Ada dua kabar baik untuk pengguna biasa. Pengguna Claude gratis sekarang otomatis memakai Sonnet 5.6, dan sampai tanggal tiga Januari, batas pemakaian paket berbayar dinaikkan sampai dua kali lipat."),
+ ("b2_1", "Namun, Opus 5.6 juga membawa aturan yang membuat banyak orang marah. Sebagian pertanyaan tidak lagi dijawab oleh Opus 5.6, tetapi dialihkan ke model yang lebih lama, dan pengguna diberi pemberitahuan."),
+ ("b2_2", "Ada tiga jenis pertanyaan yang dialihkan. Pertanyaan biologi yang berisiko dialihkan ke Opus 5, karena tanpa pengaman, Opus 5.6 dinilai sudah mencapai ambang bahaya senjata biologis yang disebut CB-2. Pertanyaan riset kriptografi, teori bilangan, teori kompleksitas, dan algoritma kuantum dialihkan ke Opus 5.5."),
+ ("b2_3", "Jenis yang ketiga adalah riset pretraining, yaitu riset tentang cara melatih model bahasa besar dari awal. Aturan ini hanya berlaku di Opus 5.6, dan sudah kita bahas lengkap di video sebelumnya. Anthropic memperkirakan aturan ini menyentuh kurang dari nol koma satu persen sesi."),
+ ("b2_4", "Kritiknya keras. Kepala Hugging Face, Clément Delangue, menyebut aturan ini sebagai keputusan yang sangat buruk, dan banyak pengembang menilainya mematikan persaingan. Anthropic tetap pada pendiriannya, dan berjanji melonggarkan pengamannya bila salah blokirnya berkurang."),
+ ("b2_5", "Untuk sebagian besar murid, guru, dan programmer, aturan ini hampir tidak terasa. Membuat aplikasi web, membaca data, atau membuat animasi, semuanya tetap dikerjakan Opus 5.6. Jadi, mari kita uji pekerjaan seperti itu."),
+ ("b3_1", "Aturan uji kita sederhana. Ketiga model menerima perintah yang sama persis, bekerja di laptop yang sama, dan diberi batas waktu empat puluh lima menit untuk setiap tugas."),
+ ("b3_2", "Kali ini kami tidak memakai kunci API. Kedua Opus dijalankan lewat Claude Code dengan langganan Claude, sedangkan Helium dijalankan lewat Antigravity dengan langganan Gemini, sama seperti cara kebanyakan orang memakainya sehari-hari."),
+ ("b3_3", "Ujinya terdiri atas dua ronde. Ronde pertama menguji klaim penglihatan, yaitu membaca empat gambar laporan kantin. Ronde kedua menguji klaim membuat video lewat kode, yaitu membuat film animasi tiga dimensi berjudul Maling Tempe."),
+ ("b4_1", "Di ronde pertama, setiap model membuka empat gambar, yaitu grafik garis delapan menu selama dua puluh empat minggu, peta warna jumlah pembeli per jam, grafik batang cara bayar per kelas, dan denah kantin."),
+ ("b4_2", "Ada dua belas pertanyaan. Sebagian menuntut ketelitian, misalnya, pada minggu ke berapa mi goreng pertama kali menyalip nasi pecel. Sebagian lagi menuntut pemahaman ruang, misalnya, berapa langkah paling sedikit dari pintu ke kasir tanpa menabrak meja. Model dilarang menulis program untuk membaca piksel."),
+ ("b4_3", "Hasilnya mengejutkan, karena ketiga model menjawab dua belas soal dengan benar. Perbedaannya hanya ada pada perkiraan jumlah pembeli hari Selasa pukul satu siang, yang jawaban sebenarnya delapan puluh tiga orang. Opus 5.6 menjawab delapan puluh empat, Opus 5.5 menjawab delapan puluh lima, dan Helium menjawab delapan puluh dua."),
+ ("b4_4", "Perbedaan yang nyata justru terlihat pada kecepatan. Opus 5.6 selesai dalam tiga puluh enam detik, dua kali lebih cepat daripada Opus 5.5, dan biaya setaranya sekitar enam belas persen lebih murah. Helium selesai dalam satu menit dua puluh detik."),
+ ("b4_5", "Pelajarannya, soal yang terlalu mudah tidak bisa membedakan model yang kuat. Untuk melihat perbedaannya, kita butuh tugas yang jauh lebih sulit."),
+ ("b5_1", "(bab 5 belum ditulis.) Kalimat sementara untuk pratinjau film Maling Tempe dari tiga model."),
+ ("b6_1", "(bab 6 belum ditulis.) Kalimat sementara untuk pratinjau kesimpulan."),
+]
