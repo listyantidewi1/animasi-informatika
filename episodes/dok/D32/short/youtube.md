@@ -11,13 +11,13 @@ Film Maling Tempe versi boneka ini ditulis Claude Opus 5.6 sebagai kode Python u
 
 Narasi memakai suara sintetis ElevenLabs; naskah, riset, dan pemeriksaan oleh Bu Dewi.
 
-Dokumenter lengkap: Claude Opus 5.6 Sudah Rilis: Benarkah Lebih Pintar dari Opus 5.5? Kami Uji dengan Film Kucing Maling Tempe (lihat video terkait di atas judul).
+Dokumenter lengkap: Claude Opus 5.6 Sudah Rilis: Benarkah Lebih Pintar dari Opus 5.5? Kami Uji dengan Film Maling Tempe (lihat video terkait di atas judul).
 Subscribe: https://www.youtube.com/@iTeachSWE
 Belajar informatika gratis: https://belajar-informatika.vercel.app/
 
 #shorts #AI #Claude #Blender #animasi3D
 ```
 
-**Video terkait** (fitur "Related video" di YouTube Studio): Claude Opus 5.6 Sudah Rilis: Benarkah Lebih Pintar dari Opus 5.5? Kami Uji dengan Film Kucing Maling Tempe
+**Video terkait** (fitur "Related video" di YouTube Studio): Claude Opus 5.6 Sudah Rilis: Benarkah Lebih Pintar dari Opus 5.5? Kami Uji dengan Film Maling Tempe
 
 **Berkas:** `video/Short_*_suara.mp4` (narasi; hanya versi bersuara).
