@@ -54,7 +54,7 @@ Sumber:
 - Bahan uji, hasil, rekaman, dan log: https://github.com/listyantidewi1/laravel-tiga-bahasa/tree/main/uji-gratis/d32
 
 ## Tag
-claude opus 5.6, opus 5.6, claude opus 5.5, gemini helium, claude code, antigravity, perbandingan ai, ai bikin animasi, three.js, blender python, animasi 3d dengan ai, anthropic, sonnet 5.6, ai untuk coding, review claude bahasa indonesia
+claude opus 5.6, opus 5.6, claude opus 5.6 animation, claude opus 5.6 blender, claude opus 5.5, gemini helium, claude code, antigravity, perbandingan ai, ai bikin animasi, three.js, blender python, animasi 3d dengan ai, anthropic, sonnet 5.6, ai untuk coding, review claude bahasa indonesia
 
 ## Komentar tersemat
 Film mana yang menurutmu paling lucu: A, B, atau C? Lalu, tugas apa yang ingin kamu ujikan ke Opus 5.6 berikutnya? Rekaman dan kode ketiga film ada di github.com/listyantidewi1/laravel-tiga-bahasa (folder uji-gratis/d32).
