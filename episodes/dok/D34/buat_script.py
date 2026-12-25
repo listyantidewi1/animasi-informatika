@@ -104,8 +104,13 @@ JEDA = {"b0_1": 1.6, "b0_3": 1.4, "b0_4": 1.2, "b4_1": 1.4, "b5_1": 1.6, "b5_3":
 for k, h in JEDA.items():
     b = next(b for b in beats if b["id"] == k); b["hold"] = max(b["hold"], h)
 beats[-1].update(hold=20.0, noCam=True)
-doc = {"episode": "D34", "title": "Insiden agen AI OpenAI EIM-1", "engine": "kiko", "segments": [{"title": s} for s in SEG],
-       "voice": {"nama": "Pratama", "model": "eleven_v4_turbo"}, "beats": beats}
+doc = {"episode": "D34", "title": "Agen AI OpenAI Meninggalkan Tugasnya untuk Menikah dan Melatih Anak: Apakah AI Mulai Punya Kesadaran?",
+       "kind": "dokumenter", "label": "AI · I Teach Software Engineering",
+       "engine": ["../../_alat/kiko-core.js", "../../_alat/tiktok-core.js", "../../_alat/sinema_dok.js", "../../_alat/short_dok.js",
+                  "../D19/kit19.js", "../D19/kit19b.js", "kit34.js", "bab0_4.js", "bab5_8.js", "kartu.js", "sfx.js"],
+       "parts": {"D34": {"segs": list(range(len(SEG)))}}, "segments": SEG, "browser_args": ["--allow-file-access-from-files"], "audio_rate": 44100,
+       "musik": {"versi": 2, "mood": {"0": "misteri", "1": "misteri", "2": "hangat", "3": "hangat", "4": "tegang", "5": "misteri", "6": "tegang", "7": "hangat", "8": "hangat"}},
+       "beats": beats}
 json.dump(doc, open("script.json", "w"), ensure_ascii=False, indent=1)
 n = sum(len(b.get("ucap", b["text"])) for b in beats if not b["text"].startswith("["))
 print(len(beats), "beat,", n, "karakter TTS, perkiraan", round(n * 0.22), "kredit (eleven_v4_turbo 0,22/kar), ±%.1f menit" % (sum(len(b["text"].split()) for b in beats) / 2.3 / 60 + len(SEG) * 0.15))
