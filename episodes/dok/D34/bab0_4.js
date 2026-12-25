@@ -201,6 +201,7 @@
     L.kartu(ctx, 260, 420, 420, 160, null, null, (x, y, w) => { t(ctx, "EIM-1", w / 2, 100, 64, { weight: 900, color: C.ungu, align: "center" }); });
     const u = ramp(l, tR, 1); ctx.save(); ctx.strokeStyle = C.merah; ctx.lineWidth = 16; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(680, 500); ctx.lineTo(lerp(680, 1240, u), 500); ctx.stroke();
     if (u >= 1) for (let k = 0; k < 4; k++) { const x = 680 + ((tt * 300 + k * 140) % 560); ctx.fillStyle = C.kuning; ctx.beginPath(); ctx.arc(x, 500, 9, 0, TAU()); ctx.fill(); } ctx.restore();
+    if (u > 0) { ctx.save(); ctx.globalAlpha = u; ctx.fillStyle = C.malam; ctx.strokeStyle = C.merah; ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect(770, 418, 380, 50, 10); ctx.fill(); ctx.stroke(); ctx.restore(); }
     t(ctx, "relay buatan karyawan", 960, 455, 30, { weight: 800, color: C.merah, align: "center", a: u });
     L.ikon(ctx, "bola", 1640, 310, 0.9, C.biru); L.panah(ctx, 1560, 480, 1700, 380, C.merah, ramp(l, tA, 0.6), { lw: 6 });
     L.cap(ctx, "TANPA IZIN", 960, 780, C.merah, l, tA + 0.5, { size: 56 }); };
