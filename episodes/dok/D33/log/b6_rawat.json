@@ -1,0 +1,87 @@
+[
+ {
+  "jenis": "perintah",
+  "mesin": "gudang",
+  "cmd": "nano /root/kunci-repo-toko    # tempel kunci repositori dari password manager",
+  "out": "",
+  "rc": 0,
+  "t": "16:04:38"
+ },
+ {
+  "jenis": "berkas",
+  "mesin": "gudang",
+  "path": "/usr/local/sbin/rapikan-gudang.sh",
+  "isi": "#!/usr/bin/env bash\n# /usr/local/sbin/rapikan-gudang.sh  (di mesin GUDANG, dijalankan root)\n# Menghapus snapshot lama sesuai aturan simpan, langsung dari disk gudang.\n# Penghapusan HANYA terjadi di sini, bukan di server toko, karena rest-server menolak semua\n# permintaan hapus yang datang lewat jaringan (append-only).\nset -euo pipefail\n\nREPO=/srv/restic/toko\nexport RESTIC_PASSWORD_FILE=/root/kunci-repo-toko\n\n# Simpan 7 harian, 4 mingguan, dan 6 bulanan. Ransomware sering diam berminggu-minggu\n# sebelum menyerang, jadi snapshot bulanan adalah jaring pengaman terakhir.\nrestic -r \"$REPO\" forget --keep-daily 7 --keep-weekly 4 --keep-monthly 6 --prune\n\n# Baca ulang 10% isi gudang untuk memastikan data tidak rusak.\nrestic -r \"$REPO\" check --read-data-subset=10%\n\n# restic dijalankan sebagai root, jadi kembalikan pemilik file ke akun restic\n# supaya rest-server tetap bisa membacanya.\nchown -R restic:restic \"$REPO\"\n",
+  "sumber": "gudang/rapikan-gudang.sh"
+ },
+ {
+  "jenis": "berkas",
+  "mesin": "gudang",
+  "path": "/etc/systemd/system/rapikan-gudang.service",
+  "isi": "# /etc/systemd/system/rapikan-gudang.service  (di mesin GUDANG)\n[Unit]\nDescription=Rapikan snapshot lama di gudang backup\n\n[Service]\nType=oneshot\nExecStart=/usr/local/sbin/rapikan-gudang.sh\nCacheDirectory=restic\nEnvironment=RESTIC_CACHE_DIR=/var/cache/restic\n",
+  "sumber": "gudang/rapikan-gudang.service"
+ },
+ {
+  "jenis": "berkas",
+  "mesin": "gudang",
+  "path": "/etc/systemd/system/rapikan-gudang.timer",
+  "isi": "# /etc/systemd/system/rapikan-gudang.timer  (di mesin GUDANG)\n[Unit]\nDescription=Rapikan gudang backup setiap Minggu pukul 04.00\n\n[Timer]\nOnCalendar=Sun *-*-* 04:00:00\nPersistent=true\n\n[Install]\nWantedBy=timers.target\n",
+  "sumber": "gudang/rapikan-gudang.timer"
+ },
+ {
+  "jenis": "perintah",
+  "mesin": "gudang",
+  "cmd": "sha256sum --ignore-missing -c SHA256SUMS && bunzip2 restic_0.18.1_linux_amd64.bz2\ninstall -m 755 restic_0.18.1_linux_amd64 /usr/local/bin/restic && restic version",
+  "out": "restic_0.18.1_linux_amd64.bz2: OK\nrestic 0.18.1 compiled with go1.25.1 on linux/amd64\n",
+  "rc": 0,
+  "t": "16:04:39"
+ },
+ {
+  "jenis": "perintah",
+  "mesin": "gudang",
+  "cmd": "restic -r /srv/restic/toko --password-file /root/kunci-repo-toko forget --keep-daily 7 --keep-weekly 4 --keep-monthly 6 --dry-run",
+  "out": "Applying Policy: keep 7 daily, 4 weekly, 6 monthly snapshots\nkeep 2 snapshots:\nID        Time                 Host        Tags        Reasons                  Paths          Size\n---------------------------------------------------------------------------------------------------------\n65dea2f1  2026-12-25 23:04:22  toko        situs       oldest daily snapshot    /var/www/toko  19.758 KiB\n                                                       oldest weekly snapshot\n                                                       oldest monthly snapshot\n1d6cf2fc  2026-12-25 23:04:28  toko        situs       daily snapshot           /var/www/toko  19.758 KiB\n                                                       weekly snapshot\n                                                       monthly snapshot\n---------------------------------------------------------------------------------------------------------\n2 snapshots\n\nremove 1 snapshots:\nID        Time                 Host        Tags        Paths          Size\n--------------------------------------------------------------------------------\n550c06a2  2026-12-25 23:04:25  toko        situs       /var/www/toko  19.758 KiB\n--------------------------------------------------------------------------------\n1 snapshots\n\nkeep 2 snapshots:\nID        Time                 Host        Tags        Reasons                  Paths      Size\n----------------------------------------------------------------------------------------------------\n4c3d375d  2026-12-25 23:04:22  toko        database    oldest daily snapshot    /toko.sql  2.069 KiB\n                                                       oldest weekly snapshot\n                                                       oldest monthly snapshot\na2c0e68e  2026-12-25 23:04:28  toko        database    daily snapshot           /toko.sql  2.069 KiB\n                                                       weekly snapshot\n                                                       monthly snapshot\n----------------------------------------------------------------------------------------------------\n2 snapshots\n\nremove 1 snapshots:\nID        Time                 Host        Tags        Paths      Size\n---------------------------------------------------------------------------\n5314e6c0  2026-12-25 23:04:26  toko        database    /toko.sql  2.069 KiB\n---------------------------------------------------------------------------\n1 snapshots\n\nWould have removed the following snapshots:\n{5314e6c0 550c06a2}\n\n",
+  "rc": 0,
+  "t": "16:04:40"
+ },
+ {
+  "jenis": "perintah",
+  "mesin": "gudang",
+  "cmd": "systemctl daemon-reload && systemctl enable --now rapikan-gudang.timer",
+  "out": "Created symlink /etc/systemd/system/timers.target.wants/rapikan-gudang.timer → /etc/systemd/system/rapikan-gudang.timer.\n",
+  "rc": 0,
+  "t": "16:04:40"
+ },
+ {
+  "jenis": "perintah",
+  "mesin": "gudang",
+  "cmd": "systemctl start rapikan-gudang.service",
+  "out": "",
+  "rc": 0,
+  "t": "16:04:42"
+ },
+ {
+  "jenis": "perintah",
+  "mesin": "gudang",
+  "cmd": "journalctl -u rapikan-gudang.service --no-pager -o cat",
+  "out": "Starting rapikan-gudang.service - Rapikan snapshot lama di gudang backup...\nApplying Policy: keep 7 daily, 4 weekly, 6 monthly snapshots\nkeep 2 snapshots:\nID        Time                 Host        Tags        Reasons                  Paths      Size\n----------------------------------------------------------------------------------------------------\n4c3d375d  2026-12-25 23:04:22  toko        database    oldest daily snapshot    /toko.sql  2.069 KiB\n                                                       oldest weekly snapshot\n                                                       oldest monthly snapshot\na2c0e68e  2026-12-25 23:04:28  toko        database    daily snapshot           /toko.sql  2.069 KiB\n                                                       weekly snapshot\n                                                       monthly snapshot\n----------------------------------------------------------------------------------------------------\n2 snapshots\nremove 1 snapshots:\nID        Time                 Host        Tags        Paths      Size\n---------------------------------------------------------------------------\n5314e6c0  2026-12-25 23:04:26  toko        database    /toko.sql  2.069 KiB\n---------------------------------------------------------------------------\n1 snapshots\nkeep 2 snapshots:\nID        Time                 Host        Tags        Reasons                  Paths          Size\n---------------------------------------------------------------------------------------------------------\n65dea2f1  2026-12-25 23:04:22  toko        situs       oldest daily snapshot    /var/www/toko  19.758 KiB\n                                                       oldest weekly snapshot\n                                                       oldest monthly snapshot\n1d6cf2fc  2026-12-25 23:04:28  toko        situs       daily snapshot           /var/www/toko  19.758 KiB\n                                                       weekly snapshot\n                                                       monthly snapshot\n---------------------------------------------------------------------------------------------------------\n2 snapshots\nremove 1 snapshots:\nID        Time                 Host        Tags        Paths          Size\n--------------------------------------------------------------------------------\n550c06a2  2026-12-25 23:04:25  toko        situs       /var/www/toko  19.758 KiB\n--------------------------------------------------------------------------------\n1 snapshots\n[0:00] 100.00%  2 / 2 files deleted\n2 snapshots have been removed, running prune\nloading indexes...\nloading all snapshots...\nfinding data that is still in use for 4 snapshots\n[0:00] 100.00%  4 / 4 snapshots\nsearching used packs...\ncollecting packs for deletion and repacking\n[0:00] 100.00%  8 / 8 packs processed\nto repack:             0 blobs / 0 B\nthis removes:          0 blobs / 0 B\nto delete:             2 blobs / 1.095 KiB\ntotal prune:           2 blobs / 1.095 KiB\nremaining:            12 blobs / 23.468 KiB\nunused size after prune: 0 B (0.00% of remaining size)\nrebuilding index\n[0:00] 100.00%  4 / 4 indexes processed\n[0:00] 100.00%  4 / 4 old indexes deleted\nremoving 2 old packs\n[0:00] 100.00%  2 / 2 files deleted\ndone\nusing temporary cache in /var/cache/restic/restic-check-cache-2079489058\ncreate exclusive lock for repository\nload indexes\ncheck all packs\ncheck snapshots, trees and blobs\n[0:00] 100.00%  4 / 4 snapshots\nread 10.0% of data packs\n[0:00] 100.00%  1 / 1 packs\nno errors were found\nrapikan-gudang.service: Deactivated successfully.\nFinished rapikan-gudang.service - Rapikan snapshot lama di gudang backup.\n",
+  "rc": 0,
+  "t": "16:04:42"
+ },
+ {
+  "jenis": "perintah",
+  "mesin": "gudang",
+  "cmd": "systemctl list-timers rapikan-gudang.timer --no-pager",
+  "out": "NEXT                            LEFT LAST PASSED UNIT                 ACTIVATES\nSun 2026-12-27 04:00:00 WIB 1 day 4h -         - rapikan-gudang.timer rapikan-gudang.service\n\n1 timers listed.\nPass --all to see loaded but inactive timers, too.\n",
+  "rc": 0,
+  "t": "16:04:42"
+ },
+ {
+  "jenis": "perintah",
+  "mesin": "toko",
+  "cmd": "restic snapshots",
+  "out": "ID        Time                 Host        Tags        Paths          Size\n--------------------------------------------------------------------------------\n65dea2f1  2026-12-25 23:04:22  toko        situs       /var/www/toko  19.758 KiB\n4c3d375d  2026-12-25 23:04:22  toko        database    /toko.sql      2.069 KiB\n1d6cf2fc  2026-12-25 23:04:28  toko        situs       /var/www/toko  19.758 KiB\na2c0e68e  2026-12-25 23:04:28  toko        database    /toko.sql      2.069 KiB\n--------------------------------------------------------------------------------\n4 snapshots\n",
+  "rc": 0,
+  "t": "16:04:42"
+ }
+]
