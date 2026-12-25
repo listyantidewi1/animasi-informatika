@@ -53,7 +53,7 @@ Prasyarat:
 - Claude Code Tutorial untuk Pemula: https://youtu.be/Ya1yUsGUGkc
 - Worm AI Hulud di file konfigurasi agen coding: https://youtu.be/54eXn-NUpKM
 
-Catatan fakta: angka install di skills.sh dilaporkan secara anonim, dan JFrog menyebut angka sekitar 101,4 juta install sebagai klaim kampanye, bukan jumlah korban. Vercel menghapus sumber surge.sh dari daftar pada 22 Desember 2026, tetapi skill yang sudah terpasang di laptop tidak ikut terhapus. Memasang skill belum tentu berarti skripnya sudah berjalan. Nama host dan repositori di riwayat shell laptop percobaan adalah contoh tiruan.
+Catatan fakta: angka install di skills.sh dilaporkan secara anonim, dan JFrog menyebut angka sekitar 101,4 juta install sebagai klaim kampanye, bukan jumlah korban. Vercel menghapus sumber surge.sh dari daftar pada 22 Desember 2026, tetapi skill yang sudah terpasang di laptop tidak ikut terhapus. Memasang skill belum tentu berarti skripnya sudah berjalan. Riwayat shell di laptop percobaan dibuat untuk latihan: vercel-react-kit.surge.sh adalah host dari laporan JFrog, sedangkan contoh-pelaku/security-auth-kit adalah nama fiktif.
 
 Keterbukaan: video ini dibuat dengan bantuan Claude buatan Anthropic (riset, pengecekan fakta, skrip praktik, dan animasi). Narasi memakai suara sintetis ElevenLabs; naskah, riset, dan pemeriksaan oleh Bu Dewi. Animasi, musik, dan efek suara dibuat dengan kode oleh I Teach Software Engineering.
 
@@ -63,7 +63,7 @@ Sumber:
 - JFrog Security Research, LeaderboardCoup: skills.sh campaign delivers Windows infostealer (21 Des 2026, diperbarui sampai 24 Des 2026): https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/
 - Vercel, Security bulletin: malicious agent skills listed on skills.sh (22 Des 2026): https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh
 - Dokumentasi Claude Code, Skills: https://code.claude.com/docs/en/skills
-- Datadog Security Labs (11 Mei 2026), uji skill jahat di Claude Code: lihat SUMBER.md di repo (episodes/dok/D35/SUMBER.md)
+- Datadog Security Labs, Malicious skills: supply chain risks in coding agents with dynamic context (11 Mei 2026): https://securitylabs.datadoghq.com/articles/malicious-skills-supply-chain-risks-in-coding-agents-with-dynamic-context/
 
 #ClaudeCode #agenAI #keamanansiber
 

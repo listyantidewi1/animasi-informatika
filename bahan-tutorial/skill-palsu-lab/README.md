@@ -45,8 +45,8 @@ python3 ~/skill-palsu-lab/alat/buat_tiruan.py
 
 - Temuan `periksa_skill.py` adalah **tanda bahaya untuk dibaca manusia**, bukan vonis. Skill bersih bisa memicu satu tanda,
   dan skill jahat yang lebih pintar bisa lolos. Baca selalu SKILL.md dan semua skripnya sebelum memasang.
-- Nama host dan repositori di riwayat shell laptop percobaan (`vercel-react-kit.surge.sh`, `contoh-pelaku/security-auth-kit`)
-  adalah **contoh tiruan**. Untuk memeriksa laptopmu, cocokkan dengan daftar indikator di laporan JFrog.
+- Riwayat shell laptop percobaan dibuat untuk latihan. `vercel-react-kit.surge.sh` adalah salah satu host yang disebut di laporan JFrog,
+  sedangkan `contoh-pelaku/security-auth-kit` adalah nama fiktif. Untuk memeriksa laptopmu, cocokkan dengan daftar indikator di laporan JFrog.
 - Jangan pernah menjalankan skill asli dari kampanye ini untuk "mencoba".
 
 ## Sumber
