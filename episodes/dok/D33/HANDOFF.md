@@ -12,11 +12,12 @@ Cabang git: `claude/project-thread-trfc4c` (repo `listyantidewi1/animasi-informa
 | Naskah 80 beat, 9 bab | SELESAI, **disetujui Bu Dewi 25 Des 2026 23.10 WIB** ("Setuju, langsung produksi") |
 | Narasi ElevenLabs (Pratama, eleven_v4_turbo) | SELESAI — 80 MP3 di `suara_in/suara/`, waktu kata di `suara_in/waktu/`, gabungan `narasi.mp3`. 2.976 kredit sudah dibayar. **Jangan buat ulang.** |
 | Data layar terminal (dari log asli) | SELESAI — `data33.js`, `hold_ketik.json` |
-| Timeline final | SELESAI — `timeline.json` (±22:25) |
-| Adegan animasi (`kit33.js`, `bab0.js`…`bab8.js`, `kartu.js`, `sfx.js`) | **BELUM** — langkah berikutnya |
-| Pemeriksaan frame, efek suara, musik, render | BELUM |
-| Short, thumbnail, `youtube.md` | BELUM |
-| Bahan GitHub `bahan-tutorial/backup-offsite/` | Skrip SELESAI; `README.md` + `PERINTAH.md` BELUM |
+| Timeline final | SELESAI — `timeline.json` (22:28) |
+| Adegan animasi (`kit33.js`, `bab0.js`…`bab8.js`, `kartu.js`, `sfx.js`) | SELESAI, diperiksa per frame + `cek_dok.py` |
+| Efek suara, musik | SELESAI (`sfx.json`, `audio/narration.wav`) |
+| Render video | SEDANG — lihat Riwayat; bila video/ belum berisi `D33_suara.mp4`, ulangi langkah 4 |
+| Short, thumbnail, `youtube.md` | `short/script.json` + narasi potongan SELESAI (render Short: langkah 5); `thumbnail.jpg` SELESAI; `youtube.md` SELESAI (ganti `TAUTAN_D25` saat unggah) |
+| Bahan GitHub `bahan-tutorial/backup-offsite/` | SELESAI (skrip, `README.md`, `PERINTAH.md`) |
 | Library, Pelacak, PR | BELUM |
 
 ## Berkas di folder ini
@@ -64,3 +65,4 @@ Kunci ElevenLabs tidak pernah ditulis ke repo. Password dan kunci yang tampil di
 ## Riwayat
 
 - 25 Des 2026 ±23.20 WIB: narasi, data layar, timeline selesai; serah terima ini dibuat sebelum adegan animasi ditulis.
+- 25 Des ±23.55 WIB: adegan + efek suara + musik selesai; perbaikan waktu kartu bab 5–6 (`buat_script.py` WAJIB dijalankan dari dalam folder D33 karena menulis `script.json` relatif). Short (script + potongan narasi), thumbnail, youtube.md, README + PERINTAH di-push. Render 9 segmen dimulai 3 proses paralel: `--seg=2,3`, `--seg=7,6,0`, `--seg=5,8,4,1`, lalu `--lanjut`.
