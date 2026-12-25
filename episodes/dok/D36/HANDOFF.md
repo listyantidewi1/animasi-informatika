@@ -14,8 +14,8 @@ Semua perintah dijalankan dari akar repo kecuali disebut lain. Pola produksi men
 | Narasi ElevenLabs (Pratama, `eleven_v4_turbo`, `tts-kit/suara.json`) | SELESAI (±2.280 kredit), timeline 13:05 |
 | Adegan (`kit36.js`, `bab0_4.js`, `bab5_8.js`, `kartu.js`, `sfx.js`) + sfx + musik | SELESAI, frame diperiksa (`cek_dok.py`) |
 | Thumbnail A/B, `youtube.md`, Short 73 dtk (`short/`, potongan narasi, 0 kredit) | SELESAI |
-| Render video panjang + .srt | lihat Log |
-| Library `/mnt/project-files/tiket-bts/D36/`, Pelacak (episodes/D36 + yt/D36), PR | lihat Log |
+| Render video panjang + .srt | SELESAI (13:05) |
+| Library `/mnt/project-files/tiket-bts/D36/`, Pelacak (episodes/D36 + yt/D36), PR | SELESAI (PR #75, tidak wajib merge sebelum tayang). Menunggu keputusan slot tayang dari Bu Dewi + bahan Catatan Bu Dewi |
 
 ## Langkah (urut, idempoten)
 1. `cd episodes/dok/D36 && python3 buat_script.py` (selalu dari folder D36).
@@ -37,6 +37,7 @@ Semua perintah dijalankan dari akar repo kecuali disebut lain. Pola produksi men
 ## Log
 - 26 Des 2026 ±03.40-04.00 WIB: riset (media + X + Threads), naskah, narasi di-push.
 - 26 Des 2026 ±04.10 WIB: adegan, kartu, sfx, musik, thumbnail A/B, Short, youtube.md.
+- 26 Des 2026 ±04.20 WIB: video 13:05 + .srt, Short 73 dtk, thumbnail A/B, youtube.md di Library tiket-bts/D36/; pelacak episodes/D36 (siap, tanpa up) + yt/D36; PR #75. Usulan slot dikirim ke thread jadwal unggah; JANGAN unggah sebelum Bu Dewi memilih slot.
 
 ## Bila Catatan Bu Dewi datang
 Ganti placeholder `b8_1` di `buat_script.py` dengan teks Bu Dewi (jangan dikarang) dan hapus tanda lewatnya, jalankan langkah 1-2 (hanya beat baru yang dibuat), tambahkan adegan `b8_1` di `bab5_8.js` (bila belum ada), `sfx_dok.py`, `musik_dok.py`. Render ulang hanya segmen 8: `touch video/D36_suara_seg[0-7].mp4`, hapus `video/D36_suara_seg8.mp4`, jalankan `render.py dok/D36 --suara --lanjut`. Bab di youtube.md tidak berubah; perbarui durasi dan waktu layar akhir.
