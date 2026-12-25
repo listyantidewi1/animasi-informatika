@@ -12,10 +12,10 @@ Semua perintah dijalankan dari akar repo kecuali disebut lain. Pola produksi men
 | Lab uji + log asli | SELESAI — `uji/jalankan.py` (pengguna Linux `dewi`, hostname `laptop` lewat `unshare -u`), log di `log/b5_bedah.json`, `log/b6_periksa.json`, `log/b7_pagar.json`. Bahan publik `bahan-tutorial/skill-palsu-lab/` |
 | Naskah 64 beat, 9 bab (`buat_script.py` → `script.json`) | SELESAI (±14.450 karakter TTS, ±3.180 kredit) |
 | Beat `b8_6` "Catatan Bu Dewi" | MENUNGGU bahan Bu Dewi (20-40 dtk). JANGAN dikarang. Dilewati oleh `buat_script.py`. |
-| Narasi ElevenLabs (Pratama, `eleven_v4_turbo`, `tts-kit/suara.json`) | BELUM |
-| Data layar terminal (`layar35.json` → `buat_data.py` → `data35.js`, `hold_ketik.json`) | BELUM |
-| Adegan (`kit35.js`, `bab0_4.js`, `bab5_8.js`, `kartu.js`, `sfx.js`) | BELUM |
-| Render, Short, thumbnail, `youtube.md` | BELUM |
+| Narasi ElevenLabs (Pratama, `eleven_v4_turbo`, `tts-kit/suara.json`) | SELESAI (±3.180 kredit, sisa 27.455), MP3 + waktu kata di `suara_in/`, timeline 18:10 |
+| Data layar terminal (`layar35.json` → `buat_data.py` → `data35.js`, `hold_ketik.json`) | SELESAI |
+| Adegan (`kit35.js`, `bab0_4.js`, `bab5_8.js`, `kartu.js`, `sfx.js`) + sfx + musik | SELESAI, frame diperiksa |
+| Render, Short, thumbnail, `youtube.md` | Short 60 dtk (`short/`, potongan narasi b0_1, b0_2, b0_3, b5_10; 0 kredit), thumbnail A/B, `youtube.md`, README + PERINTAH lab SELESAI. Render video panjang SEDANG berjalan (segmen di `video/`, lalu `--lanjut`) |
 | Library `/mnt/project-files/skill-palsu/D35/`, Pelacak (episodes/D35 + yt/D35), PR | BELUM |
 
 ## Langkah (urut, idempoten)
@@ -34,3 +34,7 @@ Semua perintah dijalankan dari akar repo kecuali disebut lain. Pola produksi men
 - Identitas visual BARU (uji tukar): "rak pasar skill" (etalase daftar trending dengan angka install yang terus naik) + kotak paket skill yang dibongkar lapis demi lapis (SKILL.md → doctor.mjs → helper → blob → muatan). Terminal `dewi@laptop:~/proyek-toko$`, label "Salin dari github.com/listyantidewi1/animasi-informatika/blob/main/bahan-tutorial/skill-palsu-lab/...". Jangan pakai logo/merek; semua digambar dengan kode.
 - Transisi bab: freeze ±2,5 dtk lalu kartu bab ±4 dtk (sudah di `buat_script.py`).
 - Skill tiruan TIDAK berbahaya. Jangan pernah menaruh alamat C2/hash asli yang bisa dijalankan; IOC cukup disebut lewat tautan laporan JFrog.
+
+## Log
+- 26 Des 2026 ±03.00 WIB: riset, lab, naskah di-push.
+- 26 Des 2026 ±04.10 WIB: narasi, data layar, adegan, kartu, sfx, musik, thumbnail A/B, Short, youtube.md, README/PERINTAH lab di-push. Nama repositori contoh di riwayat shell lab diganti `contoh-pelaku/security-auth-kit` (supaya tidak menuduh akun GitHub sungguhan; `vercel-react-kit.surge.sh` adalah host asli dari laporan JFrog), lab dijalankan ulang, hanya satu baris log b6 yang berubah; segmen 6 dirender ulang.

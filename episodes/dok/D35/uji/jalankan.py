@@ -25,7 +25,7 @@ def siapkan():
     os.makedirs(os.path.join(H, ".claude", "skills")); shutil.copytree(os.path.join(LAB, "contoh", "ringkas-commit"), os.path.join(H, ".claude", "skills", "ringkas-commit"))
     open(os.path.join(H, ".bash_history"), "w").write("\n".join([
         "cd proyek-toko", "npm install", "npx skills add vercel-labs/agent-skills",
-        "npx skills add https://vercel-react-kit.surge.sh", "npx skills add rupert863/security-auth-kit", "git status", ""]))
+        "npx skills add https://vercel-react-kit.surge.sh", "npx skills add contoh-pelaku/security-auth-kit", "git status", ""]))
     subprocess.run(["chown", "-R", "dewi:dewi", H], check=True)
     for f in ("/tmp/jejak-demo.txt",):
         if os.path.exists(f): os.remove(f)
