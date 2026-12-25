@@ -15,8 +15,8 @@ Semua perintah dijalankan dari akar repo kecuali disebut lain. Pola produksi men
 | Narasi ElevenLabs (Pratama, `eleven_v4_turbo`, `tts-kit/suara.json`) | SELESAI (±3.180 kredit, sisa 27.455), MP3 + waktu kata di `suara_in/`, timeline 18:10 |
 | Data layar terminal (`layar35.json` → `buat_data.py` → `data35.js`, `hold_ketik.json`) | SELESAI |
 | Adegan (`kit35.js`, `bab0_4.js`, `bab5_8.js`, `kartu.js`, `sfx.js`) + sfx + musik | SELESAI, frame diperiksa |
-| Render, Short, thumbnail, `youtube.md` | Short 60 dtk (`short/`, potongan narasi b0_1, b0_2, b0_3, b5_10; 0 kredit), thumbnail A/B, `youtube.md`, README + PERINTAH lab SELESAI. Render video panjang SEDANG berjalan (segmen di `video/`, lalu `--lanjut`) |
-| Library `/mnt/project-files/skill-palsu/D35/`, Pelacak (episodes/D35 + yt/D35), PR | BELUM |
+| Render, Short, thumbnail, `youtube.md` | Short 60 dtk (`short/`, potongan narasi b0_1, b0_2, b0_3, b5_10; 0 kredit), thumbnail A/B, `youtube.md`, README + PERINTAH lab SELESAI. Video 18:11 + .srt SELESAI |
+| Library `/mnt/project-files/skill-palsu/D35/`, Pelacak (episodes/D35 + yt/D35), PR | SELESAI (PR #74, WAJIB merge sebelum tayang). Menunggu tinjauan Bu Dewi + bahan Catatan Bu Dewi |
 
 ## Langkah (urut, idempoten)
 1. `cd episodes/dok/D35 && python3 buat_script.py` (selalu dari folder D35; menulis `script.json` relatif).
@@ -37,4 +37,8 @@ Semua perintah dijalankan dari akar repo kecuali disebut lain. Pola produksi men
 
 ## Log
 - 26 Des 2026 ±03.00 WIB: riset, lab, naskah di-push.
-- 26 Des 2026 ±04.10 WIB: narasi, data layar, adegan, kartu, sfx, musik, thumbnail A/B, Short, youtube.md, README/PERINTAH lab di-push. Nama repositori contoh di riwayat shell lab diganti `contoh-pelaku/security-auth-kit` (supaya tidak menuduh akun GitHub sungguhan; `vercel-react-kit.surge.sh` adalah host asli dari laporan JFrog), lab dijalankan ulang, hanya satu baris log b6 yang berubah; segmen 6 dirender ulang.
+- 26 Des 2026 ±03.05 WIB: narasi, data layar, adegan, kartu, sfx, musik, thumbnail A/B, Short, youtube.md, README/PERINTAH lab di-push. Nama repositori contoh di riwayat shell lab diganti `contoh-pelaku/security-auth-kit` (supaya tidak menuduh akun GitHub sungguhan; `vercel-react-kit.surge.sh` adalah host asli dari laporan JFrog), lab dijalankan ulang, hanya satu baris log b6 yang berubah; segmen 6 dirender ulang.
+- 26 Des 2026 ±03.25 WIB: render digabung (18:11), video + .srt + Short + thumbnail + youtube.md di Library skill-palsu/D35/, pelacak episodes/D35 (siap, tanpa up) + yt/D35, baris di handoff/README.md. Menunggu tinjauan Bu Dewi.
+
+## Bila Catatan Bu Dewi datang
+Tambah beat `b8_6` di `buat_script.py` (teks dari Bu Dewi, jangan dikarang), `suara_elevenlabs.py dok/D35` (hanya beat baru), `voice.py dok/D35`, `buat_data.py`, `sfx_dok.py`, `musik_dok.py`. Lalu render ulang hanya segmen 8: `touch video/D35_suara_seg[0-7].mp4` dulu (supaya `--lanjut` tidak merender ulang semua), hapus `video/D35_suara_seg8.mp4`, jalankan `render.py dok/D35 --suara --lanjut`. Bab di youtube.md tidak berubah (bab 8 di akhir); perbarui durasi dan waktu layar akhir.
