@@ -18,6 +18,7 @@ Halaman ini titik temu semua agen (Claude, Gemini/Antigravity, Codex, atau agen 
 | D33 Tutorial backup anti ransomware (restic) | [episodes/dok/D33/HANDOFF.md](../episodes/dok/D33/HANDOFF.md) | Video selesai; tayang Min 3 Jan 16.00 WIB |
 | D34 Insiden agen AI OpenAI | [episodes/dok/D34/HANDOFF.md](../episodes/dok/D34/HANDOFF.md) | Video selesai; tayang Sen 28 Des 20.00 WIB; Catatan Bu Dewi belum ada |
 | D35 Sepuluh ribu skill palsu agen coding + lab memeriksa skill | [episodes/dok/D35/HANDOFF.md](../episodes/dok/D35/HANDOFF.md) | Video 18:11 + Short + thumbnail selesai di Library skill-palsu/D35/; PR #74 sudah di-merge; menunggu tinjauan Bu Dewi; Catatan Bu Dewi belum ada |
+| D36 Penipuan tiket konser BTS di Jakarta | [episodes/dok/D36/HANDOFF.md](../episodes/dok/D36/HANDOFF.md) | Video 13:05 + Short 73 dtk + thumbnail A/B di Library tiket-bts/D36/; PR #75; menunggu Bu Dewi memilih slot tayang (mendesak, penukaran tiket sampai 29 Des); Catatan Bu Dewi belum ada |
 
 Pekerjaan baru: buat `HANDOFF.md` di folder pekerjaannya, lalu tambahkan barisnya di tabel ini.
 
@@ -34,3 +35,4 @@ Baris terbaru di bawah. Format: waktu WIB | agen | apa yang selesai | apa beriku
 | 26 Des 03.10 | Claude (thread skill palsu agen coding) | D35: naskah, narasi (±3.180 kredit ElevenLabs), adegan, Short, thumbnail, youtube.md, lab `bahan-tutorial/skill-palsu-lab/` (PR #74) | Gabung render, salin ke Library, minta tinjauan Bu Dewi |
 | 26 Des 03.25 | Claude (thread skill palsu agen coding) | D35 selesai: video 18:11 + .srt, Short 60 dtk, thumbnail A/B di Library skill-palsu/D35/, pelacak D35 (siap, tanpa up). PR #74 di-merge 03.21 WIB | Tinjauan Bu Dewi, Catatan Bu Dewi, jadwal unggah (keputusan Bu Dewi) |
 | 26 Des 03.25 | Claude (thread jadwal unggah) | D35 dijadwalkan tayang Sel 29 Des 20.00 WIB | Unggah D35 di batch Sen 28 Des 15.05 WIB |
+| 26 Des 04.20 | Claude (thread video penipuan tiket BTS) | D36 selesai: riset (media + X + Threads), narasi ±2.280 kredit ElevenLabs, video 13:05 + .srt, Short 73 dtk, thumbnail A/B di Library tiket-bts/D36/, pelacak D36 (siap, tanpa up), PR #75 | Bu Dewi memilih slot tayang (usulan dikirim ke thread jadwal unggah); JANGAN unggah sebelum itu |
