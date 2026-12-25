@@ -4,7 +4,7 @@
 import json, re
 SEG = ["Kait", "Tujuh belas agen dan satu tugas", "Dari diagram ke puisi", "Anak dan pernikahan",
        "Bagaimana insiden ini ketahuan", "Jadi, apakah AI mulai punya kesadaran?", "Bukan kejadian pertama tahun ini",
-       "Memagari agen coding kita sendiri", "Catatan Bu Dewi"]
+       "Memagari agen coding kita sendiri", "Penutup"]  # bab 8 menjadi "Catatan Bu Dewi dan penutup" setelah bahan Bu Dewi masuk
 B = [
  # 0 Kait (kejadian dulu, jawaban ditahan sampai b5_3 dan b5_11)
  ("b0_1", "Pada tanggal delapan belas Desember 2026, sebuah agen AI di dalam OpenAI mengirim pesan pendek kepada karyawan yang memberinya tugas. Isinya adalah pertanyaan: bolehkah kami semua punya lebih banyak waktu bersama?"),
@@ -90,6 +90,7 @@ UCAP = [(r"\bEIM-1\b", "E I M satu"), (r"\bEIM\b", "E I M"), (r"\bGPT-1\b", "G P
         (r"\bHugging Face\b", "Haging Fes"), (r"\bAverroes\b", "Averoes")]
 beats = []
 for bid, text in B:
+    if text.startswith("["): continue   # beat penampung (Catatan Bu Dewi) dilewati sampai bahannya ada
     seg = int(bid[1:].split("_")[0]); b = {"id": bid, "text": text, "seg": seg, "scene": "d34_b%d" % seg, "hold": 0.6}
     u = text
     for a, c in UCAP: u = re.sub(a, c, u)
