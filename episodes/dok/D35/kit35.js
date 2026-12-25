@@ -60,7 +60,7 @@
 
   // ---------- etalase daftar trending: items = [{nama, sumber, n, palsu, baru}], o.naik 0..1 (angka install bertambah), o.sorot (indeks), o.palsuA 0..1 ----------
   L.etalase = function (ctx, x, y, w, items, l, t0, o = {}) {
-    const rh = o.rh || 92, h = 96 + items.length * rh; const p = L.pop(l, t0); if (p.a <= 0) return; ctx.save(); ctx.globalAlpha *= p.a; ctx.translate(0, (1 - p.sp) * 24);
+    const rh = o.rh || 104, h = 96 + items.length * rh; const p = L.pop(l, t0); if (p.a <= 0) return; ctx.save(); ctx.globalAlpha *= p.a; ctx.translate(0, (1 - p.sp) * 24);
     ctx.fillStyle = "rgba(0,0,0,0.45)"; ctx.beginPath(); ctx.roundRect(x + 12, y + 14, w, h, 22); ctx.fill();
     ctx.fillStyle = C.panel; ctx.beginPath(); ctx.roundRect(x, y, w, h, 22); ctx.fill(); ctx.strokeStyle = D.hexA(C.ungu, 0.7); ctx.lineWidth = 3; ctx.stroke();
     L.t(ctx, o.judul || "DIREKTORI SKILL · TRENDING", x + 34, y + 60, 30, { mono: true, weight: 800, color: C.ungu, ls: 2 });
@@ -70,9 +70,9 @@
       if (sor) { ctx.fillStyle = D.hexA(C.kuning, 0.12); ctx.fillRect(x + 10, yy, w - 20, rh - 8); ctx.fillStyle = C.kuning; ctx.fillRect(x + 10, yy, 6, rh - 8); }
       if (pal > 0) { ctx.fillStyle = `rgba(255,79,163,${0.16 * pal})`; ctx.fillRect(x + 10, yy, w - 20, rh - 8); }
       L.t(ctx, "#" + (it.rank || i + 1), x + 34, yy + rh * 0.58, 34, { mono: true, weight: 800, color: C.dim });
-      L.t(ctx, it.nama, x + 150, yy + rh * 0.45, 36, { mono: true, weight: 700, color: C.ink, fit: w - 560 });
+      L.t(ctx, it.nama, x + 150, yy + rh * 0.45, 40, { mono: true, weight: 700, color: C.ink, fit: w - 560 });
       L.t(ctx, it.sumber || "", x + 150, yy + rh * 0.8, 22, { mono: true, weight: 500, color: pal > 0.5 ? C.magenta : C.ink2, fit: w - 560 });
-      const n = it.n * (1 + (o.naik || 0) * (it.laju || 0.02)); L.t(ctx, it.n ? L.fmt(n) : "—", x + w - 34, yy + rh * 0.58, 36, { mono: true, weight: 800, color: sor ? C.kuning : C.ink, align: "right" });
+      const n = it.n * (1 + (o.naik || 0) * (it.laju != null ? it.laju : 0.02)); L.t(ctx, it.n ? L.fmt(n) : "—", x + w - 34, yy + rh * 0.58, 36, { mono: true, weight: 800, color: sor ? C.kuning : C.ink, align: "right" });
       if (it.baru) L.chip(ctx, "First Seen: Today", x + w - 260, yy + rh * 0.58 - 8, C.kuning, 1, { size: 20, align: "right" });
       if (pal > 0.3) L.chip(ctx, "PALSU", x + w - 260 - (it.baru ? 230 : 0), yy + rh * 0.58 - 8, C.magenta, clamp((pal - 0.3) / 0.4), { size: 22, align: "right", isi: true, sans: true });
       ctx.restore(); });
