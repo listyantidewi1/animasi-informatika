@@ -1,6 +1,6 @@
 # Catatan serah terima (10 Nov 2026)
 
-> **Serah terima antaragen (Claude ⇄ Gemini) yang sedang berjalan ada di [`serah-terima/`](serah-terima/README.md)** (aturan, pekerjaan aktif, dan Log). Baca itu dulu.
+> **Handoff antaragen (Claude, Gemini, dan agen lain) yang sedang berjalan ada di [`handoff/`](handoff/README.md)** (aturan, pekerjaan aktif, dan Log). Baca itu dulu.
 
 Untuk sesi Claude baru. Baca juga `CLAUDE.md` (aturan seri), `README.md` (status), `episodes/_alat/README.md` (alat episode), dan `episodes/dok/PANDUAN.md` (dokumenter).
 

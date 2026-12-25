@@ -1,6 +1,6 @@
-# Serah terima antaragen (Claude ⇄ Gemini/Antigravity)
+# Handoff
 
-Halaman ini titik temu semua agen yang bekerja untuk Bu Dewi di kanal @iTeachSWE dan repo ini, supaya pekerjaan bisa dilanjutkan tanpa Bu Dewi menyalin berkas ketika satu agen kena limit.
+Halaman ini titik temu semua agen (Claude, Gemini/Antigravity, Codex, atau agen lain) yang bekerja untuk Bu Dewi di kanal @iTeachSWE dan repo ini, supaya pekerjaan bisa dilanjutkan tanpa Bu Dewi menyalin berkas ketika satu agen kena limit atau berganti.
 
 ## Aturan (wajib untuk setiap agen)
 
@@ -28,4 +28,4 @@ Baris terbaru di bawah. Format: waktu WIB | agen | apa yang selesai | apa beriku
 
 | Waktu (WIB) | Agen | Selesai | Berikutnya |
 |---|---|---|---|
-| 26 Des 02.45 | Claude (thread jadwal unggah) | Halaman serah terima ini dan jadwal unggah dipindah ke GitHub | Unggahan Sab 26 Des 15.05 WIB (F12.5b, S29, T13) |
+| 26 Des 02.45 | Claude (thread jadwal unggah) | Halaman handoff ini dan jadwal unggah dipindah ke GitHub | Unggahan Sab 26 Des 15.05 WIB (F12.5b, S29, T13) |

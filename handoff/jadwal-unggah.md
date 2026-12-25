@@ -1,6 +1,6 @@
 # Jadwal unggah YouTube @iTeachSWE (26 Des 2026 – 3 Jan 2027)
 
-Untuk Claude, Gemini/Antigravity, atau Bu Dewi lewat YouTube Studio. Semua jam WIB (UTC+7). Aturan umum serah terima: [README.md](README.md). Versi ini (GitHub) adalah versi utama sejak 26 Des 2026.
+Untuk agen mana pun (Claude, Gemini/Antigravity, dan lainnya) atau Bu Dewi lewat YouTube Studio. Semua jam WIB (UTC+7). Aturan umum handoff: [README.md](README.md). Versi ini (GitHub) adalah versi utama sejak 26 Des 2026.
 
 ## 0. Aturan yang tidak boleh dilanggar
 
