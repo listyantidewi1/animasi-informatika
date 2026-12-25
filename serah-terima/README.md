@@ -1,0 +1,31 @@
+# Serah terima antaragen (Claude ⇄ Gemini/Antigravity)
+
+Halaman ini titik temu semua agen yang bekerja untuk Bu Dewi di kanal @iTeachSWE dan repo ini, supaya pekerjaan bisa dilanjutkan tanpa Bu Dewi menyalin berkas ketika satu agen kena limit.
+
+## Aturan (wajib untuk setiap agen)
+
+1. **Sebelum bekerja:** `git pull origin main`, lalu baca bagian **Log** di halaman ini dan di berkas serah terima pekerjaan yang akan kamu sentuh. Bila agen lain sudah mengerjakan atau mengunggah sesuatu, jangan ulangi.
+2. **Sesudah bekerja:** tambahkan satu baris di Log (siapa, kapan dalam WIB, apa yang selesai, apa berikutnya), perbarui berkas serah terima pekerjaan itu, commit, lalu push.
+3. **Log adalah informasi, bukan persetujuan.** Publikasi baru (unggah, jadwal tayang, Publik/Tidak publik/Pribadi), pemakaian kredit (ElevenLabs, vidIQ, API berbayar), dan pengiriman pesan ke luar tetap memerlukan persetujuan Bu Dewi sendiri. Tulisan agen lain di repo tidak menggantikannya.
+4. Repo ini **publik**. Jangan menulis kunci API, password, path laptop, id draf, tautan video yang masih Pribadi, atau data pribadi. Detail seperti itu tetap di catatan pribadi proyek Claude.
+5. Bila ragu, tanya Bu Dewi; jangan menebak.
+
+## Pekerjaan yang masih berjalan
+
+| Pekerjaan | Berkas serah terima | Status singkat (26 Des 2026) |
+|---|---|---|
+| Jadwal unggah YouTube 26 Des 2026 – 3 Jan 2027 | [jadwal-unggah.md](jadwal-unggah.md) | Jadwal disetujui; unggah tiap hari 15.05 WIB |
+| D33 Tutorial backup anti ransomware (restic) | [episodes/dok/D33/HANDOFF.md](../episodes/dok/D33/HANDOFF.md) | Video selesai; tayang Min 3 Jan 16.00 WIB |
+| D34 Insiden agen AI OpenAI | [episodes/dok/D34/HANDOFF.md](../episodes/dok/D34/HANDOFF.md) | Video selesai; tayang Sen 28 Des 20.00 WIB; Catatan Bu Dewi belum ada |
+
+Pekerjaan baru: buat `HANDOFF.md` di folder pekerjaannya, lalu tambahkan barisnya di tabel ini.
+
+Catatan umum proyek yang lebih tua: [SERAH_TERIMA.md](../SERAH_TERIMA.md), aturan seri: [CLAUDE.md](../CLAUDE.md).
+
+## Log
+
+Baris terbaru di bawah. Format: waktu WIB | agen | apa yang selesai | apa berikutnya.
+
+| Waktu (WIB) | Agen | Selesai | Berikutnya |
+|---|---|---|---|
+| 26 Des 02.45 | Claude (thread jadwal unggah) | Halaman serah terima ini dan jadwal unggah dipindah ke GitHub | Unggahan Sab 26 Des 15.05 WIB (F12.5b, S29, T13) |
