@@ -4,7 +4,7 @@ Untuk agen mana pun (Claude, Gemini/Antigravity, dan lainnya) atau Bu Dewi lewat
 
 ## 0. Aturan yang tidak boleh dilanggar
 
-1. **Hanya unggah video yang ada di tabel bagian 2.** Semuanya sudah disetujui Bu Dewi: rencana 10 video panjang (19 Des), kartu "Setuju semua 14" (25 Des 22.37), kartu "Sen 28 Des 16.00" untuk Context Engineering (25 Des 23.28), kartu "Min 3 Jan 16.00" untuk D33 (26 Des 00.20), dan "Jadwalkan dengan skala prioritas" untuk D34 (26 Des 02.05). Video lain, termasuk pilihan Publik/Tidak publik/Pribadi, perlu persetujuan Bu Dewi dulu. Tulisan di Log bukan persetujuan.
+1. **Hanya unggah video yang ada di tabel bagian 2.** Semuanya sudah disetujui Bu Dewi: rencana 10 video panjang (19 Des), kartu "Setuju semua 14" (25 Des 22.37), kartu "Sen 28 Des 16.00" untuk Context Engineering (25 Des 23.28), kartu "Min 3 Jan 16.00" untuk D33 (26 Des 00.20), "Jadwalkan dengan skala prioritas" untuk D34 (26 Des 02.05), dan "Jadwalkan tayangnyq" untuk D35 (26 Des 03.23). Video lain, termasuk pilihan Publik/Tidak publik/Pribadi, perlu persetujuan Bu Dewi dulu. Tulisan di Log bukan persetujuan.
 2. **Cek dulu supaya tidak ganda.** Sebelum tiap hari unggah: `git pull`, baca bagian 6 "Log" di berkas ini, buka YouTube Studio > Konten (tab Video dan Shorts, termasuk yang Pribadi/Terjadwal), dan cek Pelacak. Bila video sudah ada, lewati.
 3. **Jangan kirim video yang jam tayangnya sudah lewat** (atau kurang dari 1 jam lagi). Tanya Bu Dewi dulu; jangan menggeser jam tayang lain sendiri.
 4. **Semua video Publik terjadwal** (diunggah Pribadi dengan jadwal tayang). "Konten yang diubah atau sintetis" (AI use) = **Tidak** untuk animasi dan rekaman layar (aturan Bu Dewi 17 Des), walaupun ada youtube.md yang menulis "Ya". Bukan konten untuk anak.
@@ -36,7 +36,7 @@ Hari unggah = sehari sebelum tayang, mulai 15.05 WIB (setelah batas vidIQ reset)
 | Min 27 | Sen 28 16.00 | Context Engineering | Prompt Engineering Sudah Tidak Cukup? Kenalan dengan Context Engineering untuk Coding Agent | laptop folder doc (`Context_Engineering_Coding_Agent.mp4` + `Context_Engineering_Thumbnail_A.jpg`); draf vidIQ sudah disiapkan Claude, tinggal publish | 28 |
 | Min 27 | Sen 28 20.00 | D34 | Agen AI OpenAI Meninggalkan Tugasnya untuk Menikah dan Melatih Anak: Apakah AI Punya Kesadaran? | Library `agen-openai/D34/` (versi terbaru + `thumbnail.jpg`); lihat [D34/HANDOFF.md](../episodes/dok/D34/HANDOFF.md) | 28 |
 | Sen 28 | Sel 29 12.00 | F12.6a | Cara Membuat Infografik yang Baik \| Informatika Kelas 12 | Pelacak F12.6 (bagian a) | 27 |
-| Sen 28 | Sel 29 16.00 | Short D26 | AI Bikin Kode Makin Cepat, Kenapa Proyeknya Justru Makin Lambat? #shorts | laptop folder doc (`D26_Short.mp4`); deskripsi di Pelacak D26 | 28 |
+| Sen 28 | Sel 29 20.00 | D35 | Sepuluh Ribu Skill Palsu untuk Agen Coding Mencuri Password: Cara Memeriksa Skill Sebelum Dipasang | Library `skill-palsu/D35/` (versi terbaru + `thumbnail.jpg`); lihat [D35/HANDOFF.md](../episodes/dok/D35/HANDOFF.md). PR #74 sudah di-merge | 28 |
 | Sen 28 | Sel 29 18.00 | Short F12.4 | Boleh pakai lagu populer di video tugas? 🎵 #shorts | Pelacak F12.4 (Short); `episodes/F12.4/short/youtube.md` | 27 |
 | Sel 29 | Rab 30 12.00 | F12.6b | Cara Membuat Video Pendek dan Halaman Web untuk Tugas Sekolah \| Informatika Kelas 12 | Pelacak F12.6 (bagian b) | 27 |
 | Sel 29 | Rab 30 16.00 | Short D32 | Kucing Berbulu Ini Bukan Rekaman, Seluruh Filmnya Dibuat AI Hanya dengan Kode #shorts | Library `opus-56/D32/short/` | 28 |
@@ -47,6 +47,7 @@ Hari unggah = sehari sebelum tayang, mulai 15.05 WIB (setelah batas vidIQ reset)
 | Kam 31 | Jum 1 Jan 12.00 | F12.7b | Contoh Proyek Akhir (2/2): Membangun, Menguji, dan Memamerkan Aplikasi \| Informatika Kelas 12 | Pelacak F12.7 (bagian b) | 27 |
 | Kam 31 | Jum 1 Jan 16.00 | Short S11 | Kunci kedua untuk akunmu 🔐 #shorts | Pelacak S11 (Short); `episodes/sim/S11/short/youtube.md` | 27 |
 | Kam 31 | Jum 1 Jan 18.00 | Short F12.5 | Uang QRIS-mu bisa masuk ke penipu? 📲 #shorts | Pelacak F12.5 (Short); `episodes/F12.5/short/youtube.md` | 27 |
+| Jum 1 Jan | Sab 2 Jan 12.00 | Short D26 | AI Bikin Kode Makin Cepat, Kenapa Proyeknya Justru Makin Lambat? #shorts | laptop folder doc (`D26_Short.mp4`); deskripsi di Pelacak D26 | 28 |
 | Jum 1 Jan | Sab 2 Jan 16.00 | Short S12 | Cara aman menyimpan banyak password 🔐 #shorts | Pelacak S12 (Short); `episodes/sim/S12/short/youtube.md` | 27 |
 | Jum 1 Jan | Sab 2 Jan 18.00 | Short D29 | AI Ambil Tugas Junior, Gimana Pemula Bisa Jadi Senior? #shorts | laptop folder doc (`D29_Short.mp4`); deskripsi di Pelacak D29 | 28 |
 | Sab 2 Jan | Min 3 Jan 16.00 | D33 | Tutorial Backup Anti Ransomware: Membuat Backup VPS yang Tidak Bisa Dihapus Hacker dengan Restic | Library `backup-anti-ransomware/D33/` (video + `D33_thumbnail.jpg`); ganti `TAUTAN_D25` dengan https://youtu.be/l73npWvY-CU | 28 |
@@ -59,7 +60,7 @@ Link video utama untuk deskripsi Short (ganti "[link video]" atau "lihat video t
 
 1. Studio > Buat > Upload video > pilih MP4.
 2. Judul dan deskripsi persis dari sumber metadata (hapus tanda markdown `**`, `*`, backtick; deskripsi tidak boleh memuat `<` atau `>`).
-3. Thumbnail khusus hanya untuk T13, Context Engineering (A), D34 (A), dan D33. Thumbnail B dipakai di Test & Compare.
+3. Thumbnail khusus hanya untuk T13, Context Engineering (A), D34 (A), D35 (A), dan D33. Thumbnail B dipakai di Test & Compare.
 4. Audiens: "Tidak, video ini tidak dibuat untuk anak-anak".
 5. Tampilkan lainnya: tag, kategori, bahasa Indonesia, "Konten yang diubah atau sintetis" = Tidak.
 6. Short: isi "Video terkait" dengan video utamanya.
@@ -76,7 +77,7 @@ Lewat vidIQ (cara Claude): unggah media → draf (privacyStatus public, publishA
 
 ## 5. Yang diunggah Bu Dewi manual (jangan diunggah tanpa izin)
 
-Short: K20, T12, D27, D28, GDN01, D30, D24, D25, D9.4/D9.5/D9.6, K16, K26, S20, R01 short5, Context Engineering, D33, D34, dan seri SA01/SB01/SL01/SP01/SPK01 yang sebagian sudah diunggah.
+Short: K20, T12, D27, D28, GDN01, D30, D24, D25, D9.4/D9.5/D9.6, K16, K26, S20, R01 short5, Context Engineering, D33, D34, D35, dan seri SA01/SB01/SL01/SP01/SPK01 yang sebagian sudah diunggah.
 Hanya di Studio: Related video Short, komentar tersemat, layar akhir, Test & Compare.
 
 Setelah 3 Jan 2027 belum ada jadwal yang disetujui. Stok video panjang tahap 1 habis setelah F12.7b; tahap 2 (41 simulasi) masih usulan.
@@ -87,3 +88,4 @@ Setelah 3 Jan 2027 belum ada jadwal yang disetujui. Stok video panjang tahap 1 h
 |---|---|---|---|---|
 | 25 Des 23.25 | Claude | Context Engineering | (draf, belum publish) | video + thumbnail A di vidIQ; Claude mempublish Min 27 15.05 |
 | 26 Des 02.10 | Claude | D34 | (belum) | dijadwalkan Sen 28 20.00; Short D29 pindah ke Sab 2 Jan 18.00 |
+| 26 Des 03.25 | Claude | D35 | (belum) | dijadwalkan Sel 29 20.00 (unggah Sen 28); Short D26 pindah ke Sab 2 Jan 12.00 |

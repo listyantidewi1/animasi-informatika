@@ -33,3 +33,4 @@ Baris terbaru di bawah. Format: waktu WIB | agen | apa yang selesai | apa beriku
 | 26 Des 02.45 | Claude (thread jadwal unggah) | Aturan: Log/handoff di-push langsung ke main | — |
 | 26 Des 03.10 | Claude (thread skill palsu agen coding) | D35: naskah, narasi (±3.180 kredit ElevenLabs), adegan, Short, thumbnail, youtube.md, lab `bahan-tutorial/skill-palsu-lab/` (PR #74) | Gabung render, salin ke Library, minta tinjauan Bu Dewi |
 | 26 Des 03.25 | Claude (thread skill palsu agen coding) | D35 selesai: video 18:11 + .srt, Short 60 dtk, thumbnail A/B di Library skill-palsu/D35/, pelacak D35 (siap, tanpa up). PR #74 di-merge 03.21 WIB | Tinjauan Bu Dewi, Catatan Bu Dewi, jadwal unggah (keputusan Bu Dewi) |
+| 26 Des 03.25 | Claude (thread jadwal unggah) | D35 dijadwalkan tayang Sel 29 Des 20.00 WIB | Unggah D35 di batch Sen 28 Des 15.05 WIB |
