@@ -8,7 +8,7 @@ Usulan judul (Bu Dewi): "Agen AI OpenAI Meninggalkan Tugasnya untuk "Menikah" da
 | Langkah | Status |
 |---|---|
 | Cek fakta sumber primer | SELESAI — `SUMBER.md` (baca dulu; semua angka harus cocok) |
-| Naskah 63 beat, 9 bab (`buat_script.py` → `script.json`) | DRAF, **MENUNGGU persetujuan Bu Dewi** (Claude Doc, lihat bawah). Jangan buat narasi sebelum disetujui. |
+| Naskah 63 beat, 9 bab (`buat_script.py` → `script.json`) | DRAF, **MENUNGGU persetujuan Bu Dewi** — Claude Doc https://claude.ai/artifact/CVx1waQLq6MJpLDw5ZEocU (suntingan Bu Dewi di sana menang; salin balik ke buat_script.py). Jangan buat narasi sebelum disetujui. |
 | Beat `b8_1` "Catatan Bu Dewi" | **MENUNGGU bahan dari Bu Dewi** (20-40 dtk). JANGAN dikarang (pedoman anti-demonetisasi). |
 | Narasi ElevenLabs (Pratama, `eleven_v4_turbo`, ±2.900 kredit) | BELUM |
 | Adegan, render, Short, thumbnail, youtube.md, pelacak, PR | BELUM |
