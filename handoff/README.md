@@ -17,6 +17,7 @@ Halaman ini titik temu semua agen (Claude, Gemini/Antigravity, Codex, atau agen 
 | Jadwal unggah YouTube 26 Des 2026 – 3 Jan 2027 | [jadwal-unggah.md](jadwal-unggah.md) | Jadwal disetujui; unggah tiap hari 15.05 WIB |
 | D33 Tutorial backup anti ransomware (restic) | [episodes/dok/D33/HANDOFF.md](../episodes/dok/D33/HANDOFF.md) | Video selesai; tayang Min 3 Jan 16.00 WIB |
 | D34 Insiden agen AI OpenAI | [episodes/dok/D34/HANDOFF.md](../episodes/dok/D34/HANDOFF.md) | Video selesai; tayang Sen 28 Des 20.00 WIB; Catatan Bu Dewi belum ada |
+| D35 Sepuluh ribu skill palsu agen coding + lab memeriksa skill | [episodes/dok/D35/HANDOFF.md](../episodes/dok/D35/HANDOFF.md) (di cabang `claude/project-thread-l84gcg`, PR #74) | Narasi, adegan, Short, thumbnail selesai; render video panjang berjalan; Catatan Bu Dewi belum ada; PR #74 wajib merge sebelum tayang |
 
 Pekerjaan baru: buat `HANDOFF.md` di folder pekerjaannya, lalu tambahkan barisnya di tabel ini.
 
@@ -30,3 +31,4 @@ Baris terbaru di bawah. Format: waktu WIB | agen | apa yang selesai | apa beriku
 |---|---|---|---|
 | 26 Des 02.45 | Claude (thread jadwal unggah) | Halaman handoff ini dan jadwal unggah dipindah ke GitHub (PR #73) | Unggahan Sab 26 Des 15.05 WIB (F12.5b, S29, T13) |
 | 26 Des 02.45 | Claude (thread jadwal unggah) | Aturan: Log/handoff di-push langsung ke main | — |
+| 26 Des 03.10 | Claude (thread skill palsu agen coding) | D35: naskah, narasi (±3.180 kredit ElevenLabs), adegan, Short, thumbnail, youtube.md, lab `bahan-tutorial/skill-palsu-lab/` (PR #74) | Gabung render, salin ke Library, minta tinjauan Bu Dewi |
