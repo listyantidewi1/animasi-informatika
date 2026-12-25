@@ -94,7 +94,7 @@ beats[-1].update(hold=20.0, noCam=True)
 doc = {"episode": "D36", "title": "Penipuan Tiket Konser BTS: Barcode Sudah Ditutup, Mengapa Tiketnya Masih Bisa Ditukar Orang Lain?",
        "kind": "dokumenter", "label": "Keamanan Digital · I Teach Software Engineering",
        "engine": ["../../_alat/kiko-core.js", "../../_alat/tiktok-core.js", "../../_alat/sinema_dok.js", "../../_alat/short_dok.js",
-                  "../D19/kit19.js", "../D19/kit19b.js", "kit36.js", "bab0_4.js", "bab5_8.js", "kartu.js", "sfx.js"],
+                  "../../_alat/dokkit/bipkit.js", "../../_alat/dokkit/orang.js", "../../_alat/dokkit/layar.js", "../D19/kit19.js", "../D19/kit19b.js", "kit36.js", "bab0_4.js", "bab5_8.js", "kartu.js", "sfx.js"],
        "parts": {"D36": {"segs": list(range(len(SEG)))}}, "segments": SEG, "browser_args": ["--allow-file-access-from-files"], "audio_rate": 44100,
        "musik": {"versi": 2, "mood": {"0": "tegang", "1": "misteri", "2": "tegang", "3": "misteri", "4": "tegang", "5": "tegang", "6": "hangat", "7": "hangat", "8": "hangat"}},
        "beats": beats}
