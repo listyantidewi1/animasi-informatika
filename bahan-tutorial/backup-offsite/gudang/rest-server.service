@@ -1,0 +1,30 @@
+# /etc/systemd/system/rest-server.service  (di mesin GUDANG)
+# Gudang backup restic: hanya boleh MENAMBAH backup, tidak boleh menghapus (append-only).
+[Unit]
+Description=Gudang backup restic (rest-server, append-only)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=restic
+Group=restic
+ExecStart=/usr/local/bin/rest-server \
+    --path /srv/restic \
+    --listen :8000 \
+    --append-only \
+    --private-repos \
+    --htpasswd-file /etc/rest-server/.htpasswd \
+    --tls \
+    --tls-cert /etc/rest-server/cert.pem \
+    --tls-key /etc/rest-server/key.pem
+Restart=on-failure
+
+# Pengaman tambahan: layanan ini hanya boleh menulis ke /srv/restic.
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/srv/restic
+
+[Install]
+WantedBy=multi-user.target

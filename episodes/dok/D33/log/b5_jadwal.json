@@ -1,0 +1,86 @@
+[
+ {
+  "jenis": "berkas",
+  "mesin": "toko",
+  "path": "/usr/local/sbin/backup-toko.sh",
+  "isi": "#!/usr/bin/env bash\n# /usr/local/sbin/backup-toko.sh  (di SERVER TOKO, dijalankan root)\n# Backup file situs dan database toko ke gudang. Server ini hanya bisa MENAMBAH backup.\nset -euo pipefail\nset -a; source /etc/restic/toko.env; set +a\n\n# 1. File situs.\nrestic backup /var/www/toko --tag situs\n\n# 2. Database. Hasil mysqldump langsung dialirkan ke restic tanpa file sementara.\n#    Bila mysqldump gagal, restic ikut gagal, jadi kita tidak menyimpan dump yang setengah jadi.\nrestic backup --tag database --stdin-filename toko.sql \\\n    --stdin-from-command -- mysqldump --single-transaction --routines toko\n\n# 3. Baca ulang 5% isi gudang setiap kali backup.\nrestic check --read-data-subset=5%\n",
+  "sumber": "toko/backup-toko.sh"
+ },
+ {
+  "jenis": "berkas",
+  "mesin": "toko",
+  "path": "/etc/systemd/system/backup-toko.service",
+  "isi": "# /etc/systemd/system/backup-toko.service  (di SERVER TOKO)\n[Unit]\nDescription=Backup toko ke gudang (restic)\nWants=network-online.target\nAfter=network-online.target mariadb.service\n\n[Service]\nType=oneshot\nExecStart=/usr/local/sbin/backup-toko.sh\n# Jangan berebut CPU dan disk dengan situs yang sedang melayani pembeli.\nNice=10\nIOSchedulingClass=idle\n",
+  "sumber": "toko/backup-toko.service"
+ },
+ {
+  "jenis": "berkas",
+  "mesin": "toko",
+  "path": "/etc/systemd/system/backup-toko.timer",
+  "isi": "# /etc/systemd/system/backup-toko.timer  (di SERVER TOKO)\n[Unit]\nDescription=Backup toko setiap hari pukul 02.00\n\n[Timer]\nOnCalendar=*-*-* 02:00:00\nRandomizedDelaySec=15m\nPersistent=true\n\n[Install]\nWantedBy=timers.target\n",
+  "sumber": "toko/backup-toko.timer"
+ },
+ {
+  "jenis": "perintah",
+  "mesin": "toko",
+  "cmd": "systemctl daemon-reload && systemctl enable --now backup-toko.timer",
+  "out": "Created symlink /etc/systemd/system/timers.target.wants/backup-toko.timer → /etc/systemd/system/backup-toko.timer.\n",
+  "rc": 0,
+  "t": "16:04:25"
+ },
+ {
+  "jenis": "perintah",
+  "mesin": "toko",
+  "cmd": "systemctl list-timers backup-toko.timer --no-pager",
+  "out": "NEXT                           LEFT LAST PASSED UNIT              ACTIVATES\nSat 2026-12-26 02:04:48 WIB 3h 0min -         - backup-toko.timer backup-toko.service\n\n1 timers listed.\nPass --all to see loaded but inactive timers, too.\n",
+  "rc": 0,
+  "t": "16:04:25"
+ },
+ {
+  "jenis": "perintah",
+  "mesin": "toko",
+  "cmd": "systemctl start backup-toko.service",
+  "out": "",
+  "rc": 0,
+  "t": "16:04:27"
+ },
+ {
+  "jenis": "perintah",
+  "mesin": "toko",
+  "cmd": "journalctl -u backup-toko.service --no-pager -o cat",
+  "out": "Starting backup-toko.service - Backup toko ke gudang (restic)...\nunable to open cache: unable to locate cache directory: neither $XDG_CACHE_HOME nor $HOME are defined\nusing parent snapshot 65dea2f1\nFiles:           0 new,     0 changed,     4 unmodified\nDirs:            0 new,     0 changed,     4 unmodified\nAdded to the repository: 0 B   (0 B   stored)\nprocessed 4 files, 19.758 KiB in 0:00\nsnapshot 550c06a2 saved\nunable to open cache: unable to locate cache directory: neither $XDG_CACHE_HOME nor $HOME are defined\nusing parent snapshot 550c06a2\nFiles:           1 new,     0 changed,     0 unmodified\nDirs:            0 new,     0 changed,     0 unmodified\nAdded to the repository: 2.364 KiB (1.175 KiB stored)\nprocessed 1 files, 2.069 KiB in 0:00\nsnapshot 5314e6c0 saved\nusing temporary cache in /tmp/restic-check-cache-4073307460\ncreate exclusive lock for repository\nload indexes\ncheck all packs\ncheck snapshots, trees and blobs\n[0:00] 100.00%  4 / 4 snapshots\nread 5.0% of data packs\n[0:00] 100.00%  1 / 1 packs\nno errors were found\nbackup-toko.service: Deactivated successfully.\nFinished backup-toko.service - Backup toko ke gudang (restic).\n",
+  "rc": 0,
+  "t": "16:04:28"
+ },
+ {
+  "jenis": "berkas",
+  "mesin": "toko",
+  "path": "/etc/systemd/system/backup-toko.service",
+  "isi": "# /etc/systemd/system/backup-toko.service  (di SERVER TOKO)\n[Unit]\nDescription=Backup toko ke gudang (restic)\nWants=network-online.target\nAfter=network-online.target mariadb.service\n\n[Service]\nType=oneshot\nExecStart=/usr/local/sbin/backup-toko.sh\n# systemd tidak mengisi $HOME, jadi beri restic folder cache sendiri.\nCacheDirectory=restic\nEnvironment=RESTIC_CACHE_DIR=/var/cache/restic\n# Jangan berebut CPU dan disk dengan situs yang sedang melayani pembeli.\nNice=10\nIOSchedulingClass=idle\n",
+  "sumber": "toko/backup-toko.service"
+ },
+ {
+  "jenis": "perintah",
+  "mesin": "toko",
+  "cmd": "systemctl daemon-reload && systemctl start backup-toko.service",
+  "out": "",
+  "rc": 0,
+  "t": "16:04:30"
+ },
+ {
+  "jenis": "perintah",
+  "mesin": "toko",
+  "cmd": "journalctl -u backup-toko.service --no-pager -o cat -n 22",
+  "out": "Files:           0 new,     0 changed,     4 unmodified\nDirs:            0 new,     0 changed,     4 unmodified\nAdded to the repository: 0 B   (0 B   stored)\nprocessed 4 files, 19.758 KiB in 0:00\nsnapshot 1d6cf2fc saved\nusing parent snapshot 1d6cf2fc\nFiles:           1 new,     0 changed,     0 unmodified\nDirs:            0 new,     0 changed,     0 unmodified\nAdded to the repository: 2.364 KiB (1.174 KiB stored)\nprocessed 1 files, 2.069 KiB in 0:00\nsnapshot a2c0e68e saved\nusing temporary cache in /var/cache/restic/restic-check-cache-1861266661\ncreate exclusive lock for repository\nload indexes\ncheck all packs\ncheck snapshots, trees and blobs\n[0:00] 100.00%  6 / 6 snapshots\nread 5.0% of data packs\n[0:00] 100.00%  1 / 1 packs\nno errors were found\nbackup-toko.service: Deactivated successfully.\nFinished backup-toko.service - Backup toko ke gudang (restic).\n",
+  "rc": 0,
+  "t": "16:04:30"
+ },
+ {
+  "jenis": "perintah",
+  "mesin": "toko",
+  "cmd": "restic snapshots",
+  "out": "ID        Time                 Host        Tags        Paths          Size\n--------------------------------------------------------------------------------\n65dea2f1  2026-12-25 23:04:22  toko        situs       /var/www/toko  19.758 KiB\n4c3d375d  2026-12-25 23:04:22  toko        database    /toko.sql      2.069 KiB\n550c06a2  2026-12-25 23:04:25  toko        situs       /var/www/toko  19.758 KiB\n5314e6c0  2026-12-25 23:04:26  toko        database    /toko.sql      2.069 KiB\n1d6cf2fc  2026-12-25 23:04:28  toko        situs       /var/www/toko  19.758 KiB\na2c0e68e  2026-12-25 23:04:28  toko        database    /toko.sql      2.069 KiB\n--------------------------------------------------------------------------------\n6 snapshots\n",
+  "rc": 0,
+  "t": "16:04:31"
+ }
+]
