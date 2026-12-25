@@ -151,7 +151,9 @@ try:
 except FileNotFoundError:
     EXTRA = {}
 for b in beats:
-    if b["id"] in EXTRA: b["hold"] = round(b["hold"] + EXTRA[b["id"]], 2)
+    if b["id"] in EXTRA:
+        b["hold"] = round(b["hold"] + EXTRA[b["id"]], 2)
+        if "cardDelay" in b: b["cardDelay"] = round(b["cardDelay"] + EXTRA[b["id"]], 2)   # kartu bab baru muncul setelah ketikan selesai
 JEDA = {"b0_2": 2.0, "b0_3": 1.2, "b7_4": 1.6, "b7_5": 1.4, "b7_15": 1.8}
 for k, h in JEDA.items():
     b = next(b for b in beats if b["id"] == k); b["hold"] = max(b["hold"], h)
