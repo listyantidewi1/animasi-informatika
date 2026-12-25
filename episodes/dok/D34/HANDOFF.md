@@ -8,10 +8,16 @@ Usulan judul (Bu Dewi): "Agen AI OpenAI Meninggalkan Tugasnya untuk "Menikah" da
 | Langkah | Status |
 |---|---|
 | Cek fakta sumber primer | SELESAI — `SUMBER.md` (baca dulu; semua angka harus cocok) |
-| Naskah 63 beat, 9 bab (`buat_script.py` → `script.json`) | DRAF, **MENUNGGU persetujuan Bu Dewi** — Claude Doc https://claude.ai/artifact/CVx1waQLq6MJpLDw5ZEocU (suntingan Bu Dewi di sana menang; salin balik ke buat_script.py). Jangan buat narasi sebelum disetujui. |
-| Beat `b8_1` "Catatan Bu Dewi" | **MENUNGGU bahan dari Bu Dewi** (20-40 dtk). JANGAN dikarang (pedoman anti-demonetisasi). |
-| Narasi ElevenLabs (Pratama, `eleven_v4_turbo`, ±2.900 kredit) | BELUM |
-| Adegan, render, Short, thumbnail, youtube.md, pelacak, PR | BELUM |
+| Naskah 63 beat, 9 bab (`buat_script.py` → `script.json`) | DISETUJUI Bu Dewi 26 Des 00.20 WIB ("Setuju, langsung produksi"). Claude Doc https://claude.ai/artifact/CVx1waQLq6MJpLDw5ZEocU |
+| Beat `b8_1` "Catatan Bu Dewi" | **MENUNGGU bahan dari Bu Dewi** (20-40 dtk). JANGAN dikarang. Saat ini dilewati (`buat_script.py` melewati teks berawalan "["). |
+| Narasi ElevenLabs (Pratama, `eleven_v4_turbo`) | SELESAI 62 beat, ±2.900 kredit (sisa ±30.900). MP3 + waktu kata di `suara_in/` (ikut repo) |
+| Adegan (`kit34.js`, `bab0_4.js`, `bab5_8.js`, `kartu.js`, `sfx.js`) | SELESAI, frame diperiksa |
+| Render video 16:22 + .srt | SELESAI (26 Des ±01.05 WIB) |
+| Short 65 dtk (`short/`, potongan narasi h1..h4 = b0_1, b0_3, b2_6, b4_4; 0 kredit) | SELESAI |
+| Thumbnail A/B (`thumbnail.js`, `thumbnail_b.js`), `youtube.md` | SELESAI. Judul dipendekkan ke 95 karakter ("Mulai" dibuang). |
+| Library `/mnt/project-files/agen-openai/D34/`, Pelacak (episodes/D34 urut 620, yt/D34), PR #71 | SELESAI. Menunggu tinjauan Bu Dewi. |
+
+**Bila Catatan Bu Dewi datang:** tulis teksnya di `b8_1` (`buat_script.py`), ganti nama bab 8 jadi "Catatan Bu Dewi dan penutup", `python3 buat_script.py`, lalu dari akar repo `suara_elevenlabs.py dok/D34` (hanya membuat b8_1), `align_dok.py dok/D34`, `voice.py dok/D34`, `sfx_dok.py`, `musik_dok.py`, tulis adegan b8_1 di `bab5_8.js`, lalu render hanya bab 8: `render.py dok/D34 --suara --seg=8` dan gabung `--lanjut`. PERHATIAN: `--lanjut` menganggap SEMUA segmen basi bila berkas engine/timeline lebih baru; bila hanya bab 8 yang berubah, `touch video/D34_suara_seg[0-7].mp4` dulu sebelum `--lanjut`. Perbarui juga bab di `youtube.md` (waktu bab 8 dan layar akhir) dan Library.
 
 ## Aturan wajib (dari memori proyek)
 - Jangan bocorkan kesimpulan di awal: jawaban "bukan bukti kesadaran" baru muncul di `b5_3`/`b5_11`. Thumbnail juga tanpa jawaban (cukup pertanyaan + objek netral).
@@ -34,3 +40,4 @@ Usulan judul (Bu Dewi): "Agen AI OpenAI Meninggalkan Tugasnya untuk "Menikah" da
 
 ## Riwayat
 - 25 Des 2026 ±00.30 WIB (26 Des): riset sumber primer selesai, draf naskah 63 beat (13.171 karakter TTS, ±2.900 kredit, ±15 menit) dikirim ke Bu Dewi untuk ditinjau.
+- 26 Des 2026 ±01.15 WIB: narasi, adegan, render 16:22, Short 65 dtk, thumbnail A/B, youtube.md, Library, pelacak selesai. Menunggu tinjauan + Catatan Bu Dewi.
