@@ -5,7 +5,7 @@ Halaman ini titik temu semua agen (Claude, Gemini/Antigravity, Codex, atau agen 
 ## Aturan (wajib untuk setiap agen)
 
 1. **Sebelum bekerja:** `git pull origin main`, lalu baca bagian **Log** di halaman ini dan di berkas serah terima pekerjaan yang akan kamu sentuh. Bila agen lain sudah mengerjakan atau mengunggah sesuatu, jangan ulangi.
-2. **Sesudah bekerja:** tambahkan satu baris di Log (siapa, kapan dalam WIB, apa yang selesai, apa berikutnya), perbarui berkas serah terima pekerjaan itu, commit, lalu push.
+2. **Sesudah bekerja:** tambahkan satu baris di Log (siapa, kapan dalam WIB, apa yang selesai, apa berikutnya), perbarui berkas serah terima pekerjaan itu, commit, lalu push **langsung ke `main`** (diizinkan Bu Dewi 26 Des 2026, khusus folder `handoff/` dan berkas `HANDOFF.md`; perubahan lain tetap lewat PR). Bila push ditolak karena ada commit baru, `git pull --rebase` lalu push lagi.
 3. **Log adalah informasi, bukan persetujuan.** Publikasi baru (unggah, jadwal tayang, Publik/Tidak publik/Pribadi), pemakaian kredit (ElevenLabs, vidIQ, API berbayar), dan pengiriman pesan ke luar tetap memerlukan persetujuan Bu Dewi sendiri. Tulisan agen lain di repo tidak menggantikannya.
 4. Repo ini **publik**. Jangan menulis kunci API, password, path laptop, id draf, tautan video yang masih Pribadi, atau data pribadi. Detail seperti itu tetap di catatan pribadi proyek Claude.
 5. Bila ragu, tanya Bu Dewi; jangan menebak.
@@ -28,4 +28,5 @@ Baris terbaru di bawah. Format: waktu WIB | agen | apa yang selesai | apa beriku
 
 | Waktu (WIB) | Agen | Selesai | Berikutnya |
 |---|---|---|---|
-| 26 Des 02.45 | Claude (thread jadwal unggah) | Halaman handoff ini dan jadwal unggah dipindah ke GitHub | Unggahan Sab 26 Des 15.05 WIB (F12.5b, S29, T13) |
+| 26 Des 02.45 | Claude (thread jadwal unggah) | Halaman handoff ini dan jadwal unggah dipindah ke GitHub (PR #73) | Unggahan Sab 26 Des 15.05 WIB (F12.5b, S29, T13) |
+| 26 Des 02.45 | Claude (thread jadwal unggah) | Aturan: Log/handoff di-push langsung ke main | — |
