@@ -29,6 +29,7 @@ Hari unggah = sehari sebelum tayang, mulai 15.05 WIB (setelah batas vidIQ reset)
 
 | Unggah | Tayang | Video | Judul | Berkas | Kat. |
 |---|---|---|---|---|---|
+| Sab 26 pagi (MANUAL Bu Dewi di Studio) | Sab 26 12.00 | D36 | Penipuan Tiket Konser BTS: Barcode Sudah Ditutup, Mengapa Tiketnya Masih Bisa Ditukar Orang Lain? | Library `tiket-bts/D36/` (video, thumbnail A, youtube.md) | 28 |
 | Sab 26 | Min 27 12.00 | F12.5b | Modus Penipuan OTP dan Cara Kerja Autentikasi Dua Langkah \| Informatika Kelas 12 | Pelacak F12.5 (bagian b) | 27 |
 | Sab 26 | Min 27 16.00 | S29 | Cara Membuat Website dengan HTML untuk Pemula \| Informatika Kelas 12 | Pelacak S29 | 27 |
 | Sab 26 | Min 27 18.00 | T13 | Cara Membuat Chatbot AI dengan Python (Gratis, Tanpa Internet) | Library `tutorial/T13/` (video + thumbnail) | 27 |
@@ -77,7 +78,8 @@ Lewat vidIQ (cara Claude): unggah media → draf (privacyStatus public, publishA
 
 ## 5. Yang diunggah Bu Dewi manual (jangan diunggah tanpa izin)
 
-Short: K20, T12, D27, D28, GDN01, D30, D24, D25, D9.4/D9.5/D9.6, K16, K26, S20, R01 short5, Context Engineering, D33, D34, D35, dan seri SA01/SB01/SL01/SP01/SPK01 yang sebagian sudah diunggah.
+Video panjang D36 (Bu Dewi pilih 26 Des 07.27 WIB: unggah manual, tayang Sab 26 12.00; draf vidIQ JANGAN dipublish).
+Short: K20, T12, D27, D28, GDN01, D30, D24, D25, D9.4/D9.5/D9.6, K16, K26, S20, R01 short5, Context Engineering, D33, D34, D35, D36, dan seri SA01/SB01/SL01/SP01/SPK01 yang sebagian sudah diunggah.
 Hanya di Studio: Related video Short, komentar tersemat, layar akhir, Test & Compare.
 
 Setelah 3 Jan 2027 belum ada jadwal yang disetujui. Stok video panjang tahap 1 habis setelah F12.7b; tahap 2 (41 simulasi) masih usulan.
@@ -89,3 +91,4 @@ Setelah 3 Jan 2027 belum ada jadwal yang disetujui. Stok video panjang tahap 1 h
 | 25 Des 23.25 | Claude | Context Engineering | (draf, belum publish) | video + thumbnail A di vidIQ; Claude mempublish Min 27 15.05 |
 | 26 Des 02.10 | Claude | D34 | (belum) | dijadwalkan Sen 28 20.00; Short D29 pindah ke Sab 2 Jan 18.00 |
 | 26 Des 03.25 | Claude | D35 | (belum) | dijadwalkan Sel 29 20.00 (unggah Sen 28); Short D26 pindah ke Sab 2 Jan 12.00 |
+| 26 Des 07.35 | Claude | D36 | (Bu Dewi unggah manual) | Bu Dewi pilih tayang Sab 26 12.00 lewat Studio; T13 tetap Min 27 18.00; draf vidIQ D36 dibiarkan tanpa publish. Setelah tayang: isi up + link di Pelacak episodes/D36 |
