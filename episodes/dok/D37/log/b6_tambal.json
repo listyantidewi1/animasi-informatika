@@ -1,0 +1,47 @@
+[
+ {
+  "jenis": "perintah",
+  "mesin": "laptop",
+  "cwd": "~/vibe-coding-aman-lab",
+  "cmd": "sed -n '99,117p' aplikasi-aman/server.js",
+  "out": "  // TAMBALAN 1A: wajib login, dan server HANYA mengirim baris milik pengguna ini (pola RLS)\n  if (req.method === \"GET\" && p === \"/api/pesanan\") {\n    const u = wajibLogin(req);\n    if (!u) return kirimJson(res, 401, { error: \"Silakan login dulu\" });\n    return kirimJson(res, 200, PESANAN.filter((x) => x.pemilikId === u.id));\n  }\n\n  // TAMBALAN 1B: cek kepemilikan sebelum mengembalikan pesanan berdasarkan ID (anti IDOR/BOLA)\n  if (req.method === \"GET\" && /^\\/api\\/pesanan\\/\\d+$/.test(p)) {\n    const u = wajibLogin(req);\n    if (!u) return kirimJson(res, 401, { error: \"Silakan login dulu\" });\n    const id = Number(p.split(\"/\").pop());\n    const item = PESANAN.find((x) => x.id === id);\n    if (!item) return kirimJson(res, 404, { error: \"Pesanan tidak ditemukan\" });\n    if (item.pemilikId !== u.id && u.role !== \"admin\") {\n      return kirimJson(res, 403, { error: \"Akses ditolak: bukan pesanan milikmu\" });\n    }\n    return kirimJson(res, 200, item);\n  }\n",
+  "rc": 0,
+  "t": "01:23:32"
+ },
+ {
+  "jenis": "perintah",
+  "mesin": "laptop",
+  "cwd": "~/vibe-coding-aman-lab",
+  "cmd": "cat aplikasi-aman/kebijakan-rls-supabase.sql",
+  "out": "-- Contoh kebijakan Row Level Security (RLS) untuk proyek PostgreSQL / Supabase.\n-- Kunci publishable/anon memang ada di browser, jadi RLS di database adalah pagar utamanya.\n\nALTER TABLE public.pesanan ENABLE ROW LEVEL SECURITY;\n\n-- HINDARI kebijakan longgar seperti: USING (true) untuk tabel data pribadi!\n-- Setiap pengguna login hanya boleh melihat dan menambah baris miliknya sendiri:\nCREATE POLICY \"pengguna_lihat_pesanan_sendiri\"\n  ON public.pesanan\n  FOR SELECT\n  TO authenticated\n  USING ((SELECT auth.uid()) = user_id);\n\nCREATE POLICY \"pengguna_tambah_pesanan_sendiri\"\n  ON public.pesanan\n  FOR INSERT\n  TO authenticated\n  WITH CHECK ((SELECT auth.uid()) = user_id);\n",
+  "rc": 0,
+  "t": "01:23:32"
+ },
+ {
+  "jenis": "perintah",
+  "mesin": "laptop",
+  "cwd": "~/vibe-coding-aman-lab",
+  "cmd": "cat aplikasi-aman/.gitignore && grep -n KUNCI aplikasi-aman/public/app.js || echo 'bersih: tidak ada kunci di app.js'",
+  "out": ".env\n.env.*\n!.env.example\nnode_modules/\nbersih: tidak ada kunci di app.js\n",
+  "rc": 0,
+  "t": "01:23:32"
+ },
+ {
+  "jenis": "perintah",
+  "mesin": "laptop",
+  "cwd": "~/vibe-coding-aman-lab",
+  "cmd": "sed -n '119,137p' aplikasi-aman/server.js",
+  "out": "  // TAMBALAN 3: harga selalu diambil dari KATALOG server; jumlah wajib bulat 1..20\n  if (req.method === \"POST\" && p === \"/api/pesanan\") {\n    const u = wajibLogin(req);\n    if (!u) return kirimJson(res, 401, { error: \"Silakan login dulu\" });\n    const b = await bacaBody(req);\n    const buku = KATALOG[Number(b.bukuId)];\n    if (!buku) return kirimJson(res, 400, { error: \"Buku tidak tersedia di katalog\" });\n    const jumlah = Number(b.jumlah);\n    if (!Number.isInteger(jumlah) || jumlah < 1 || jumlah > 20) {\n      return kirimJson(res, 400, { error: \"Jumlah harus bilangan bulat 1 sampai 20\" });\n    }\n    const baru = {\n      id: nextId++, pemilikId: u.id, nama: u.nama, email: u.email,\n      hp: \"0812-0000-0000\", alamat: \"Malang\",\n      buku: buku.judul, jumlah, total: buku.harga * jumlah,\n    };\n    PESANAN.push(baru);\n    return kirimJson(res, 201, baru);\n  }\n",
+  "rc": 0,
+  "t": "01:23:32"
+ },
+ {
+  "jenis": "perintah",
+  "mesin": "laptop",
+  "cwd": "~/vibe-coding-aman-lab",
+  "cmd": "sed -n '31,36p;139,150p' aplikasi-aman/server.js",
+  "out": "// TAMBALAN 4B: header keamanan dasar di setiap respons\nconst HEADER_AMAN = {\n  \"X-Content-Type-Options\": \"nosniff\",\n  \"X-Frame-Options\": \"DENY\",\n  \"Content-Security-Policy\": \"default-src 'self'\",\n};\n  // TAMBALAN 2 & 4: tanpa kunci statis di frontend; cek sesi + role admin di server\n  if (req.method === \"GET\" && p === \"/api/admin/ekspor\") {\n    const u = wajibLogin(req);\n    if (!u) return kirimJson(res, 401, { error: \"Silakan login dulu\" });\n    if (u.role !== \"admin\") {\n      return kirimJson(res, 403, { error: \"Khusus admin\" });\n    }\n    return kirimJson(res, 200, {\n      pengguna: PENGGUNA.map((x) => ({ id: x.id, nama: x.nama, email: x.email, role: x.role })),\n      pesanan: PESANAN,\n    });\n  }\n",
+  "rc": 0,
+  "t": "01:23:32"
+ }
+]
