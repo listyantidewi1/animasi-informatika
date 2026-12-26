@@ -92,3 +92,7 @@ Setelah 3 Jan 2027 belum ada jadwal yang disetujui. Stok video panjang tahap 1 h
 | 26 Des 02.10 | Claude | D34 | (belum) | dijadwalkan Sen 28 20.00; Short D29 pindah ke Sab 2 Jan 18.00 |
 | 26 Des 03.25 | Claude | D35 | (belum) | dijadwalkan Sel 29 20.00 (unggah Sen 28); Short D26 pindah ke Sab 2 Jan 12.00 |
 | 26 Des 07.35 | Claude | D36 | (Bu Dewi unggah manual) | Bu Dewi pilih tayang Sab 26 12.00 lewat Studio; T13 tetap Min 27 18.00; draf vidIQ D36 dibiarkan tanpa publish. Setelah tayang: isi up + link di Pelacak episodes/D36 |
+| 26 Des 15.20 | Claude | F12.5b | https://youtu.be/Wf5KssOmO84 | Pribadi sampai Min 27 12.00; pelacak + Alamat Video diisi |
+| 26 Des 15.20 | Claude | S29 | https://youtu.be/kCISRaUPkdM | Pribadi sampai Min 27 16.00; pelacak + Alamat Video diisi |
+| 26 Des 15.20 | Claude | T13 | https://youtu.be/P-upmdhmhng | Pribadi sampai Min 27 18.00; pelacak diisi (seri T tidak masuk Alamat Video) |
+| 26 Des 15.20 | Claude | D36 (cek) | https://youtu.be/r7UTB5al0WY | sudah tayang (unggahan manual Bu Dewi); pelacak sudah terisi |
