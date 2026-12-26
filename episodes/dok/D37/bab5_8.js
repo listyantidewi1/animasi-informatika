@@ -129,7 +129,7 @@
           ctx.save(); ctx.globalAlpha *= a;
           ctx.fillStyle = D.hexA(col, 0.16); ctx.fillRect(x + 40, py, w - 80, 44);
           t(ctx, `Percobaan #${i}`, x + 60, py + 31, 26, { mono: true, weight: 700, color: C.ink });
-          t(ctx, stop ? "HTTP 429 Too Many Requests · DIBLOKIR!" : "HTTP 401 (dicatat)", x + w - 60, py + 31, 24, { mono: true, weight: 800, color: col, align: "right" });
+          t(ctx, stop ? "HTTP 429 · DIBLOKIR!" : "HTTP 401 (dicatat)", x + w - 60, py + 31, 24, { mono: true, weight: 800, color: col, align: "right", fit: w - 340 });
           ctx.restore();
         }
       }
