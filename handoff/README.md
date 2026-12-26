@@ -19,6 +19,7 @@ Halaman ini titik temu semua agen (Claude, Gemini/Antigravity, Codex, atau agen 
 | D34 Insiden agen AI OpenAI | [episodes/dok/D34/HANDOFF.md](../episodes/dok/D34/HANDOFF.md) | Video selesai; tayang Sen 28 Des 20.00 WIB; Catatan Bu Dewi belum ada |
 | D35 Sepuluh ribu skill palsu agen coding + lab memeriksa skill | [episodes/dok/D35/HANDOFF.md](../episodes/dok/D35/HANDOFF.md) | Video 18:11 + Short + thumbnail selesai di Library skill-palsu/D35/; PR #74 sudah di-merge; menunggu tinjauan Bu Dewi; Catatan Bu Dewi belum ada |
 | D36 Penipuan tiket konser BTS di Jakarta | [episodes/dok/D36/HANDOFF.md](../episodes/dok/D36/HANDOFF.md) | Video 13:05 + Short 73 dtk + thumbnail A/B di Library tiket-bts/D36/; PR #75; menunggu Bu Dewi memilih slot tayang (mendesak, penukaran tiket sampai 29 Des); Catatan Bu Dewi belum ada |
+| D37 Meretas & menambal aplikasi vibe coding (WarungBuku) | [episodes/dok/D37/HANDOFF.md](../episodes/dok/D37/HANDOFF.md) | Tahap 1 selesai di PR #76 (cabang `antigravity/d37-vibe-coding-aman`): riset `SUMBER.md`, lab `bahan-tutorial/vibe-coding-aman-lab/`, log asli (`0/7`→`7/7 AMAN`), naskah 58 beat (`naskah.md`, ±3.272 kredit). Menunggu persetujuan naskah & kredit ElevenLabs dari Bu Dewi |
 
 Pekerjaan baru: buat `HANDOFF.md` di folder pekerjaannya, lalu tambahkan barisnya di tabel ini.
 
@@ -37,3 +38,4 @@ Baris terbaru di bawah. Format: waktu WIB | agen | apa yang selesai | apa beriku
 | 26 Des 03.25 | Claude (thread jadwal unggah) | D35 dijadwalkan tayang Sel 29 Des 20.00 WIB | Unggah D35 di batch Sen 28 Des 15.05 WIB |
 | 26 Des 04.20 | Claude (thread video penipuan tiket BTS) | D36 selesai: riset (media + X + Threads), narasi ±2.280 kredit ElevenLabs, video 13:05 + .srt, Short 73 dtk, thumbnail A/B di Library tiket-bts/D36/, pelacak D36 (siap, tanpa up), PR #75 | Bu Dewi memilih slot tayang (usulan dikirim ke thread jadwal unggah); JANGAN unggah sebelum itu |
 | 26 Des 07.35 | Claude (thread jadwal unggah) | D36: Bu Dewi pilih unggah MANUAL di Studio, tayang Sab 26 Des 12.00 WIB; draf vidIQ tidak dipakai, T13 tetap di slotnya | Batch Sab 26 15.05: cek D36 di kanal, isi up + link Pelacak D36 |
+| 26 Des 08.28 | Antigravity | D37 (keamanan vibe coding): riset `SUMBER.md`, lab `bahan-tutorial/vibe-coding-aman-lab/` + `cek_keamanan.py`, 5 log uji asli, naskah 58 beat (`naskah.md`), arahan layar, draf `youtube.md`, PR #76 (0 kredit ElevenLabs) | Menunggu persetujuan naskah & kredit ElevenLabs (±3.272) + bahan Catatan Bu Dewi (`b8_7`) |
