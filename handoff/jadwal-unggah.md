@@ -40,8 +40,8 @@ Hari unggah = sehari sebelum tayang, mulai 15.05 WIB (setelah batas vidIQ reset)
 | Sen 28 | Sel 29 20.00 | D35 | Sepuluh Ribu Skill Palsu untuk Agen Coding Mencuri Password: Cara Memeriksa Skill Sebelum Dipasang | Library `skill-palsu/D35/` (versi terbaru + `thumbnail.jpg`); lihat [D35/HANDOFF.md](../episodes/dok/D35/HANDOFF.md). PR #74 sudah di-merge | 28 |
 | Sen 28 | Sel 29 18.00 | Short F12.4 | Boleh pakai lagu populer di video tugas? 🎵 #shorts | Pelacak F12.4 (Short); `episodes/F12.4/short/youtube.md` | 27 |
 | Sel 29 | Rab 30 12.00 | F12.6b | Cara Membuat Video Pendek dan Halaman Web untuk Tugas Sekolah \| Informatika Kelas 12 | Pelacak F12.6 (bagian b) | 27 |
-| Sel 29 | Rab 30 16.00 | Short D32 | Kucing Berbulu Ini Bukan Rekaman, Seluruh Filmnya Dibuat AI Hanya dengan Kode #shorts | Library `opus-56/D32/short/` | 28 |
 | Sel 29 | Rab 30 18.00 | Short CC01 | Hasil AI Terlalu Norak? Begini Cara Membatalkannya dengan Satu Perintah di Claude Code #shorts | Library `claude-code-pemula/` (`CC01_Short_Rewind.mp4`, youtube.md bagian Short) | 27 |
+| Sel 29 | Rab 30 20.00 | D38 | Claude Code Laravel: Kami Menyuruh AI Membuat Aplikasi Tagihan, Lalu Mengujinya dengan Lima Jebakan | Library `claude-code-laravel/D38/` (video + `thumbnail.jpg`); draf vidIQ sudah disiapkan. SYARAT: PR #5 laravel-tiga-bahasa sudah di-merge | 28 |
 | Rab 30 | Kam 31 12.00 | F12.7a | Contoh Proyek Akhir (1/2): Masalah, Kebutuhan, dan Desain \| Informatika Kelas 12 | Pelacak F12.7 (bagian a) | 27 |
 | Rab 30 | Kam 31 16.00 | Short D31 | Satu Tes Coding dari Rekruter Palsu Membuka Jalan ke Server 1Password dalam Lima Hari #shorts | Library `tes-coding-palsu/D31/short/` | 28 |
 | Rab 30 | Kam 31 18.00 | Short T14 | Hitung nilai sekelas dalam sekejap? #shorts | Library `tutorial/T14/` (`T14_Short.mp4`, youtube.md bagian Short) | 27 |
@@ -51,6 +51,7 @@ Hari unggah = sehari sebelum tayang, mulai 15.05 WIB (setelah batas vidIQ reset)
 | Jum 1 Jan | Sab 2 Jan 12.00 | Short D26 | AI Bikin Kode Makin Cepat, Kenapa Proyeknya Justru Makin Lambat? #shorts | laptop folder doc (`D26_Short.mp4`); deskripsi di Pelacak D26 | 28 |
 | Jum 1 Jan | Sab 2 Jan 16.00 | Short S12 | Cara aman menyimpan banyak password 🔐 #shorts | Pelacak S12 (Short); `episodes/sim/S12/short/youtube.md` | 27 |
 | Jum 1 Jan | Sab 2 Jan 18.00 | Short D29 | AI Ambil Tugas Junior, Gimana Pemula Bisa Jadi Senior? #shorts | laptop folder doc (`D29_Short.mp4`); deskripsi di Pelacak D29 | 28 |
+| Sab 2 Jan | Min 3 Jan 12.00 | Short D32 | Kucing Berbulu Ini Bukan Rekaman, Seluruh Filmnya Dibuat AI Hanya dengan Kode #shorts | Library `opus-56/D32/short/` (dipindah dari Rab 30 16.00 untuk D38) | 28 |
 | Sab 2 Jan | Min 3 Jan 16.00 | D33 | Tutorial Backup Anti Ransomware: Membuat Backup VPS yang Tidak Bisa Dihapus Hacker dengan Restic | Library `backup-anti-ransomware/D33/` (video + `D33_thumbnail.jpg`); ganti `TAUTAN_D25` dengan https://youtu.be/l73npWvY-CU | 28 |
 
 Kategori 27 = Pendidikan, 28 = Sains & Teknologi. Seri S dan F12 tanpa thumbnail khusus. Short tanpa thumbnail.
@@ -79,7 +80,7 @@ Lewat vidIQ (cara Claude): unggah media → draf (privacyStatus public, publishA
 ## 5. Yang diunggah Bu Dewi manual (jangan diunggah tanpa izin)
 
 Video panjang D36 (Bu Dewi pilih 26 Des 07.27 WIB: unggah manual, tayang Sab 26 12.00; draf vidIQ JANGAN dipublish).
-Short: K20, T12, D27, D28, GDN01, D30, D24, D25, D9.4/D9.5/D9.6, K16, K26, S20, R01 short5, Context Engineering, D33, D34, D35, D36, dan seri SA01/SB01/SL01/SP01/SPK01 yang sebagian sudah diunggah.
+Short: K20, T12, D27, D28, GDN01, D30, D24, D25, D9.4/D9.5/D9.6, K16, K26, S20, R01 short5, Context Engineering, D33, D34, D35, D36, D38, dan seri SA01/SB01/SL01/SP01/SPK01 yang sebagian sudah diunggah.
 Hanya di Studio: Related video Short, komentar tersemat, layar akhir, Test & Compare.
 
 Setelah 3 Jan 2027 belum ada jadwal yang disetujui. Stok video panjang tahap 1 habis setelah F12.7b; tahap 2 (41 simulasi) masih usulan.
@@ -100,3 +101,4 @@ Setelah 3 Jan 2027 belum ada jadwal yang disetujui. Stok video panjang tahap 1 h
 | 27 Des 15.20 | Claude | S21 | https://youtu.be/u6mFgHXh4Cg | Pribadi sampai Sen 28 12.00; pelacak + Alamat Video diisi |
 | 27 Des 15.20 | Claude | Context Engineering | https://youtu.be/4sTB8NJvbTg | Pribadi sampai Sen 28 16.00; pelacak CE01 diisi; Short CE manual Bu Dewi |
 | 27 Des 15.20 | Claude | D34 | https://youtu.be/4w-bipw2Krw | Pribadi sampai Sen 28 20.00; versi tanpa Catatan Bu Dewi; pelacak diisi; Short D34 manual Bu Dewi |
+| 27 Des 18.15 | Claude | D38 | (draf, belum publish) | Bu Dewi "jadwalkan tayangnya" 27 Des 18.08: tayang Rab 30 20.00, unggah Sel 29 menggantikan Short D32 (pindah ke Min 3 Jan 12.00); syarat PR #5 laravel-tiga-bahasa di-merge |
