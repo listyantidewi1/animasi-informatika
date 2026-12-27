@@ -97,3 +97,6 @@ Setelah 3 Jan 2027 belum ada jadwal yang disetujui. Stok video panjang tahap 1 h
 | 26 Des 15.20 | Claude | T13 | https://youtu.be/P-upmdhmhng | Pribadi sampai Min 27 18.00; pelacak diisi (seri T tidak masuk Alamat Video) |
 | 26 Des 15.20 | Claude | D36 (cek) | https://youtu.be/r7UTB5al0WY | sudah tayang (unggahan manual Bu Dewi); pelacak sudah terisi |
 | 26 Des 16.15 | Bu Dewi (dicek Claude) | Short D36 | https://youtu.be/pz6SlTQrAa0 | unggahan manual Bu Dewi; link dicatat di Pelacak D36 |
+| 27 Des 15.20 | Claude | S21 | https://youtu.be/u6mFgHXh4Cg | Pribadi sampai Sen 28 12.00; pelacak + Alamat Video diisi |
+| 27 Des 15.20 | Claude | Context Engineering | https://youtu.be/4sTB8NJvbTg | Pribadi sampai Sen 28 16.00; pelacak CE01 diisi; Short CE manual Bu Dewi |
+| 27 Des 15.20 | Claude | D34 | https://youtu.be/4w-bipw2Krw | Pribadi sampai Sen 28 20.00; versi tanpa Catatan Bu Dewi; pelacak diisi; Short D34 manual Bu Dewi |
