@@ -10,10 +10,10 @@ Semua perintah dari akar repo kecuali disebut lain. Pola meniru D35 (terminal da
 |---|---|
 | Cek fakta | SELESAI — `SUMBER.md` |
 | Uji nyata + log | SELESAI — `uji/jalankan.py` (butuh repo uji di /tmp/d38/uji; salinannya di laravel-tiga-bahasa `uji-claude-code-tagihan/`), log asli `log/b2..b9_*.json` |
-| Naskah 60 beat, 10 bab (`buat_script.py` → `script.json`) | SELESAI, Claude Doc naskah menunggu persetujuan Bu Dewi. Beat `b9_6` Catatan Bu Dewi opsional, dilewati (jangan dikarang) |
-| Visual "meja audit tagihan" (`kit38.js`, `meja38.js`, `bab0_4.js`, `bab5_9.js`, `kartu.js`, `sfx.js`, `layar38.json` → `buat_data.py` → `data38.js`) | SELESAI versi pertama, frame diperiksa dengan timeline teks (`timeline-teks.json`, sementara) |
-| Narasi ElevenLabs (Pratama, `eleven_v4_turbo`, `tts-kit/suara.json`) | MENUNGGU persetujuan naskah |
-| Render, Short, thumbnail A/B, youtube.md, Library `claude-code-laravel/D38/`, pelacak, PR | BELUM |
+| Naskah 60 beat, 10 bab (`buat_script.py` → `script.json`) | SELESAI, DISETUJUI Bu Dewi 27 Des 17.13 WIB. Beat `b9_6` Catatan Bu Dewi opsional, dilewati (jangan dikarang) |
+| Visual "meja audit tagihan" (`kit38.js`, `meja38.js`, `bab0_4.js`, `bab5_9.js`, `kartu.js`, `sfx.js`, `layar38.json` → `buat_data.py` → `data38.js`) | SELESAI, frame diperiksa dengan narasi (`timeline.json`; kecepatan ketik per beat di `layar38.json`, stempel menunggu keluaran terminal lewat `L.usai`) |
+| Narasi ElevenLabs (Pratama, `eleven_v4_turbo`, `tts-kit/suara.json`) | SELESAI (1.929 kredit, sisa 19.118), `timeline.json` 16:04 |
+| Render 1080p + .srt, Short 69 dtk (`short/`, potongan narasi b0_1..b0_5), thumbnail A/B, youtube.md (+ bab), youtube_short.md, Library `claude-code-laravel/D38/`, pelacak (episodes/D38 urut 624 + yt/D38, siap tanpa up) | SELESAI 27 Des ±18.15 WIB. Menunggu tinjauan Bu Dewi. PR laravel-tiga-bahasa #5 WAJIB merge sebelum tayang |
 
 ## Langkah (urut, idempoten)
 1. `cd episodes/dok/D38 && python3 buat_script.py` (selalu dari folder D38).
@@ -33,3 +33,4 @@ Semua perintah dari akar repo kecuali disebut lain. Pola meniru D35 (terminal da
 - 27 Des 2026 ±16.10 WIB: uji + log asli selesai.
 - 27 Des 2026 ±17.00 WIB: naskah (Claude Doc) diajukan; kode uji di-push ke laravel-tiga-bahasa (a1e3acf).
 - 27 Des 2026 ±18.00 WIB: visual versi pertama di-push (belum bernarasi).
+- 27 Des 2026 ±18.15 WIB: narasi, render 16:04, Short 69 dtk, Library claude-code-laravel/D38/, pelacak D38 selesai. Belum diunggah; menunggu tinjauan Bu Dewi.

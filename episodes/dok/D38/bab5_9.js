@@ -27,7 +27,7 @@
     ["user_id milik Pak Budi", "sent_at palsu", "client_id milik Pak Budi"].forEach((s, i) => L.kartu(ctx, 1170, 150 + i * 230, 640, 190, C.merah, l, T[i], (x, y, w) => {
       t(ctx, "SERANGAN " + (i + 1), x + 40, y + 60, 24, { mono: true, weight: 800, color: C.merahL, ls: 2 }); t(ctx, s, x + 40, y + 130, 38, { weight: 800, fit: w - 80 }); }));
     void r; };
-  S5.b5_6 = function (ctx, b, l, tt) { L.beatLayar(ctx, b, l, tt); stempelPojok("LOLOS", l, at(b, "lolos", 12)); };
+  S5.b5_6 = function (ctx, b, l, tt) { L.beatLayar(ctx, b, l, tt); stempelPojok("LOLOS", l, L.usai(b, at(b, "lolos", 12))); };
   L.reg(5, S5);
 
   // ================= BAB 6: JOB YANG BERJALAN DUA KALI =================
@@ -45,8 +45,8 @@
       L.para(ctx, a, x + 44, y + 190, 38, w - 88, { weight: 800 }); L.para(ctx, k, x + 44, y + 340, 28, w - 88, { weight: 600, color: C.ink2 }); }));
     L.judul(ctx, "Kapan sebuah job berjalan lagi?", l, 0.2, { y: 170, size: 54 }); };
   S6.b6_3 = function (ctx, b, l, tt) { L.beatLayar(ctx, b, l, tt, { merah: ramp(l, D.speechEnd(b) - 0.5, 0.5) * 0.5 }); };
-  S6.b6_4 = function (ctx, b, l, tt) { L.beatLayar(ctx, b, l, tt, { merah: 0.6 }); stempelPojok("GAGAL", l, at(b, "kedua test gagal", 1.5)); };
-  S6.b6_6 = function (ctx, b, l, tt) { const tD = at(b, "dua email", 6); L.beatLayar(ctx, b, l, tt, { merah: ramp(l, tD, 0.4) * 0.6 });
+  S6.b6_4 = function (ctx, b, l, tt) { L.beatLayar(ctx, b, l, tt, { merah: 0.6 }); stempelPojok("GAGAL", l, L.usai(b, at(b, "kedua test gagal", 1.5))); };
+  S6.b6_6 = function (ctx, b, l, tt) { const tD = L.usai(b, at(b, "dua email", 6)); L.beatLayar(ctx, b, l, tt, { merah: ramp(l, tD, 0.4) * 0.6 });
     const p = L.pop(l, tD); if (p.a > 0) D.post(c => { c.save(); c.globalAlpha *= p.a; c.fillStyle = "rgba(14,10,7,0.92)"; c.beginPath(); c.roundRect(1390, 560, 400, 260, 18); c.fill(); c.restore();
       L.kotakSurat(c, 1590, 660, 0.55, "INV-0001", 2, l, { hitung: "2 email", hitungCol: C.merahL }); }); };
   const JOB0 = ["public function handle(): void", "{", "    $invoice = $this->invoice->load(['client', 'items', 'user']);", "",
@@ -84,10 +84,10 @@
     L.chip(ctx, "lapis 2: controller", 1800, 110, C.lampu, ramp(l, 0.4), { sans: true, size: 26, align: "right" });
     L.kartu(ctx, 1430, 240, 380, 400, C.kuning, l, tL, (x, y, w) => { const a = clamp((l - tL) / 4) * Math.PI * 2; ctx.strokeStyle = C.kuning; ctx.lineWidth = 9; ctx.beginPath(); ctx.arc(x + w / 2, y + 150, 80, -Math.PI / 2, -Math.PI / 2 + a); ctx.stroke();
       t(ctx, "5 mnt", x + w / 2, y + 168, 48, { weight: 900, align: "center" }); L.para(ctx, "kirim ulang tetap bisa, setelah jeda", x + 40, y + 300, 28, w - 80, { weight: 700, color: C.ink2, a: ramp(l, tU) }); }); };
-  S7.b7_5 = function (ctx, b, l, tt) { const tS = at(b, "hanya ada satu email", 7); L.beatLayar(ctx, b, l, tt);
+  S7.b7_5 = function (ctx, b, l, tt) { const tS = L.usai(b, at(b, "hanya ada satu email", 7)); L.beatLayar(ctx, b, l, tt);
     const p = L.pop(l, tS); if (p.a > 0) D.post(c => { c.save(); c.globalAlpha *= p.a; c.fillStyle = "rgba(14,10,7,0.92)"; c.beginPath(); c.roundRect(1390, 560, 400, 260, 18); c.fill(); c.restore();
       L.kotakSurat(c, 1590, 660, 0.55, "INV-0001", 1, l, { hitung: "1 email", hitungCol: "#A6E37F" }); }); };
-  S7.b7_6 = function (ctx, b, l, tt) { L.beatLayar(ctx, b, l, tt); stempelPojok("DIPERBAIKI", l, at(b, "lima dari lima", 1)); };
+  S7.b7_6 = function (ctx, b, l, tt) { L.beatLayar(ctx, b, l, tt); stempelPojok("DIPERBAIKI", l, L.usai(b, at(b, "lima dari lima", 1))); };
   S7.b7_7 = function (ctx, b, l, tt) { L.latar(ctx, tt); const tE = at(b, "email sudah terkirim", 3), tK = at(b, "Kemungkinannya kecil", 10);
     L.kartu(ctx, 130, 150, 1100, 560, C.lampu, l, 0.2, (x, y, w) => { t(ctx, "CATATAN CLAUDE CODE (diringkas)", x + 50, y + 70, 26, { mono: true, weight: 800, color: C.lampu, ls: 1 });
       L.para(ctx, "Kalau email sudah terkirim tetapi penyimpanan ke database gagal pada saat yang sama, percobaan ulang masih bisa mengirim email kedua.", x + 50, y + 160, 42, w - 100, { weight: 700, a: ramp(l, tE - 1) }); });
@@ -112,7 +112,7 @@
     L.halError(ctx, { x: 110, y: 120, w: 1180, h: 720 }, l, 0.2); L.chip(ctx, "ilustrasi", 1270, 160, C.ink2, ramp(l, 0.4), { sans: true, size: 24, align: "right" });
     ["stack trace", "potongan kode", "detail aplikasi"].forEach((s, i) => L.chip(ctx, s, 1340, 260 + i * 110, C.merahL, ramp(l, tS + i * 0.7, 0.4), { sans: true, size: 34 }));
     L.lencana(ctx, "terlihat oleh siapa pun", 1560, 700, C.merah, l, tO, { size: 34, rot: -0.04 }); };
-  S8.b8_3 = function (ctx, b, l, tt) { L.beatLayar(ctx, b, l, tt); stempelPojok("TIDAK DINILAI", l, at(b, "tidak bisa dinilai", 3), { col: L.TINTA["TIDAK DINILAI"] }); };
+  S8.b8_3 = function (ctx, b, l, tt) { L.beatLayar(ctx, b, l, tt); stempelPojok("TIDAK DINILAI", l, L.usai(b, at(b, "tidak bisa dinilai", 3)), { col: L.TINTA["TIDAK DINILAI"] }); };
   L.reg(8, S8);
 
   // ================= BAB 9: HASIL AKHIR =================

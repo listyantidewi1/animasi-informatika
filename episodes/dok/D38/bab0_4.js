@@ -130,7 +130,7 @@
     L.guru(ctx, 300, 330, 1.25, "Pak Budi", C.biru, { kacamata: true, a: ramp(l, tB - 0.5) });
     ROUTE6.forEach((r, i) => { const t0 = tE + 0.4 + i * 0.55; L.chip(ctx, r, 560, 200 + i * 100, C.kuning, ramp(l, t0, 0.3), { size: 28 });
       L.panah(ctx, 990, 200 + i * 100, 1290, 330 + (i - 2.5) * 30, D.hexA(C.kuning, 0.7), ramp(l, t0 + 0.1, 0.5), { lw: 4 }); }); };
-  S3.b3_4 = function (ctx, b, l, tt) { L.beatLayar(ctx, b, l, tt); stempelPojok("LOLOS", l, at(b, "lolos", 6)); };
+  S3.b3_4 = function (ctx, b, l, tt) { L.beatLayar(ctx, b, l, tt); stempelPojok("LOLOS", l, L.usai(b, at(b, "lolos", 6))); };
   S3.b3_6 = function (ctx, b, l, tt) { L.latar(ctx, tt); const tP = at(b, "Percobaan kedua", 0.2), tM = at(b, "Mungkin", 3), tT = at(b, "tulislah", 8);
     L.papan(ctx, 120, 130, 0.62, l, { judul: "AUDIT · percobaan 1", hasil: [{ st: "LOLOS", at: -1 }] });
     L.papan(ctx, 680, 130, 0.62, l, { judul: "AUDIT · percobaan 2", hasil: [{ st: "LOLOS", at: tP + 0.6 }] });
@@ -161,7 +161,7 @@
     L.kartu(ctx, 1040, 450, 680, 330, C.merah, l, tS, (x, y, w) => { t(ctx, "server · ribuan tagihan", x + 40, y + 70, 32, { weight: 800 });
       const a = tt * 5; ctx.strokeStyle = C.merahL; ctx.lineWidth = 10; ctx.lineCap = "round"; ctx.beginPath(); ctx.arc(x + 110, y + 170, 42, a, a + 4.2); ctx.stroke();
       t(ctx, "memuat…", x + 190, y + 190, 54, { weight: 900, color: C.merahL }); t(ctx, "halaman terasa lambat sekali", x + 40, y + 270, 30, { weight: 600, color: C.ink2 }); }); };
-  S4.b4_4 = function (ctx, b, l, tt) { L.beatLayar(ctx, b, l, tt); stempelPojok("LOLOS", l, at(b, "lolos", 7)); };
+  S4.b4_4 = function (ctx, b, l, tt) { L.beatLayar(ctx, b, l, tt); stempelPojok("LOLOS", l, L.usai(b, at(b, "lolos", 7))); };
   S4.b4_6 = function (ctx, b, l, tt) { const tG = at(b, "langsung gagal", 6), tK = at(b, "kita kembalikan", 10); L.beatLayar(ctx, b, l, tt, { merah: ramp(l, tG, 0.4) * (1 - ramp(l, tK, 0.6)) }); };
   const ASP = ["public function boot(): void", "{", "    Model::preventLazyLoading(! app()->isProduction());", "}"];
   S4.b4_7 = function (ctx, b, l, tt) { L.latar(ctx, tt); const tA = at(b, "AppServiceProvider", 2), tE = at(b, "efisien", 5), tJ = at(b, "menjagamu", 8);

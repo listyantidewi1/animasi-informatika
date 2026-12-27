@@ -1,6 +1,6 @@
 # YouTube: D38 Claude Code membuat aplikasi tagihan Laravel, lalu diuji lima pemeriksaan
 
-> DRAF sebelum narasi. Bab (timestamp) dan durasi diisi dari `timeline.json` setelah narasi + render.
+Durasi 16:04 (layar akhir 20 detik terakhir, mulai sekitar 15:44). Short 69 detik: `youtube_short.md`.
 
 ## Pengaturan unggah (wajib)
 - Penonton: **Tidak, video ini tidak dibuat untuk anak-anak**.
@@ -23,7 +23,16 @@ Claude Code Laravel: Kami Menyuruh AI Membuat Aplikasi Tagihan, Lalu Mengujinya 
 Claude Code membuat aplikasi tagihan les Laravel dalam kurang dari delapan menit, lengkap dengan login beberapa guru, klien, tagihan berisi item, tombol Kirim lewat queue, dan 34 test yang semuanya lulus. Minggu yang sama, seorang developer Laravel menulis lima kesalahan yang menurutnya terus dibuat Claude Code. Kami mengujinya satu per satu di terminal: data milik pengguna lain, query N+1, mass assignment, job queue yang berjalan dua kali, dan mode debug di server. Hasilnya kami tunjukkan apa adanya, termasuk satu bug yang lolos dari semua test buatan AI dan cara Claude Code memperbaikinya.
 
 Bab:
-(diisi dari timeline)
+0:00 Pembuka
+1:01 Cara kami menguji
+2:46 Hasil kerja Claude Code
+3:37 Pemeriksaan 1: data milik guru lain
+5:16 Pemeriksaan 2: query yang berulang
+7:08 Pemeriksaan 3: field tersembunyi
+8:34 Pemeriksaan 4: job yang berjalan dua kali
+10:39 Memperbaiki bersama Claude Code
+12:40 Pemeriksaan 5: mode debug
+13:48 Hasil akhir dan lima pemeriksaanmu
 
 Kode kedua percobaan, AuditTest.php (lima pemeriksaan), permintaan persis yang kami berikan, dan riwayat commit:
 https://github.com/listyantidewi1/laravel-tiga-bahasa/tree/main/uji-claude-code-tagihan
@@ -34,7 +43,7 @@ https://dev.to/younares/5-things-claude-code-keeps-getting-wrong-in-laravel-apps
 Lima pemeriksaan sebelum aplikasi Laravel buatan AI dipakai orang lain:
 1. Login sebagai pengguna kedua, lalu buka data pengguna pertama. Jawabannya harus 403 atau 404.
 2. Nyalakan Model::preventLazyLoading di AppServiceProvider untuk development, lalu buka halaman daftar.
-3. Cari $request->all() dan $guarded di folder app.
+3. Cari pemanggilan all() pada $request dan properti $guarded di folder app.
 4. Tanyakan apa yang terjadi bila setiap job berjalan dua kali, lalu tulis test yang menjalankan handle() dua kali.
 5. Jalankan php artisan about di server setelah deploy dan baca baris Debug Mode.
 

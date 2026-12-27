@@ -18,7 +18,7 @@ for bid in [b["id"] for b in TL["beats"]]:
     t = lead(b) + 0.35; items = []; ent = {"log": log}; m = L.get("mesin")
     for k in L.get("langkah", []):
         st = steps[k]; m2 = st["cwd"]; m = m or m2
-        d = len(st["cmd"]) / CPS; items.append({"at": round(t, 2), "dur": round(d, 2), "cmd": st["cmd"], "m": m2, "lanjut": False}); t += d + 0.5
+        d = len(st["cmd"]) / L.get("cps", CPS); items.append({"at": round(t, 2), "dur": round(d, 2), "cmd": st["cmd"], "m": m2, "lanjut": False}); t += d + 0.5
         ls = bersih(st)
         for i, x in enumerate(ls): items.append({"at": round(t + i * PER, 2), "out": x, "m": m2})
         t += len(ls) * PER + (0.7 if ls else 0.2)

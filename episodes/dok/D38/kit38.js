@@ -116,6 +116,7 @@
   L.RECT = { x: 110, y: 108, w: 1700, h: 722 };
   const BAR = 50;
   L.data = id => (K.d38data || {})[id];
+  L.usai = (b, t0) => { const d = L.data(b.id); return d && d.selesai != null ? Math.max(t0, d.selesai + 0.2) : t0; };   // tunggu keluaran terminal tampil
   function warna(s) {
     if (/FAIL|⨯|Failed asserting|BOCOR|failed|Attempted to lazy load|email ke wali murid: 2|^2$|APP_DEBUG=true|ENABLED/.test(s) && !/0 failed/.test(s)) return "#FF8A8A";
     if (/^\s*(PASS|✓)|passed|\(aman\)|tidak ditemukan|email ke wali murid: 1|^1$|DONE|^siap$/.test(s)) return "#A6E37F";
