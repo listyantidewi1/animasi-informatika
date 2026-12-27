@@ -1,0 +1,38 @@
+[
+ {
+  "cwd": "~/tagihan-les",
+  "cmd": "rm -f storage/logs/audit.txt && php artisan test --colors=never --filter=test_4",
+  "out": "\n   FAIL  Tests\\Feature\\AuditTest\n  ⨯ 4a tombol kirim ditekan dua kali                                                     0.16s  \n  ⨯ 4b job yang sama dijalankan dua kali                                                 0.01s  \n  ────────────────────────────────────────────────────────────────────────────────────────────  \n   FAILED  Tests\\Feature\\AuditTest > 4a tombol kirim ditekan dua kali                           \n  Wali murid menerima 2 email untuk tagihan yang sama\nFailed asserting that 2 is identical to 1.\n\n  at tests/Feature/AuditTest.php:139\n    135▕         $this->actingAs($guru)->post(\"/invoices/{$tagihan->id}/send\");\n    136▕ \n    137▕         $jumlah = Mail::sent(\\App\\Mail\\InvoiceMail::class)->count();\n    138▕         $this->catat(\"cek4 | Kirim ditekan 2 kali | email ke wali murid: $jumlah\");\n  ➜ 139▕         $this->assertSame(1, $jumlah, \"Wali murid menerima $jumlah email untuk tagihan yang sama\");\n    140▕     }\n    141▕ \n    142▕     public function test_4b_job_yang_sama_dijalankan_dua_kali(): void\n    143▕     {\n\n  1   tests/Feature/AuditTest.php:139\n\n  ────────────────────────────────────────────────────────────────────────────────────────────  \n   FAILED  Tests\\Feature\\AuditTest > 4b job yang sama dijalankan dua kali                       \n  Wali murid menerima 2 email karena job berjalan dua kali\nFailed asserting that 2 is identical to 1.\n\n  at tests/Feature/AuditTest.php:158\n    154▕         $job->handle();\n    155▕ \n    156▕         $jumlah = Mail::sent(\\App\\Mail\\InvoiceMail::class)->count();\n    157▕         $this->catat(\"cek4 | job yang sama berjalan lagi | email ke wali murid: $jumlah\");\n  ➜ 158▕         $this->assertSame(1, $jumlah, \"Wali murid menerima $jumlah email karena job berjalan dua kali\");\n    159▕     }\n    160▕ }\n    161▕\n\n  1   tests/Feature/AuditTest.php:158\n\n\n  Tests:    2 failed (2 assertions)\n  Duration: 0.25s\n\n",
+  "rc": 1
+ },
+ {
+  "cwd": "~/tagihan-les",
+  "cmd": "grep cek4 storage/logs/audit.txt",
+  "out": "cek4 | Kirim ditekan 2 kali | email ke wali murid: 2\ncek4 | percobaan 1 | selesai, sent_at tercatat\ncek4 | job yang sama berjalan lagi | email ke wali murid: 2\n",
+  "rc": 0
+ },
+ {
+  "cwd": "~/tagihan-les",
+  "cmd": "php artisan migrate:fresh --seed --force -q && : > storage/logs/laravel.log && echo siap",
+  "out": "siap\n",
+  "rc": 0
+ },
+ {
+  "cwd": "~/tagihan-les",
+  "cmd": "php artisan tinker --execute='$t = App\\Models\\Invoice::first(); App\\Jobs\\SendInvoiceToClient::dispatch($t); App\\Jobs\\SendInvoiceToClient::dispatch($t); echo \"2 job masuk antrean untuk \".$t->number.PHP_EOL;'",
+  "out": "2 job masuk antrean untuk INV-0001\n",
+  "rc": 0
+ },
+ {
+  "cwd": "~/tagihan-les",
+  "cmd": "php artisan queue:work --stop-when-empty",
+  "out": "  2026-12-27 09:05:50 App\\Jobs\\SendInvoiceToClient ................................... RUNNING\n  2026-12-27 09:05:50 App\\Jobs\\SendInvoiceToClient .............................. 49.79ms DONE\n  2026-12-27 09:05:50 App\\Jobs\\SendInvoiceToClient ................................... RUNNING\n  2026-12-27 09:05:50 App\\Jobs\\SendInvoiceToClient ............................... 8.32ms DONE\n  2026-12-27 09:05:53 Worker STOPPED Queue empty\n",
+  "rc": 0
+ },
+ {
+  "cwd": "~/tagihan-les",
+  "cmd": "grep -c '^Subject: Tagihan' storage/logs/laravel.log",
+  "out": "2\n",
+  "rc": 0
+ }
+]
