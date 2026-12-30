@@ -1,14 +1,15 @@
 # YouTube: D37 Aplikasi Buatan AI Mudah Dibobol? Kami Meretas Web Hasil Vibe Coding Sendiri, Lalu Menambalnya
 
-> STATUS: DRAF (timestamp bab & layar akhir diisi setelah `timeline.json` dan render selesai).
+> STATUS: SIAP UNGGAH (durasi **18:23**, Short **77 dtk**, thumbnail A/B siap). **JANGAN unggah atau jadwalkan tanpa persetujuan Bu Dewi.**
 
 ## Pengaturan unggah (wajib)
 - Penonton: **Tidak, video ini tidak dibuat untuk anak-anak**.
 - Konten diubah atau sintetis (AI use): **Tidak** (animasi digambar dengan kode, terminal dari log asli lab lokal; sesuai pedoman 17 Des).
 - Kategori: Sains & Teknologi (28).
 - Bahasa video: Indonesia.
+- Layar akhir (End screen): mulai **18:03** (20 detik terakhir di dalam beat `b8_8` 17:36–18:23; sisi kanan bawah sudah dikosongkan khusus untuk kartu video terkait D33 & D35).
 - Jadwal tayang: **BELUM DISETUJUI** — tanyakan dulu ke Bu Dewi sebelum mengunggah atau menjadwalkan.
-- Pastikan PR D37 di repo `listyantidewi1/animasi-informatika` sudah di-merge ke `main` sebelum video tayang agar tautan lab GitHub di deskripsi hidup.
+- Tautan lab GitHub di deskripsi sudah aktif di `main` (PR #76 sudah di-merge).
 
 ## Judul
 Aplikasi Buatan AI Mudah Dibobol? Kami Meretas Web Hasil Vibe Coding Sendiri, Lalu Menambalnya
@@ -36,16 +37,15 @@ Daftar periksa 5 pagar wajib sebelum merilis aplikasi hasil vibe coding:
 5. Simpan perintah pengujian celah sebagai uji regresi otomatis setiap kali AI mengubah kode.
 
 Bab:
-[DIISI OTOMATIS DARI timeline.json SETELAH NARASI SELESAI]
 0:00 Kait
---:-- Kode yang jalan belum tentu aman
---:-- Kunci publik dan jebakan RLS
---:-- Menyiapkan toko tiruan WarungBuku
---:-- Meretas empat celah dalam 60 detik
---:-- Mengapa pemindai kode saja tidak cukup
---:-- Menambal keempat celah satu per satu
---:-- Menyerang ulang versi yang sudah aman
---:-- Lima pagar wajib sebelum rilis
+1:17 Kode yang jalan belum tentu aman
+3:32 Kunci publik dan jebakan RLS
+5:46 Menyiapkan toko tiruan WarungBuku
+7:10 Meretas empat celah dalam 60 detik
+9:59 Mengapa pemindai kode saja tidak cukup
+11:39 Menambal keempat celah satu per satu
+14:20 Menyerang ulang versi yang sudah aman
+16:01 Lima pagar wajib sebelum rilis
 
 Sumber dan rujukan utama:
 - SUSVIBES, Carnegie Mellon University (ICML 2026): https://arxiv.org/abs/2512.03262
