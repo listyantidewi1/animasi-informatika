@@ -102,3 +102,12 @@ Setelah 3 Jan 2027 belum ada jadwal yang disetujui. Stok video panjang tahap 1 h
 | 27 Des 15.20 | Claude | Context Engineering | https://youtu.be/4sTB8NJvbTg | Pribadi sampai Sen 28 16.00; pelacak CE01 diisi; Short CE manual Bu Dewi |
 | 27 Des 15.20 | Claude | D34 | https://youtu.be/4w-bipw2Krw | Pribadi sampai Sen 28 20.00; versi tanpa Catatan Bu Dewi; pelacak diisi; Short D34 manual Bu Dewi |
 | 27 Des 18.15 | Claude | D38 | (draf, belum publish) | Bu Dewi "jadwalkan tayangnya" 27 Des 18.08: tayang Rab 30 20.00, unggah Sel 29 menggantikan Short D32 (pindah ke Min 3 Jan 12.00); syarat PR #5 laravel-tiga-bahasa di-merge |
+| 28 Des 15.05 | Claude | F12.6a | https://youtu.be/aYyK9lSHMbQ | Publik Sel 29 12.00 (sudah tayang); pelacak + Alamat Video diisi (dicatat 30 Des) |
+| 28 Des 15.05 | Claude | Short F12.4 | https://youtu.be/9DRzWRd9Fds | Publik Sel 29 18.00 (sudah tayang); pelacak diisi |
+| 28 Des 15.05 | Claude | D35 | https://youtu.be/sWd_Fy8Xu-s | Publik Sel 29 20.00 (sudah tayang); pelacak diisi; Short D35 manual Bu Dewi |
+| 30 Des 08.40 | Claude | F12.6b | https://youtu.be/7x-Nm2rrY_w | batch Sel 29 terkirim terlambat (sudah tayang); pelacak + Alamat Video diisi |
+| 30 Des 08.40 | Claude | Short CC01 | https://youtu.be/yhAODOIjxa0 | batch Sel 29 (sudah tayang); pelacak diisi |
+| 30 Des 08.40 | Claude | D38 | https://youtu.be/w3jFIDg3F9E | batch Sel 29 (sudah tayang); PR #5 laravel-tiga-bahasa sudah merge; pelacak diisi; Short D38 manual Bu Dewi |
+| 30 Des 20.10 | Claude | F12.7a | https://youtu.be/LfGpj71aTBk | Pribadi sampai Kam 31 12.00; pelacak + Alamat Video diisi |
+| 30 Des 20.10 | Claude | Short D31 | https://youtu.be/kehDe0dbATg | Pribadi sampai Kam 31 16.00; pelacak diisi |
+| 30 Des 20.10 | Claude | Short T14 | https://youtu.be/ntVdCszwdRQ | Pribadi sampai Kam 31 18.00; pelacak diisi |
