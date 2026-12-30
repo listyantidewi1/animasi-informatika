@@ -13,12 +13,14 @@ Semua perintah dijalankan dari akar repo kecuali disebut lain. Pola produksi men
 | Naskah 58 beat, 9 bab (`buat_script.py` → `script.json`, `naskah.md`) | SELESAI & DISETUJUI BU DEWI (14.872 karakter TTS, perkiraan ±3.272 kredit `eleven_v4_turbo`, ±15,5 menit bicara) |
 | Beat `b8_7` "Catatan Bu Dewi" | **OPSIONAL — menunggu bahan Bu Dewi** (20–40 dtk). JANGAN dikarang. Dilewati otomatis oleh `buat_script.py` bila belum diisi. |
 | Arahan layar & generator data (`layar37.json`, `buat_data.py`, `tts-kit/suara.json`) | SELESAI dan tervalidasi terhadap `log/*.json` (25 beat layar; dijalankan setelah `timeline.json` siap) |
-| Adegan animasi (`kit37.js`, `bab0_4.js`, `bab5_8.js`, `kartu.js`, `sfx.js`) | SELESAI — seluruh 58 beat + 76 isyarat SFX lulus uji jalan Chromium (0 galat JS, 0 frasa tak cocok), desain unik "Meja Inspeksi X-Ray Web" |
+| Adegan animasi (`kit37.js`, `bab0_4.js`, `bab5_8.js`, `kartu.js`, `sfx.js`) | SELESAI — seluruh 58 beat + 76 isyarat SFX lulus `cek_dok.py` (0 galat JS, 0 frasa tak cocok; tumpang tindih `b6_8` diperbaiki), desain unik "Meja Inspeksi X-Ray Web" |
 | Thumbnail A/B (`thumbnail.js`, `thumbnail_b.js` → `thumbnail.jpg`, `thumbnail_b.jpg`) | SELESAI — sudah dirender & diperiksa visual (tanpa membocorkan hasil) |
-| Kerangka Short (`short/script.json`) | SELESAI (memakai 4 beat narasi utama `b0_1`, `b0_2`, `b0_3`, `b4_2` → 0 kredit tambahan; `crops` disesuaikan setelah `timeline.json` siap) |
-| Narasi ElevenLabs (Pratama, `eleven_v4_turbo`) | **MENUNGGU `ELEVENLABS_API_KEY`** — izin produksi sudah disetujui Bu Dewi (`ya produksi videonya`), siap langsung dijalankan begitu kunci tersedia |
-| `data37.js`, `cek_dok.py`, `sfx_dok.py`, `musik_dok.py`, render penuh + Short, finalisasi `youtube.md` | BELUM (dijalankan otomatis berurutan setelah narasi ElevenLabs selesai) |
-| Library, Pelacak, jadwal tayang | BELUM — **jangan unggah tanpa persetujuan Bu Dewi** |
+| Narasi ElevenLabs (Pratama, `eleven_v4_turbo`) + penyelarasan kata | SELESAI — 58/58 beat (`suara_in/suara/*.mp3`, `suara_in/waktu/*.json`, `narasi.mp3`, `timeline.json`, `data37.js`, `hold_ketik.json`). Total pemakaian kredit: **3.596 kredit** (TTS + alignment; sisa kuota 21.047). JANGAN hapus MP3 yang sudah dibayar. |
+| Efek suara & musik (`sfx_dok.py`, `musik_dok.py`) | SELESAI — `sfx.json` + `audio/narration.wav` |
+| Render penuh 1080p + takarir + lembar kontak | SELESAI — `video/Informatika_D37_..._suara.mp4` (**18:23**, 1920×1080 30 fps H.264 + AAC 48 kHz stereo, 343 MB) + `video/Informatika_D37_suara.srt` (221 baris) + 9 lembar kontak (`video/kontak/bab0..8.jpg`, diperiksa visual) |
+| YouTube Short + takarir + `short/youtube.md` | SELESAI — `video/Short_D37_..._suara.mp4` (**77,4 dtk**, 1080×1920 30 fps, 5,5 MB, **0 kredit ElevenLabs tambahan** dari `b0_1`, `b0_2`, `b0_3`, `b4_2`) + `video/Short_D37_suara.srt` + `short/youtube.md` |
+| Metadata YouTube (`youtube.md`) | SELESAI — 3 judul A/B/C (≤100 kar, tanpa spoiler), deskripsi (0 karakter `<`/`>`), 9 timestamp bab (`0:00`–`16:01`), layar akhir mulai `18:03`, sumber primer, atribusi ElevenLabs |
+| Library, Pelacak, jadwal tayang | **MENUNGGU TINJAUAN & PERSETUJUAN BU DEWI** — video MP4 berada di VM ini (`episodes/dok/D37/video/`, di-gitignore). **JANGAN unggah atau jadwalkan tanpa persetujuan Bu Dewi.** |
 
 ## Konsep visual (unik untuk D37, wajib lulus uji tukar)
 
@@ -30,34 +32,15 @@ Semua perintah dijalankan dari akar repo kecuali disebut lain. Pola produksi men
 - **Transisi bab**: freeze frame terakhir ±2,5 dtk, lalu kartu bab ±4 dtk (sudah diatur di `buat_script.py` dengan kartu tab X-Ray `BAB 01`–`BAB 08` di `kartu.js`).
 - Jangan memakai logo/merek platform (Supabase, Lovable, Replit, dsb.); semua ilustrasi digambar dengan kode.
 
-## Langkah berikutnya (urut, begitu `ELEVENLABS_API_KEY` tersedia)
+## Langkah berikutnya (setelah tinjauan & keputusan Bu Dewi)
 
-1. Bila Bu Dewi mengirim teks `b8_7` (Catatan Bu Dewi), perbarui `episodes/dok/D37/buat_script.py`, lalu jalankan `(cd episodes/dok/D37 && python3 buat_script.py)`.
-2. Narasi (izin produksi sudah disetujui Bu Dewi; ±3.272 kredit ElevenLabs):
-   ```bash
-   python3 episodes/_alat/suara_elevenlabs.py dok/D37 --uji
-   python3 episodes/_alat/suara_elevenlabs.py dok/D37
-   python3 episodes/_alat/align_dok.py dok/D37
-   python3 episodes/_alat/voice.py dok/D37
-   ```
-   (Hanya membuat MP3 yang belum ada; JANGAN hapus MP3 yang sudah dibayar.)
-3. Susun `data37.js` dan masukkan `hold_ketik.json` ke timeline:
-   ```bash
-   (cd episodes/dok/D37 && python3 buat_data.py && python3 buat_script.py)
-   python3 episodes/_alat/voice.py dok/D37
-   (cd episodes/dok/D37 && python3 buat_data.py)
-   ```
-4. Pemeriksaan visual penuh & perbaikan bila ada temuan:
-   ```bash
-   python3 episodes/_alat/cek_dok.py dok/D37
-   python3 episodes/_alat/preview.py dok/D37 b0_1 b0_2 b0_3 b1_3 b2_5 b4_2 b4_7 b5_5 b6_5 b7_6 b8_6 b8_8
-   ```
-5. Efek suara + musik: `python3 episodes/_alat/sfx_dok.py dok/D37` lalu `python3 episodes/_alat/musik_dok.py dok/D37`.
-6. Render penuh 1080p: `python3 episodes/_alat/render.py dok/D37 --suara --seg=N` (N=0..8, paralel 3 proses), lalu `--lanjut`, plus `lembar_kontak.py dok/D37`.
-7. Short (0 kredit baru, salin 4 MP3 + timing dari narasi induk ke `short/suara_in/`), sesuaikan `crops` lewat `render_short.py dok/D37 --frame`, render `render_short.py dok/D37 --suara`, dan lengkapi timestamp bab + layar akhir di `youtube.md`.
-8. Commit + push ke PR #76, perbarui `handoff/README.md` di `main`, lalu serahkan tautan/berkas ke Bu Dewi untuk tinjauan sebelum merge dan penjadwalan tayang.
+1. Tinjauan Bu Dewi terhadap video utama (**18:23**), Short (**77,4 dtk**), thumbnail A/B, dan PR #77 (`antigravity/d37-animasi-dan-render`).
+2. Bila Bu Dewi menambahkan teks **Catatan Bu Dewi** (`b8_7`, 20–40 dtk), cukup buat 1 MP3 untuk `b8_7` (tidak perlu membuat ulang 58 beat lainnya), susun ulang `voice.py` / `musik_dok.py`, lalu render ulang hanya `--seg=8` + `--lanjut`.
+3. Merge PR #77 ke `main` (PR #76 yang memuat seluruh lab publik `bahan-tutorial/vibe-coding-aman-lab/` sudah di-merge ke `main`).
+4. Salin MP4 utama, `.srt`, Short, thumbnail A/B, `youtube.md`, dan `short/youtube.md` ke Library (atau render ulang cepat di mesin lokal/Claude dari `suara_in/` + `timeline.json` di PR #77), catat di Pelacak (`episodes/D37` + `yt/D37`), lalu tunggu keputusan slot tayang dari Bu Dewi sebelum mengunggah.
 
 ## Riwayat
 
-- 26 Des 2026 ±08.26 WIB (Antigravity): riset sumber primer (`SUMBER.md`), lab lokal WarungBuku (`bahan-tutorial/vibe-coding-aman-lab/`), 5 log uji asli (`log/*.json`), naskah 58 beat (`buat_script.py`, `script.json`, `naskah.md`), arahan layar (`layar37.json`, `buat_data.py`), dan draf `youtube.md` selesai (PR #76).
-- 26 Des 2026 ±09.08 WIB (Antigravity): Bu Dewi menyetujui produksi D37. Mesin gambar unik `kit37.js` ("Meja Inspeksi X-Ray Web"), adegan `bab0_4.js`, `bab5_8.js`, kartu bab `kartu.js`, isyarat `sfx.js`, thumbnail A/B (`thumbnail.jpg`, `thumbnail_b.jpg`), dan kerangka Short (`short/script.json`) selesai dibuat dan lulus uji jalan 58 beat di Chromium (0 galat, 0 frasa meleset). Siap menjalankan narasi ElevenLabs begitu `ELEVENLABS_API_KEY` terpasang.
+- 26 Des 2026 ±08.26 WIB (Antigravity): riset sumber primer (`SUMBER.md`), lab lokal WarungBuku (`bahan-tutorial/vibe-coding-aman-lab/`), 5 log uji asli (`log/*.json`), naskah 58 beat (`buat_script.py`, `script.json`, `naskah.md`), arahan layar (`layar37.json`, `buat_data.py`), dan draf `youtube.md` selesai (PR #76, sudah di-merge ke `main`).
+- 26 Des 2026 ±09.12 WIB (Antigravity): Bu Dewi menyetujui produksi D37. Mesin gambar unik `kit37.js` ("Meja Inspeksi X-Ray Web"), adegan `bab0_4.js`, `bab5_8.js`, kartu bab `kartu.js`, isyarat `sfx.js`, thumbnail A/B (`thumbnail.jpg`, `thumbnail_b.jpg`), dan kerangka Short (`short/script.json`) selesai dibuat (PR #77).
+- 26–30 Des 2026 ±18.52 WIB (Antigravity): 58/58 narasi ElevenLabs Pratama + forced alignment selesai (3.596 kredit), `cek_dok.py` lulus (0 galat, 0 frasa tak cocok; tumpang tindih `b6_8` diperbaiki), `sfx_dok.py` + `musik_dok.py` selesai, video utama 1080p (**18:23**, 343 MB) + `.srt` + 9 lembar kontak + YouTube Short (**77,4 dtk**, 5,5 MB, 0 kredit tambahan) + `youtube.md` & `short/youtube.md` final selesai dan di-push ke PR #77. Menunggu tinjauan Bu Dewi & keputusan jadwal tayang.
