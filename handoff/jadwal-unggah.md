@@ -111,3 +111,6 @@ Setelah 3 Jan 2027 belum ada jadwal yang disetujui. Stok video panjang tahap 1 h
 | 30 Des 20.10 | Claude | F12.7a | https://youtu.be/LfGpj71aTBk | Pribadi sampai Kam 31 12.00; pelacak + Alamat Video diisi |
 | 30 Des 20.10 | Claude | Short D31 | https://youtu.be/kehDe0dbATg | Pribadi sampai Kam 31 16.00; pelacak diisi |
 | 30 Des 20.10 | Claude | Short T14 | https://youtu.be/ntVdCszwdRQ | Pribadi sampai Kam 31 18.00; pelacak diisi |
+| 31 Des 15.55 | Claude | F12.7b | https://youtu.be/2P7uvdkzgG0 | Pribadi sampai Jum 1 Jan 12.00; pelacak + Alamat Video diisi (rateLimit, lolos percobaan ke-6) |
+| 31 Des 15.55 | Claude | Short S11 | https://youtu.be/3FCbC1OuAo0 | Pribadi sampai Jum 1 Jan 16.00; pelacak diisi |
+| 31 Des 15.55 | Claude | Short F12.5 | https://youtu.be/SA1wYZ-s1mo | Pribadi sampai Jum 1 Jan 18.00; pelacak diisi |
