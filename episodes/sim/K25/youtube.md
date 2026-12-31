@@ -1,7 +1,7 @@
 # Judul dan deskripsi YouTube — K25 Garis Tren dan Kuadrat Error
 
-**Judul** (60 karakter):
-Simulasi Informatika Kelas 12 | Garis Tren dan Kuadrat Error
+**Judul** (70 karakter):
+Regresi Linear: Cara Mencari Garis Tren Terbaik | Informatika Kelas 12
 
 **Deskripsi:**
 ```

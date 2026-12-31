@@ -1,7 +1,7 @@
 # Judul dan deskripsi YouTube — K21 Paket Berlapis di Internet
 
-**Judul** (58 karakter):
-Simulasi Informatika Kelas 11 | Paket Berlapis di Internet
+**Judul** (68 karakter):
+Cara Kerja Enkapsulasi TCP/IP pada Paket Data | Informatika Kelas 11
 
 **Deskripsi:**
 ```

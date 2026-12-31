@@ -1,7 +1,7 @@
 # Judul dan deskripsi YouTube — S26 Dijkstra dan Garis Tren dengan Python
 
-**Judul** (69 karakter):
-Simulasi Informatika Kelas 12 | Dijkstra dan Garis Tren dengan Python
+**Judul** (74 karakter):
+Algoritma Dijkstra dan Regresi Linear dengan Python | Informatika Kelas 12
 
 **Deskripsi:**
 ```

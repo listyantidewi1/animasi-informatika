@@ -1,7 +1,7 @@
 # Judul dan deskripsi YouTube — S27 Membuat Formulir Daring yang Rapi
 
-**Judul** (65 karakter):
-Simulasi Informatika Kelas 10 | Membuat Formulir Daring yang Rapi
+**Judul** (61 karakter):
+Cara Membuat Formulir Online yang Rapi | Informatika Kelas 10
 
 **Deskripsi:**
 ```

@@ -1,7 +1,7 @@
 # Judul dan deskripsi YouTube — K22 Firewall Memeriksa Paket
 
-**Judul** (56 karakter):
-Simulasi Informatika Kelas 11 | Firewall Memeriksa Paket
+**Judul** (67 karakter):
+Cara Kerja Firewall Memeriksa Paket dan Port | Informatika Kelas 11
 
 **Deskripsi:**
 ```

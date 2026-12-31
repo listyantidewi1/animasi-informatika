@@ -1,7 +1,7 @@
 # Judul dan deskripsi YouTube — K08 Penyebaran Hoaks di Grup Kelas
 
-**Judul** (61 karakter):
-Simulasi Informatika Kelas 8 | Penyebaran Hoaks di Grup Kelas
+**Judul** (60 karakter):
+Cara Hoaks Menyebar di Grup Chat Kelas | Informatika Kelas 8
 
 **Deskripsi:**
 ```

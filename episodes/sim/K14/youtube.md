@@ -1,7 +1,7 @@
 # Judul dan deskripsi YouTube — K14 Verifikasi Dua Langkah Melawan Penipu
 
 **Judul** (69 karakter):
-Simulasi Informatika Kelas 10 | Verifikasi Dua Langkah Melawan Penipu
+Cara Kerja Verifikasi Dua Langkah dan Kode OTP | Informatika Kelas 10
 
 **Deskripsi:**
 ```

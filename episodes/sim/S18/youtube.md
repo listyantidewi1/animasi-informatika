@@ -1,7 +1,7 @@
 # Judul dan deskripsi YouTube — S18 Perintah Jaringan di Terminal
 
-**Judul** (61 karakter):
-Simulasi Informatika Kelas 11 | Perintah Jaringan di Terminal
+**Judul** (58 karakter):
+Cara Cek IP Address dan Ping di CMD | Informatika Kelas 11
 
 **Deskripsi:**
 ```

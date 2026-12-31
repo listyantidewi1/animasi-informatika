@@ -1,7 +1,7 @@
 # Judul dan deskripsi YouTube — S14 Mengatur Privasi Akun Media Sosial
 
-**Judul** (65 karakter):
-Simulasi Informatika Kelas 9 | Mengatur Privasi Akun Media Sosial
+**Judul** (61 karakter):
+Cara Mengatur Privasi Akun Media Sosial | Informatika Kelas 9
 
 **Deskripsi:**
 ```

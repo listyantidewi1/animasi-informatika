@@ -1,7 +1,7 @@
 # Judul dan deskripsi YouTube — K09 Melacak Perulangan di Papan Memori
 
-**Judul** (65 karakter):
-Simulasi Informatika Kelas 9 | Melacak Perulangan di Papan Memori
+**Judul** (57 karakter):
+Cara Membuat Trace Table Perulangan | Informatika Kelas 9
 
 **Deskripsi:**
 ```

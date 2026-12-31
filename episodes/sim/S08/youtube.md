@@ -1,7 +1,7 @@
 # Judul dan deskripsi YouTube — S08 Membuat Slide yang Jelas
 
-**Judul** (57 karakter):
-Simulasi Informatika Kelas 7–9 | Membuat Slide yang Jelas
+**Judul** (84 karakter):
+Cara Membuat Slide Presentasi yang Jelas untuk Tugas Sekolah | Informatika Kelas 7–9
 
 **Deskripsi:**
 ```

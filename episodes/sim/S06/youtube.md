@@ -1,7 +1,7 @@
 # Judul dan deskripsi YouTube — S06 Garis Tren dan Prediksi di Lembar Kerja
 
-**Judul** (71 karakter):
-Simulasi Informatika Kelas 12 | Garis Tren dan Prediksi di Lembar Kerja
+**Judul** (74 karakter):
+Cara Membuat Garis Tren dan Prediksi di Spreadsheet | Informatika Kelas 12
 
 **Deskripsi:**
 ```

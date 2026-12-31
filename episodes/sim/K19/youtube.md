@@ -1,7 +1,7 @@
 # Judul dan deskripsi YouTube — K19 Saat Data Membesar
 
-**Judul** (50 karakter):
-Simulasi Informatika Kelas 11 | Saat Data Membesar
+**Judul** (90 karakter):
+Linear Search vs Binary Search: Kompleksitas Algoritma untuk Pemula | Informatika Kelas 11
 
 **Deskripsi:**
 ```

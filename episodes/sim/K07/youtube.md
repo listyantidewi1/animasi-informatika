@@ -1,7 +1,7 @@
 # Judul dan deskripsi YouTube — K07 Token Berjalan di Flowchart
 
-**Judul** (58 karakter):
-Simulasi Informatika Kelas 8 | Token Berjalan di Flowchart
+**Judul** (59 karakter):
+Cara Menelusuri Flowchart Percabangan | Informatika Kelas 8
 
 **Deskripsi:**
 ```

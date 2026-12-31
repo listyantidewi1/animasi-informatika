@@ -1,7 +1,7 @@
 # Judul dan deskripsi YouTube — K05 Antrean dan Tumpukan: Siapa Keluar Berikutnya?
 
-**Judul** (77 karakter):
-Simulasi Informatika Kelas 7 | Antrean dan Tumpukan: Siapa Keluar Berikutnya?
+**Judul** (69 karakter):
+Perbedaan Queue dan Stack: Antrean dan Tumpukan | Informatika Kelas 7
 
 **Deskripsi:**
 ```

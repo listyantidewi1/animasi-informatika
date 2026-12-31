@@ -1,7 +1,7 @@
 # Judul dan deskripsi YouTube — S09 Mencari Lebih Tepat dengan Operator Pencarian
 
-**Judul** (79 karakter):
-Simulasi Informatika Kelas 7–11 | Mencari Lebih Tepat dengan Operator Pencarian
+**Judul** (85 karakter):
+Cara Mencari di Google Lebih Tepat dengan Operator Pencarian | Informatika Kelas 7–11
 
 **Deskripsi:**
 ```

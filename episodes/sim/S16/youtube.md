@@ -1,7 +1,7 @@
 # Judul dan deskripsi YouTube — S16 Membaca Pengelola Tugas dan Memori HP
 
-**Judul** (69 karakter):
-Simulasi Informatika Kelas 10 | Membaca Pengelola Tugas dan Memori HP
+**Judul** (70 karakter):
+Cara Membuka Task Manager dan Melihat RAM di HP | Informatika Kelas 10
 
 **Deskripsi:**
 ```

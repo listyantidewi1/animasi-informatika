@@ -1,7 +1,7 @@
 # Judul dan deskripsi YouTube — S22 Mencari, Mengurutkan, dan Mengukur Waktu di Python
 
-**Judul** (82 karakter):
-Simulasi Informatika Kelas 11 | Mencari, Mengurutkan, dan Mengukur Waktu di Python
+**Judul** (75 karakter):
+Binary Search dan Bubble Sort di Python untuk Pemula | Informatika Kelas 11
 
 **Deskripsi:**
 ```

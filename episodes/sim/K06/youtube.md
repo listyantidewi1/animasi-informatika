@@ -1,7 +1,7 @@
 # Judul dan deskripsi YouTube — K06 Mencari dan Mengurutkan Kartu
 
-**Judul** (60 karakter):
-Simulasi Informatika Kelas 8 | Mencari dan Mengurutkan Kartu
+**Judul** (78 karakter):
+Cara Kerja Binary Search dan Selection Sort untuk Pemula | Informatika Kelas 8
 
 **Deskripsi:**
 ```

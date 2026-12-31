@@ -1,7 +1,7 @@
 # Judul dan deskripsi YouTube — S31 Mengunggah Karya dengan Lisensi Creative Commons
 
-**Judul** (80 karakter):
-Simulasi Informatika Kelas 10 | Mengunggah Karya dengan Lisensi Creative Commons
+**Judul** (69 karakter):
+Cara Menulis Atribusi Lisensi Creative Commons | Informatika Kelas 10
 
 **Deskripsi:**
 ```
