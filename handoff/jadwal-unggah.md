@@ -162,3 +162,6 @@ Disetujui Bu Dewi lewat kartu "Simulasi 3/hari" (1 Jan 2027 06.32 WIB): mulai Se
 | 31 Des 15.55 | Claude | F12.7b | https://youtu.be/2P7uvdkzgG0 | Pribadi sampai Jum 1 Jan 12.00; pelacak + Alamat Video diisi (rateLimit, lolos percobaan ke-6) |
 | 31 Des 15.55 | Claude | Short S11 | https://youtu.be/3FCbC1OuAo0 | Pribadi sampai Jum 1 Jan 16.00; pelacak diisi |
 | 31 Des 15.55 | Claude | Short F12.5 | https://youtu.be/SA1wYZ-s1mo | Pribadi sampai Jum 1 Jan 18.00; pelacak diisi |
+| 1 Jan 15.08 | Claude | D37 | https://youtu.be/0hjz65ILWFk | Pribadi sampai Jum 1 Jan 20.00; disetujui kartu Bu Dewi "Yes, publish tonight" 1 Jan; tautan D35 diisi, tautan D33 ditambahkan setelah D33 tayang Min 3 Jan; pelacak diisi; Short D37 manual Bu Dewi |
+| 1 Jan 15.10 | Claude | Short D29 | https://youtu.be/4MIadzGFSuw | Pribadi sampai Sab 2 Jan 18.00; pelacak diisi |
+| 1 Jan 15.10 | Claude | Short D26 | https://youtu.be/eU-KdTeqsWI | Pribadi sampai Sab 2 Jan 12.00; berkas revisi (v2); pelacak diisi |
