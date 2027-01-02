@@ -1,7 +1,7 @@
 # Judul dan deskripsi YouTube — S15 Mengamankan Aplikasi Pembayaran
 
-**Judul** (63 karakter):
-Simulasi Informatika Kelas 12 | Mengamankan Aplikasi Pembayaran
+**Judul** (67 karakter):
+Cara Mengamankan Dompet Digital dan E-Wallet | Informatika Kelas 12
 
 **Deskripsi:**
 ```

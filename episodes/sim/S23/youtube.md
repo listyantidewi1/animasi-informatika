@@ -1,7 +1,7 @@
 # Judul dan deskripsi YouTube — S23 Fungsi dan List untuk Uang Kembalian
 
 **Judul** (71 karakter):
-Simulasi Informatika Kelas 11–12 | Fungsi dan List untuk Uang Kembalian
+Algoritma Greedy Uang Kembalian dengan Python | Informatika Kelas 11–12
 
 **Deskripsi:**
 ```

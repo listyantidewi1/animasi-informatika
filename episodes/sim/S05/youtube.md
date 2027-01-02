@@ -1,7 +1,7 @@
 # Judul dan deskripsi YouTube — S05 Membersihkan Data Terbuka dari File CSV
 
-**Judul** (74 karakter):
-Simulasi Informatika Kelas 11–12 | Membersihkan Data Terbuka dari File CSV
+**Judul** (67 karakter):
+Cara Membersihkan Data CSV di Spreadsheet | Informatika Kelas 11–12
 
 **Deskripsi:**
 ```

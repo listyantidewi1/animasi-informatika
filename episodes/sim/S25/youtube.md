@@ -1,7 +1,7 @@
 # Judul dan deskripsi YouTube — S25 Antrean, Dictionary, dan Linked List di Python
 
-**Judul** (78 karakter):
-Simulasi Informatika Kelas 12 | Antrean, Dictionary, dan Linked List di Python
+**Judul** (67 karakter):
+Queue, Dictionary, dan Linked List di Python | Informatika Kelas 12
 
 **Deskripsi:**
 ```

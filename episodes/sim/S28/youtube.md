@@ -1,7 +1,7 @@
 # Judul dan deskripsi YouTube — S28 Merekam dan Menyunting Video Pendek di HP
 
-**Judul** (75 karakter):
-Simulasi Informatika Kelas 9–12 | Merekam dan Menyunting Video Pendek di HP
+**Judul** (73 karakter):
+Cara Edit Video Pendek di HP untuk Tugas Sekolah | Informatika Kelas 9–12
 
 **Deskripsi:**
 ```

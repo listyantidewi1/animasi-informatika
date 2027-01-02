@@ -1,7 +1,7 @@
 # Judul dan deskripsi YouTube — S30 Membuat Infografik Satu Halaman
 
-**Judul** (63 karakter):
-Simulasi Informatika Kelas 12 | Membuat Infografik Satu Halaman
+**Judul** (69 karakter):
+Cara Membuat Infografis Sederhana Satu Halaman | Informatika Kelas 12
 
 **Deskripsi:**
 ```

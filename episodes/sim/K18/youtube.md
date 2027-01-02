@@ -1,7 +1,7 @@
 # Judul dan deskripsi YouTube — K18 Melacak Program Python Baris demi Baris
 
-**Judul** (71 karakter):
-Simulasi Informatika Kelas 11 | Melacak Program Python Baris demi Baris
+**Judul** (67 karakter):
+Cara Melacak Program Python Baris demi Baris | Informatika Kelas 11
 
 **Deskripsi:**
 ```

@@ -1,7 +1,7 @@
 # Judul dan deskripsi YouTube — S19 Berbagi Halaman lewat Server Web Kecil Python
 
-**Judul** (77 karakter):
-Simulasi Informatika Kelas 11 | Berbagi Halaman lewat Server Web Kecil Python
+**Judul** (70 karakter):
+Cara Membuat Server Web Sederhana dengan Python | Informatika Kelas 11
 
 **Deskripsi:**
 ```

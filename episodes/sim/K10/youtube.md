@@ -1,7 +1,7 @@
 # Judul dan deskripsi YouTube — K10 Perjalanan Paket dari HP ke Server
 
-**Judul** (65 karakter):
-Simulasi Informatika Kelas 9 | Perjalanan Paket dari HP ke Server
+**Judul** (61 karakter):
+Cara Kerja Paket Data dari HP ke Server | Informatika Kelas 9
 
 **Deskripsi:**
 ```

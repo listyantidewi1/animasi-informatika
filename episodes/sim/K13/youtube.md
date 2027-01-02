@@ -1,7 +1,7 @@
 # Judul dan deskripsi YouTube — K13 Sistem Operasi Membagi Giliran dan Memori
 
-**Judul** (73 karakter):
-Simulasi Informatika Kelas 10 | Sistem Operasi Membagi Giliran dan Memori
+**Judul** (76 karakter):
+Cara Kerja Sistem Operasi Membagi Prosesor dan Memori | Informatika Kelas 10
 
 **Deskripsi:**
 ```

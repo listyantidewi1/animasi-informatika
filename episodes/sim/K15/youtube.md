@@ -1,7 +1,7 @@
 # Judul dan deskripsi YouTube — K15 Array, Stack, dan Queue Beraksi
 
-**Judul** (63 karakter):
-Simulasi Informatika Kelas 10 | Array, Stack, dan Queue Beraksi
+**Judul** (58 karakter):
+Contoh Soal Array, Stack, dan Queue | Informatika Kelas 10
 
 **Deskripsi:**
 ```

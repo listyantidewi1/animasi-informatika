@@ -1,7 +1,7 @@
 # Judul dan deskripsi YouTube — K24 Dijkstra Langkah demi Langkah
 
-**Judul** (61 karakter):
-Simulasi Informatika Kelas 12 | Dijkstra Langkah demi Langkah
+**Judul** (62 karakter):
+Algoritma Dijkstra Langkah demi Langkah | Informatika Kelas 12
 
 **Deskripsi:**
 ```

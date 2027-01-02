@@ -1,7 +1,7 @@
 # Judul dan deskripsi YouTube — S17 Mengamankan Router Wi-Fi di Rumah
 
-**Judul** (67 karakter):
-Simulasi Informatika Kelas 9–11 | Mengamankan Router Wi-Fi di Rumah
+**Judul** (85 karakter):
+Cara Mengganti Password WiFi dan Mengamankan Router di Rumah | Informatika Kelas 9–11
 
 **Deskripsi:**
 ```

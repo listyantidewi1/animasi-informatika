@@ -1,7 +1,7 @@
 # Judul dan deskripsi YouTube — K12 Komputer Mini: Ambil, Terjemahkan, Jalankan
 
-**Judul** (75 karakter):
-Simulasi Informatika Kelas 10 | Komputer Mini: Ambil, Terjemahkan, Jalankan
+**Judul** (87 karakter):
+Siklus Fetch Decode Execute: Cara Kerja CPU Langkah demi Langkah | Informatika Kelas 10
 
 **Deskripsi:**
 ```

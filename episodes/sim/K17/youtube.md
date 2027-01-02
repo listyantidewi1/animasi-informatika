@@ -1,7 +1,7 @@
 # Judul dan deskripsi YouTube — K17 Melacak Pseudocode dengan Array dan Fungsi
 
-**Judul** (74 karakter):
-Simulasi Informatika Kelas 10 | Melacak Pseudocode dengan Array dan Fungsi
+**Judul** (65 karakter):
+Cara Melacak Pseudocode dengan Tabel Jejak | Informatika Kelas 10
 
 **Deskripsi:**
 ```

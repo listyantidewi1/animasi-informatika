@@ -1,7 +1,7 @@
 # Judul dan deskripsi YouTube — S13 Merapikan Keamanan HP
 
-**Judul** (52 karakter):
-Simulasi Informatika Kelas 9 | Merapikan Keamanan HP
+**Judul** (75 karakter):
+Cara Mengamankan HP dari Virus dan Aplikasi Berbahaya | Informatika Kelas 9
 
 **Deskripsi:**
 ```

@@ -1,7 +1,7 @@
 # Judul dan deskripsi YouTube — K11 Melindungi HP dari Aplikasi Berbahaya
 
-**Judul** (68 karakter):
-Simulasi Informatika Kelas 9 | Melindungi HP dari Aplikasi Berbahaya
+**Judul** (81 karakter):
+Bahaya File APK di Grup Chat: Cara Kerja Aplikasi Berbahaya | Informatika Kelas 9
 
 **Deskripsi:**
 ```

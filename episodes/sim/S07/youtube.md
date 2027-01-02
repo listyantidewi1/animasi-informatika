@@ -1,7 +1,7 @@
 # Judul dan deskripsi YouTube — S07 Dokumen Rapi lalu Simpan sebagai PDF
 
-**Judul** (67 karakter):
-Simulasi Informatika Kelas 7 | Dokumen Rapi lalu Simpan sebagai PDF
+**Judul** (73 karakter):
+Cara Merapikan Dokumen dan Menyimpannya sebagai PDF | Informatika Kelas 7
 
 **Deskripsi:**
 ```

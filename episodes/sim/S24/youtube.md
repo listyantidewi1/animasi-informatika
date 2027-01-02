@@ -1,7 +1,7 @@
 # Judul dan deskripsi YouTube — S24 Membaca CSV dan Menguji Program Python
 
-**Judul** (70 karakter):
-Simulasi Informatika Kelas 11 | Membaca CSV dan Menguji Program Python
+**Judul** (74 karakter):
+Cara Membaca File CSV dan Menguji Program di Python | Informatika Kelas 11
 
 **Deskripsi:**
 ```

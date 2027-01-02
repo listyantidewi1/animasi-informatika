@@ -1,7 +1,7 @@
 # Judul dan deskripsi YouTube — S32 Membaca Spesifikasi dan Menyusun Anggaran Komputer
 
-**Judul** (82 karakter):
-Simulasi Informatika Kelas 11 | Membaca Spesifikasi dan Menyusun Anggaran Komputer
+**Judul** (76 karakter):
+Cara Membaca Spesifikasi Laptop dan Menyusun Anggaran | Informatika Kelas 11
 
 **Deskripsi:**
 ```

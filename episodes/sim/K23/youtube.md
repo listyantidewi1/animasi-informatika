@@ -1,7 +1,7 @@
 # Judul dan deskripsi YouTube — K23 Binary Search Tree dan Hash Map
 
-**Judul** (63 karakter):
-Simulasi Informatika Kelas 12 | Binary Search Tree dan Hash Map
+**Judul** (65 karakter):
+Cara Kerja Binary Search Tree dan Hash Map | Informatika Kelas 12
 
 **Deskripsi:**
 ```
