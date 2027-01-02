@@ -168,3 +168,6 @@ Disetujui Bu Dewi lewat kartu "Simulasi 3/hari" (1 Jan 2027 06.32 WIB): mulai Se
 | 1 Jan 15.10 | Claude | Short D29 | https://youtu.be/4MIadzGFSuw | Pribadi sampai Sab 2 Jan 18.00; pelacak diisi |
 | 1 Jan 15.10 | Claude | Short D26 | https://youtu.be/eU-KdTeqsWI | Pribadi sampai Sab 2 Jan 12.00; berkas revisi (v2); pelacak diisi |
 | 2 Jan 08.20 | Claude | D40 | (draf, belum publish) | Bu Dewi "Ya jadwalkan. Gunakan thumbnail yg pertama" 2 Jan 07.52: tayang Sab 2 Jan 20.00, unggah batch Sab 15.05 menggantikan Short S12 (pindah ke Min 17 Jan 18.00, batch Sab 16 Jan); syarat PR #83 di-merge |
+| 2 Jan 15.15 | Claude | Short D32 | https://youtu.be/pPfkyy8Ykcs | Pribadi sampai Min 3 Jan 12.00; pelacak diisi |
+| 2 Jan 15.40 | Claude | D33 | https://youtu.be/E-JhddebEgU | Pribadi sampai Min 3 Jan 16.00 (rateLimit, lolos percobaan ke-7); pelacak diisi; Short D33 manual Bu Dewi |
+| 2 Jan 15.45 | Claude | D40 | (draf, ditahan) | PR #83 belum di-merge; kuota ketiga hari ini disimpan; dikirim bila merge sebelum 19.00 WIB |
