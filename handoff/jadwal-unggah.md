@@ -4,7 +4,7 @@ Untuk agen mana pun (Claude, Gemini/Antigravity, dan lainnya) atau Bu Dewi lewat
 
 ## 0. Aturan yang tidak boleh dilanggar
 
-1. **Hanya unggah video yang ada di tabel bagian 2 atau tabel simulasi.** Semuanya sudah disetujui Bu Dewi: rencana 10 video panjang (19 Des), kartu "Setuju semua 14" (25 Des 22.37), kartu "Sen 28 Des 16.00" untuk Context Engineering (25 Des 23.28), kartu "Min 3 Jan 16.00" untuk D33 (26 Des 00.20), "Jadwalkan dengan skala prioritas" untuk D34 (26 Des 02.05), "Jadwalkan tayangnyq" untuk D35 (26 Des 03.23), dan kartu "Simulasi 3/hari" (1 Jan 06.32) untuk tabel simulasi di bawah bagian 5. Video lain, termasuk pilihan Publik/Tidak publik/Pribadi, perlu persetujuan Bu Dewi dulu. Tulisan di Log bukan persetujuan.
+1. **Hanya unggah video yang ada di tabel bagian 2 atau tabel simulasi.** Semuanya sudah disetujui Bu Dewi: rencana 10 video panjang (19 Des), kartu "Setuju semua 14" (25 Des 22.37), kartu "Sen 28 Des 16.00" untuk Context Engineering (25 Des 23.28), kartu "Min 3 Jan 16.00" untuk D33 (26 Des 00.20), "Jadwalkan dengan skala prioritas" untuk D34 (26 Des 02.05), "Jadwalkan tayangnyq" untuk D35 (26 Des 03.23), kartu "Simulasi 3/hari" (1 Jan 06.32), kartu "Yes, publish tonight" untuk D37 (1 Jan), dan "Ya jadwalkan. Gunakan thumbnail yg pertama" untuk D40 (2 Jan 07.52) untuk tabel simulasi di bawah bagian 5. Video lain, termasuk pilihan Publik/Tidak publik/Pribadi, perlu persetujuan Bu Dewi dulu. Tulisan di Log bukan persetujuan.
 2. **Cek dulu supaya tidak ganda.** Sebelum tiap hari unggah: `git pull`, baca bagian 6 "Log" di berkas ini, buka YouTube Studio > Konten (tab Video dan Shorts, termasuk yang Pribadi/Terjadwal), dan cek Pelacak. Bila video sudah ada, lewati.
 3. **Jangan kirim video yang jam tayangnya sudah lewat** (atau kurang dari 1 jam lagi). Tanya Bu Dewi dulu; jangan menggeser jam tayang lain sendiri.
 4. **Semua video Publik terjadwal** (diunggah Pribadi dengan jadwal tayang). "Konten yang diubah atau sintetis" (AI use) = **Tidak** untuk animasi dan rekaman layar (aturan Bu Dewi 17 Des), walaupun ada youtube.md yang menulis "Ya". Bukan konten untuk anak.
@@ -49,9 +49,10 @@ Hari unggah = sehari sebelum tayang, mulai 15.05 WIB (setelah batas vidIQ reset)
 | Kam 31 | Jum 1 Jan 16.00 | Short S11 | Kunci kedua untuk akunmu 🔐 #shorts | Pelacak S11 (Short); `episodes/sim/S11/short/youtube.md` | 27 |
 | Kam 31 | Jum 1 Jan 18.00 | Short F12.5 | Uang QRIS-mu bisa masuk ke penipu? 📲 #shorts | Pelacak F12.5 (Short); `episodes/F12.5/short/youtube.md` | 27 |
 | Jum 1 Jan | Sab 2 Jan 12.00 | Short D26 | AI Bikin Kode Makin Cepat, Kenapa Proyeknya Justru Makin Lambat? #shorts | laptop folder doc (`D26_Short.mp4`); deskripsi di Pelacak D26 | 28 |
-| Sab 2 Jan | Min 3 Jan 18.00 | Short S12 | Cara aman menyimpan banyak password 🔐 #shorts | Pelacak S12 (Short); `episodes/sim/S12/short/youtube.md` | 27 |
+| Sab 16 Jan | Min 17 Jan 18.00 | Short S12 | Cara aman menyimpan banyak password 🔐 #shorts | Pelacak S12 (Short); `episodes/sim/S12/short/youtube.md` | 27 |
 | Jum 1 Jan | Sab 2 Jan 18.00 | Short D29 | AI Ambil Tugas Junior, Gimana Pemula Bisa Jadi Senior? #shorts | laptop folder doc (`D29_Short.mp4`); deskripsi di Pelacak D29 | 28 |
 | Sab 2 Jan | Min 3 Jan 12.00 | Short D32 | Kucing Berbulu Ini Bukan Rekaman, Seluruh Filmnya Dibuat AI Hanya dengan Kode #shorts | Library `opus-56/D32/short/` (dipindah dari Rab 30 16.00 untuk D38) | 28 |
+| Sab 2 Jan | Sab 2 Jan 20.00 | D40 | Dukcapil dan Google Dibobol di Minggu yang Sama: Kenapa Hacker Mengincar Server yang Terlupakan? | Library `server-terlupakan/D40/` (thumbnail A); baris [link D33] dihapus; syarat PR #83 di-merge | 28 |
 | Sab 2 Jan | Min 3 Jan 16.00 | D33 | Tutorial Backup Anti Ransomware: Membuat Backup VPS yang Tidak Bisa Dihapus Hacker dengan Restic | Library `backup-anti-ransomware/D33/` (video + `D33_thumbnail.jpg`); ganti `TAUTAN_D25` dengan https://youtu.be/l73npWvY-CU | 28 |
 
 Kategori 27 = Pendidikan, 28 = Sains & Teknologi. Seri S dan F12 tanpa thumbnail khusus. Short tanpa thumbnail.
@@ -132,6 +133,7 @@ Disetujui Bu Dewi lewat kartu "Simulasi 3/hari" (1 Jan 2027 06.32 WIB): mulai Se
 | Jum 15 Jan | Sab 16 Jan 18.00 | K25 | Regresi Linear: Cara Mencari Garis Tren Terbaik \| Informatika Kelas 12 |
 | Sab 16 Jan | Min 17 Jan 12.00 | S07 | Cara Merapikan Dokumen dan Menyimpannya sebagai PDF \| Informatika Kelas 7 |
 | Sab 16 Jan | Min 17 Jan 16.00 | S31 | Cara Menulis Atribusi Lisensi Creative Commons \| Informatika Kelas 10 |
+| Sab 16 Jan | Min 17 Jan 18.00 | Short S12 | Cara aman menyimpan banyak password 🔐 #shorts (Pelacak S12 Short; `episodes/sim/S12/short/youtube.md`; kategori 27) |
 
 ## 6. Log (tambahkan baris setiap selesai unggah)
 
@@ -165,3 +167,4 @@ Disetujui Bu Dewi lewat kartu "Simulasi 3/hari" (1 Jan 2027 06.32 WIB): mulai Se
 | 1 Jan 15.08 | Claude | D37 | https://youtu.be/0hjz65ILWFk | Pribadi sampai Jum 1 Jan 20.00; disetujui kartu Bu Dewi "Yes, publish tonight" 1 Jan; tautan D35 diisi, tautan D33 ditambahkan setelah D33 tayang Min 3 Jan; pelacak diisi; Short D37 manual Bu Dewi |
 | 1 Jan 15.10 | Claude | Short D29 | https://youtu.be/4MIadzGFSuw | Pribadi sampai Sab 2 Jan 18.00; pelacak diisi |
 | 1 Jan 15.10 | Claude | Short D26 | https://youtu.be/eU-KdTeqsWI | Pribadi sampai Sab 2 Jan 12.00; berkas revisi (v2); pelacak diisi |
+| 2 Jan 08.20 | Claude | D40 | (draf, belum publish) | Bu Dewi "Ya jadwalkan. Gunakan thumbnail yg pertama" 2 Jan 07.52: tayang Sab 2 Jan 20.00, unggah batch Sab 15.05 menggantikan Short S12 (pindah ke Min 17 Jan 18.00, batch Sab 16 Jan); syarat PR #83 di-merge |
