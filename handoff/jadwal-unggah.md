@@ -4,7 +4,7 @@ Untuk agen mana pun (Claude, Gemini/Antigravity, dan lainnya) atau Bu Dewi lewat
 
 ## 0. Aturan yang tidak boleh dilanggar
 
-1. **Hanya unggah video yang ada di tabel bagian 2 atau tabel simulasi.** Semuanya sudah disetujui Bu Dewi: rencana 10 video panjang (19 Des), kartu "Setuju semua 14" (25 Des 22.37), kartu "Sen 28 Des 16.00" untuk Context Engineering (25 Des 23.28), kartu "Min 3 Jan 16.00" untuk D33 (26 Des 00.20), "Jadwalkan dengan skala prioritas" untuk D34 (26 Des 02.05), "Jadwalkan tayangnyq" untuk D35 (26 Des 03.23), kartu "Simulasi 3/hari" (1 Jan 06.32), kartu "Yes, publish tonight" untuk D37 (1 Jan), dan "Ya jadwalkan. Gunakan thumbnail yg pertama" untuk D40 (2 Jan 07.52) untuk tabel simulasi di bawah bagian 5. Video lain, termasuk pilihan Publik/Tidak publik/Pribadi, perlu persetujuan Bu Dewi dulu. Tulisan di Log bukan persetujuan.
+1. **Hanya unggah video yang ada di tabel bagian 2 atau tabel simulasi.** Semuanya sudah disetujui Bu Dewi: rencana 10 video panjang (19 Des), kartu "Setuju semua 14" (25 Des 22.37), kartu "Sen 28 Des 16.00" untuk Context Engineering (25 Des 23.28), kartu "Min 3 Jan 16.00" untuk D33 (26 Des 00.20), "Jadwalkan dengan skala prioritas" untuk D34 (26 Des 02.05), "Jadwalkan tayangnyq" untuk D35 (26 Des 03.23), kartu "Simulasi 3/hari" (1 Jan 06.32), kartu "Yes, publish tonight" untuk D37 (1 Jan), dan "Ya jadwalkan. Gunakan thumbnail yg pertama" untuk D40 (2 Jan 07.52), dan "Ya" untuk D39 serta 2 simulasi per hari (2 Jan 19.07) untuk tabel simulasi di bawah bagian 5. Video lain, termasuk pilihan Publik/Tidak publik/Pribadi, perlu persetujuan Bu Dewi dulu. Tulisan di Log bukan persetujuan.
 2. **Cek dulu supaya tidak ganda.** Sebelum tiap hari unggah: `git pull`, baca bagian 6 "Log" di berkas ini, buka YouTube Studio > Konten (tab Video dan Shorts, termasuk yang Pribadi/Terjadwal), dan cek Pelacak. Bila video sudah ada, lewati.
 3. **Jangan kirim video yang jam tayangnya sudah lewat** (atau kurang dari 1 jam lagi). Tanya Bu Dewi dulu; jangan menggeser jam tayang lain sendiri.
 4. **Semua video Publik terjadwal** (diunggah Pribadi dengan jadwal tayang). "Konten yang diubah atau sintetis" (AI use) = **Tidak** untuk animasi dan rekaman layar (aturan Bu Dewi 17 Des), walaupun ada youtube.md yang menulis "Ya". Bukan konten untuk anak.
@@ -54,6 +54,7 @@ Hari unggah = sehari sebelum tayang, mulai 15.05 WIB (setelah batas vidIQ reset)
 | Sab 2 Jan | Min 3 Jan 12.00 | Short D32 | Kucing Berbulu Ini Bukan Rekaman, Seluruh Filmnya Dibuat AI Hanya dengan Kode #shorts | Library `opus-56/D32/short/` (dipindah dari Rab 30 16.00 untuk D38) | 28 |
 | Sab 2 Jan | Sab 2 Jan 20.00 | D40 | Dukcapil dan Google Dibobol di Minggu yang Sama: Kenapa Hacker Mengincar Server yang Terlupakan? | Library `server-terlupakan/D40/` (thumbnail A); baris [link D33] dihapus; syarat PR #83 di-merge | 28 |
 | Sab 2 Jan | Min 3 Jan 16.00 | D33 | Tutorial Backup Anti Ransomware: Membuat Backup VPS yang Tidak Bisa Dihapus Hacker dengan Restic | Library `backup-anti-ransomware/D33/` (video + `D33_thumbnail.jpg`); ganti `TAUTAN_D25` dengan https://youtu.be/l73npWvY-CU | 28 |
+| Min 3 Jan | Sen 4 Jan 20.00 | D39 | Claude Desktop Diam-diam Memeriksa Laptop Penggunanya, Lalu Apa Saja yang Sebenarnya Dikumpulkan? | Library `umber-finch/D39/` (thumbnail A); PR #82 sudah di-merge | 28 |
 
 Kategori 27 = Pendidikan, 28 = Sains & Teknologi. Seri S dan F12 tanpa thumbnail khusus. Short tanpa thumbnail.
 
@@ -86,54 +87,54 @@ Hanya di Studio: Related video Short, komentar tersemat, layar akhir, Test & Com
 
 Setelah 3 Jan 2027 belum ada jadwal yang disetujui. Stok video panjang tahap 1 habis setelah F12.7b; tahap 2 (41 simulasi) masih usulan.
 
-## Simulasi 3 per hari (4–17 Jan 2027)
+## Simulasi 2 per hari (4–24 Jan 2027)
 
-Disetujui Bu Dewi lewat kartu "Simulasi 3/hari" (1 Jan 2027 06.32 WIB): mulai Sen 4 Jan, 3 video simulasi per hari (Min 3 Jan 18.00 dipakai Short S12, kartu "Do both" Bu Dewi 1 Jan 06.34 WIB) pukul 12.00, 16.00, 18.00 WIB, Publik, kategori 27, AI use Tidak, bukan untuk anak, tanpa thumbnail khusus. Short simulasi tetap diunggah Bu Dewi manual. Metadata lengkap (judul, deskripsi, tag, komentar tersemat, id berkas Pelacak) di `handoff/metadata-unggah.json` dengan kunci kode simulasi. Berkas MP4: Pelacak `episodes/<kode>` → `unduh.<kode>.s.id`. Setelah terkirim: Pelacak up + link, dan Alamat Video `video/<kode>`.
+Disetujui Bu Dewi lewat kartu "Simulasi 3/hari" (1 Jan 2027 06.32 WIB), lalu diubah menjadi 2 per hari mulai Sen 4 Jan (Bu Dewi "Ya", 2 Jan 19.07 WIB, atas usulan 2 simulasi per hari agar satu jatah unggah per hari tersedia untuk topik hangat). Tayang pukul 12.00 dan 16.00 WIB, Publik, kategori 27, AI use Tidak, bukan untuk anak, tanpa thumbnail khusus. Jatah ketiga tiap hari (tayang 20.00) untuk video topik hangat yang sudah disetujui Bu Dewi; bila tidak ada, dibiarkan kosong. Short simulasi tetap diunggah Bu Dewi manual (kecuali Short S12 di tabel ini). Metadata lengkap (judul, deskripsi, tag, komentar tersemat, id berkas Pelacak) di `handoff/metadata-unggah.json` dengan kunci kode simulasi. Berkas MP4: Pelacak `episodes/<kode>` → `unduh.<kode>.s.id`. Setelah terkirim: Pelacak up + link, dan Alamat Video `video/<kode>`.
 
 | Hari unggah 15.05 | Tayang | Kode | Judul |
 |---|---|---|---|
 | Min 3 Jan | Sen 4 Jan 12.00 | S17 | Cara Mengganti Password WiFi dan Mengamankan Router di Rumah \| Informatika Kelas 9–11 |
 | Min 3 Jan | Sen 4 Jan 16.00 | S18 | Cara Cek IP Address dan Ping di CMD \| Informatika Kelas 11 |
-| Min 3 Jan | Sen 4 Jan 18.00 | K12 | Siklus Fetch Decode Execute: Cara Kerja CPU Langkah demi Langkah \| Informatika Kelas 10 |
-| Sen 4 Jan | Sel 5 Jan 12.00 | S13 | Cara Mengamankan HP dari Virus dan Aplikasi Berbahaya \| Informatika Kelas 9 |
-| Sen 4 Jan | Sel 5 Jan 16.00 | S22 | Binary Search dan Bubble Sort di Python untuk Pemula \| Informatika Kelas 11 |
-| Sen 4 Jan | Sel 5 Jan 18.00 | K14 | Cara Kerja Verifikasi Dua Langkah dan Kode OTP \| Informatika Kelas 10 |
-| Sel 5 Jan | Rab 6 Jan 12.00 | K11 | Bahaya File APK di Grup Chat: Cara Kerja Aplikasi Berbahaya \| Informatika Kelas 9 |
-| Sel 5 Jan | Rab 6 Jan 16.00 | S24 | Cara Membaca File CSV dan Menguji Program di Python \| Informatika Kelas 11 |
-| Sel 5 Jan | Rab 6 Jan 18.00 | K24 | Algoritma Dijkstra Langkah demi Langkah \| Informatika Kelas 12 |
-| Rab 6 Jan | Kam 7 Jan 12.00 | S16 | Cara Membuka Task Manager dan Melihat RAM di HP \| Informatika Kelas 10 |
-| Rab 6 Jan | Kam 7 Jan 16.00 | S28 | Cara Edit Video Pendek di HP untuk Tugas Sekolah \| Informatika Kelas 9–12 |
-| Rab 6 Jan | Kam 7 Jan 18.00 | K15 | Contoh Soal Array, Stack, dan Queue \| Informatika Kelas 10 |
-| Kam 7 Jan | Jum 8 Jan 12.00 | K09 | Cara Membuat Trace Table Perulangan \| Informatika Kelas 9 |
-| Kam 7 Jan | Jum 8 Jan 16.00 | S19 | Cara Membuat Server Web Sederhana dengan Python \| Informatika Kelas 11 |
-| Kam 7 Jan | Jum 8 Jan 18.00 | K05 | Perbedaan Queue dan Stack: Antrean dan Tumpukan \| Informatika Kelas 7 |
-| Jum 8 Jan | Sab 9 Jan 12.00 | S09 | Cara Mencari di Google Lebih Tepat dengan Operator Pencarian \| Informatika Kelas 7–11 |
-| Jum 8 Jan | Sab 9 Jan 16.00 | S05 | Cara Membersihkan Data CSV di Spreadsheet \| Informatika Kelas 11–12 |
-| Jum 8 Jan | Sab 9 Jan 18.00 | K19 | Linear Search vs Binary Search: Kompleksitas Algoritma untuk Pemula \| Informatika Kelas 11 |
-| Sab 9 Jan | Min 10 Jan 12.00 | K08 | Cara Hoaks Menyebar di Grup Chat Kelas \| Informatika Kelas 8 |
-| Sab 9 Jan | Min 10 Jan 16.00 | S23 | Algoritma Greedy Uang Kembalian dengan Python \| Informatika Kelas 11–12 |
-| Sab 9 Jan | Min 10 Jan 18.00 | K10 | Cara Kerja Paket Data dari HP ke Server \| Informatika Kelas 9 |
-| Min 10 Jan | Sen 11 Jan 12.00 | S32 | Cara Membaca Spesifikasi Laptop dan Menyusun Anggaran \| Informatika Kelas 11 |
-| Min 10 Jan | Sen 11 Jan 16.00 | S25 | Queue, Dictionary, dan Linked List di Python \| Informatika Kelas 12 |
-| Min 10 Jan | Sen 11 Jan 18.00 | K22 | Cara Kerja Firewall Memeriksa Paket dan Port \| Informatika Kelas 11 |
-| Sen 11 Jan | Sel 12 Jan 12.00 | K13 | Cara Kerja Sistem Operasi Membagi Prosesor dan Memori \| Informatika Kelas 10 |
-| Sen 11 Jan | Sel 12 Jan 16.00 | S26 | Algoritma Dijkstra dan Regresi Linear dengan Python \| Informatika Kelas 12 |
-| Sen 11 Jan | Sel 12 Jan 18.00 | K06 | Cara Kerja Binary Search dan Selection Sort untuk Pemula \| Informatika Kelas 8 |
-| Sel 12 Jan | Rab 13 Jan 12.00 | S14 | Cara Mengatur Privasi Akun Media Sosial \| Informatika Kelas 9 |
-| Sel 12 Jan | Rab 13 Jan 16.00 | S06 | Cara Membuat Garis Tren dan Prediksi di Spreadsheet \| Informatika Kelas 12 |
-| Sel 12 Jan | Rab 13 Jan 18.00 | K18 | Cara Melacak Program Python Baris demi Baris \| Informatika Kelas 11 |
-| Rab 13 Jan | Kam 14 Jan 12.00 | K07 | Cara Menelusuri Flowchart Percabangan \| Informatika Kelas 8 |
-| Rab 13 Jan | Kam 14 Jan 16.00 | S30 | Cara Membuat Infografis Sederhana Satu Halaman \| Informatika Kelas 12 |
-| Rab 13 Jan | Kam 14 Jan 18.00 | K21 | Cara Kerja Enkapsulasi TCP/IP pada Paket Data \| Informatika Kelas 11 |
-| Kam 14 Jan | Jum 15 Jan 12.00 | S08 | Cara Membuat Slide Presentasi yang Jelas untuk Tugas Sekolah \| Informatika Kelas 7–9 |
-| Kam 14 Jan | Jum 15 Jan 16.00 | S27 | Cara Membuat Formulir Online yang Rapi \| Informatika Kelas 10 |
-| Kam 14 Jan | Jum 15 Jan 18.00 | K23 | Cara Kerja Binary Search Tree dan Hash Map \| Informatika Kelas 12 |
-| Jum 15 Jan | Sab 16 Jan 12.00 | K17 | Cara Melacak Pseudocode dengan Tabel Jejak \| Informatika Kelas 10 |
-| Jum 15 Jan | Sab 16 Jan 16.00 | S15 | Cara Mengamankan Dompet Digital dan E-Wallet \| Informatika Kelas 12 |
-| Jum 15 Jan | Sab 16 Jan 18.00 | K25 | Regresi Linear: Cara Mencari Garis Tren Terbaik \| Informatika Kelas 12 |
-| Sab 16 Jan | Min 17 Jan 12.00 | S07 | Cara Merapikan Dokumen dan Menyimpannya sebagai PDF \| Informatika Kelas 7 |
-| Sab 16 Jan | Min 17 Jan 16.00 | S31 | Cara Menulis Atribusi Lisensi Creative Commons \| Informatika Kelas 10 |
+| Sen 4 Jan | Sel 5 Jan 12.00 | K12 | Siklus Fetch Decode Execute: Cara Kerja CPU Langkah demi Langkah \| Informatika Kelas 10 |
+| Sen 4 Jan | Sel 5 Jan 16.00 | S13 | Cara Mengamankan HP dari Virus dan Aplikasi Berbahaya \| Informatika Kelas 9 |
+| Sel 5 Jan | Rab 6 Jan 12.00 | S22 | Binary Search dan Bubble Sort di Python untuk Pemula \| Informatika Kelas 11 |
+| Sel 5 Jan | Rab 6 Jan 16.00 | K14 | Cara Kerja Verifikasi Dua Langkah dan Kode OTP \| Informatika Kelas 10 |
+| Rab 6 Jan | Kam 7 Jan 12.00 | K11 | Bahaya File APK di Grup Chat: Cara Kerja Aplikasi Berbahaya \| Informatika Kelas 9 |
+| Rab 6 Jan | Kam 7 Jan 16.00 | S24 | Cara Membaca File CSV dan Menguji Program di Python \| Informatika Kelas 11 |
+| Kam 7 Jan | Jum 8 Jan 12.00 | K24 | Algoritma Dijkstra Langkah demi Langkah \| Informatika Kelas 12 |
+| Kam 7 Jan | Jum 8 Jan 16.00 | S16 | Cara Membuka Task Manager dan Melihat RAM di HP \| Informatika Kelas 10 |
+| Jum 8 Jan | Sab 9 Jan 12.00 | S28 | Cara Edit Video Pendek di HP untuk Tugas Sekolah \| Informatika Kelas 9–12 |
+| Jum 8 Jan | Sab 9 Jan 16.00 | K15 | Contoh Soal Array, Stack, dan Queue \| Informatika Kelas 10 |
+| Sab 9 Jan | Min 10 Jan 12.00 | K09 | Cara Membuat Trace Table Perulangan \| Informatika Kelas 9 |
+| Sab 9 Jan | Min 10 Jan 16.00 | S19 | Cara Membuat Server Web Sederhana dengan Python \| Informatika Kelas 11 |
+| Min 10 Jan | Sen 11 Jan 12.00 | K05 | Perbedaan Queue dan Stack: Antrean dan Tumpukan \| Informatika Kelas 7 |
+| Min 10 Jan | Sen 11 Jan 16.00 | S09 | Cara Mencari di Google Lebih Tepat dengan Operator Pencarian \| Informatika Kelas 7–11 |
+| Sen 11 Jan | Sel 12 Jan 12.00 | S05 | Cara Membersihkan Data CSV di Spreadsheet \| Informatika Kelas 11–12 |
+| Sen 11 Jan | Sel 12 Jan 16.00 | K19 | Linear Search vs Binary Search: Kompleksitas Algoritma untuk Pemula \| Informatika Kelas 11 |
+| Sel 12 Jan | Rab 13 Jan 12.00 | K08 | Cara Hoaks Menyebar di Grup Chat Kelas \| Informatika Kelas 8 |
+| Sel 12 Jan | Rab 13 Jan 16.00 | S23 | Algoritma Greedy Uang Kembalian dengan Python \| Informatika Kelas 11–12 |
+| Rab 13 Jan | Kam 14 Jan 12.00 | K10 | Cara Kerja Paket Data dari HP ke Server \| Informatika Kelas 9 |
+| Rab 13 Jan | Kam 14 Jan 16.00 | S32 | Cara Membaca Spesifikasi Laptop dan Menyusun Anggaran \| Informatika Kelas 11 |
+| Kam 14 Jan | Jum 15 Jan 12.00 | S25 | Queue, Dictionary, dan Linked List di Python \| Informatika Kelas 12 |
+| Kam 14 Jan | Jum 15 Jan 16.00 | K22 | Cara Kerja Firewall Memeriksa Paket dan Port \| Informatika Kelas 11 |
+| Jum 15 Jan | Sab 16 Jan 12.00 | K13 | Cara Kerja Sistem Operasi Membagi Prosesor dan Memori \| Informatika Kelas 10 |
+| Jum 15 Jan | Sab 16 Jan 16.00 | S26 | Algoritma Dijkstra dan Regresi Linear dengan Python \| Informatika Kelas 12 |
+| Sab 16 Jan | Min 17 Jan 12.00 | K06 | Cara Kerja Binary Search dan Selection Sort untuk Pemula \| Informatika Kelas 8 |
+| Sab 16 Jan | Min 17 Jan 16.00 | S14 | Cara Mengatur Privasi Akun Media Sosial \| Informatika Kelas 9 |
+| Min 17 Jan | Sen 18 Jan 12.00 | S06 | Cara Membuat Garis Tren dan Prediksi di Spreadsheet \| Informatika Kelas 12 |
+| Min 17 Jan | Sen 18 Jan 16.00 | K18 | Cara Melacak Program Python Baris demi Baris \| Informatika Kelas 11 |
 | Sab 16 Jan | Min 17 Jan 18.00 | Short S12 | Cara aman menyimpan banyak password 🔐 #shorts (Pelacak S12 Short; `episodes/sim/S12/short/youtube.md`; kategori 27) |
+| Sen 18 Jan | Sel 19 Jan 12.00 | K07 | Cara Menelusuri Flowchart Percabangan \| Informatika Kelas 8 |
+| Sen 18 Jan | Sel 19 Jan 16.00 | S30 | Cara Membuat Infografis Sederhana Satu Halaman \| Informatika Kelas 12 |
+| Sel 19 Jan | Rab 20 Jan 12.00 | K21 | Cara Kerja Enkapsulasi TCP/IP pada Paket Data \| Informatika Kelas 11 |
+| Sel 19 Jan | Rab 20 Jan 16.00 | S08 | Cara Membuat Slide Presentasi yang Jelas untuk Tugas Sekolah \| Informatika Kelas 7–9 |
+| Rab 20 Jan | Kam 21 Jan 12.00 | S27 | Cara Membuat Formulir Online yang Rapi \| Informatika Kelas 10 |
+| Rab 20 Jan | Kam 21 Jan 16.00 | K23 | Cara Kerja Binary Search Tree dan Hash Map \| Informatika Kelas 12 |
+| Kam 21 Jan | Jum 22 Jan 12.00 | K17 | Cara Melacak Pseudocode dengan Tabel Jejak \| Informatika Kelas 10 |
+| Kam 21 Jan | Jum 22 Jan 16.00 | S15 | Cara Mengamankan Dompet Digital dan E-Wallet \| Informatika Kelas 12 |
+| Jum 22 Jan | Sab 23 Jan 12.00 | K25 | Regresi Linear: Cara Mencari Garis Tren Terbaik \| Informatika Kelas 12 |
+| Jum 22 Jan | Sab 23 Jan 16.00 | S07 | Cara Merapikan Dokumen dan Menyimpannya sebagai PDF \| Informatika Kelas 7 |
+| Sab 23 Jan | Min 24 Jan 12.00 | S31 | Cara Menulis Atribusi Lisensi Creative Commons \| Informatika Kelas 10 |
 
 ## 6. Log (tambahkan baris setiap selesai unggah)
 
@@ -172,3 +173,4 @@ Disetujui Bu Dewi lewat kartu "Simulasi 3/hari" (1 Jan 2027 06.32 WIB): mulai Se
 | 2 Jan 15.40 | Claude | D33 | https://youtu.be/E-JhddebEgU | Pribadi sampai Min 3 Jan 16.00 (rateLimit, lolos percobaan ke-7); pelacak diisi; Short D33 manual Bu Dewi |
 | 2 Jan 15.45 | Claude | D40 | (draf, ditahan) | PR #83 belum di-merge; kuota ketiga hari ini disimpan; dikirim bila merge sebelum 19.00 WIB |
 | 2 Jan 18.42 | Claude | D40 | https://youtu.be/j-tbNsZLL_o | PR #83 di-merge 18.40; Pribadi sampai Sab 2 Jan 20.00; thumbnail A; pelacak diisi; Short D40 manual Bu Dewi |
+| 2 Jan 19.20 | Claude | D39 + simulasi | (draf) | Bu Dewi "Ya" 2 Jan 19.07: D39 tayang Sen 4 Jan 20.00 (unggah Min 3 Jan bersama S17, S18); simulasi jadi 2 per hari (12.00, 16.00) sampai Min 24 Jan; jatah 20.00 untuk topik hangat; tautan D33 ditambahkan ke deskripsi D37 + D40 setelah Min 3 Jan 16.00 (Bu Dewi "Ya") |
